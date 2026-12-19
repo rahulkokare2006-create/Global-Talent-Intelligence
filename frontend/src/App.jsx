@@ -8,6 +8,7 @@ import RegisterPage from "./pages/RegisterPage";
 import StudentDashboardPage from "./pages/StudentDashboardPage";
 import StudentProfilePage from "./pages/StudentProfilePage";
 import ProfessionalProfilePage from "./pages/ProfessionalProfilePage";
+import ProfessionalPage from "./modules/professional/ProfessionalPage";
 import AssessmentPage from "./modules/assessment/AssessmentPage";
 import CredentialsPage from "./pages/CredentialsPage";
 import CredentialVerifyPage from "./pages/CredentialVerifyPage";
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/dashboard" element={<StudentDashboardPage />} />
             <Route path="/profile" element={<StudentProfilePage />} />
             <Route path="/profile/professional" element={<ProfessionalProfilePage />} />
+            <Route path="/professional" element={<ProfessionalPage />} />
             <Route path="/assessments" element={<AssessmentPage />} />
             <Route path="/credentials" element={<CredentialsPage />} />
             <Route path="/credentials/verify" element={<CredentialVerifyPage />} />
