@@ -3,27 +3,42 @@ Central FastAPI application entry point for Global-Talent-Intelligence.
 
 This file initializes the shared FastAPI instance, configures CORS for the
 React + Vite frontend, initializes the shared SQLite database on startup,
-and serves as the single mounting point for all four developer modules:
+seeds deterministic test users, and mounts all four developer module routers:
   - assessment   (/api/v1/assessment)
   - ranking      (/api/v1/ranking)
   - professional (/api/v1/professional)
   - recruitment  (/api/v1/recruitment)
-
-Module routers are intentionally not implemented or mounted yet.
 """
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
 
-from backend.database import DATABASE_PATH, init_db
+import assessment.models  # noqa: F401
+import backend.models  # noqa: F401
+import professional.models  # noqa: F401
+import ranking.models  # noqa: F401
+import recruitment.models  # noqa: F401
+from assessment.router import router as assessment_router
+from backend.database import DATABASE_PATH, SessionLocal, get_db, init_db
+from backend.models import User, seed_default_users
+from backend.schemas import APIResponse, success_response
+from professional.router import router as professional_router
+from ranking.router import router as ranking_router
+from recruitment.router import router as recruitment_router
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize shared database infrastructure on application startup."""
+    """Initialize shared database tables and seed default test users on startup."""
     init_db()
+    db = SessionLocal()
+    try:
+        seed_default_users(db)
+    finally:
+        db.close()
     yield
 
 
@@ -47,29 +62,38 @@ app.add_middleware(
 )
 
 
-@app.get("/health", tags=["System"])
+@app.get("/health", response_model=APIResponse, tags=["System"])
 def health_check() -> dict:
     """Verify API availability and shared SQLite database path configuration."""
-    return {
-        "success": True,
-        "message": "Global Talent Intelligence API is running.",
-        "data": {
+    return success_response(
+        message="Global Talent Intelligence API is running.",
+        data={
             "status": "healthy",
             "database": DATABASE_PATH.name,
         },
-        "error": None,
-    }
+    )
 
 
-# ---------------------------------------------------------------------------
-# Module Router Registration (Uncomment as each module is developed)
-# ---------------------------------------------------------------------------
-# from assessment.router import router as assessment_router
-# from ranking.router import router as ranking_router
-# from professional.router import router as professional_router
-# from recruitment.router import router as recruitment_router
-#
-# app.include_router(assessment_router, prefix="/api/v1/assessment", tags=["Assessment"])
-# app.include_router(ranking_router, prefix="/api/v1/ranking", tags=["Ranking"])
-# app.include_router(professional_router, prefix="/api/v1/professional", tags=["Professional"])
-# app.include_router(recruitment_router, prefix="/api/v1/recruitment", tags=["Recruitment"])
+@app.get("/api/v1/users", response_model=APIResponse, tags=["System"])
+def list_users(db: Session = Depends(get_db)) -> dict:
+    """Return shared platform users for cross-module testing and user switching."""
+    users = db.query(User).order_by(User.role.asc(), User.full_name.asc()).all()
+    return success_response(
+        message="Users retrieved successfully.",
+        data=[
+            {
+                "user_id": u.user_id,
+                "email": u.email,
+                "full_name": u.full_name,
+                "role": u.role,
+                "created_at": u.created_at.isoformat() if u.created_at else None,
+            }
+            for u in users
+        ],
+    )
+
+
+app.include_router(assessment_router, prefix="/api/v1/assessment", tags=["Assessment"])
+app.include_router(ranking_router, prefix="/api/v1/ranking", tags=["Ranking"])
+app.include_router(professional_router, prefix="/api/v1/professional", tags=["Professional"])
+app.include_router(recruitment_router, prefix="/api/v1/recruitment", tags=["Recruitment"])
