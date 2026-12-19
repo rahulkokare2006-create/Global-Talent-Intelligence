@@ -116,8 +116,8 @@ export function BrowseStudentsView({ navigate, onSelectStudent }) {
             <Card key={student.user_id} className="flex flex-col">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h4 className="text-base font-semibold text-white">{student.full_name}</h4>
-                  <p className="text-xs text-slate-400">
+                  <h4 className="text-base font-semibold text-[#191919]">{student.full_name}</h4>
+                  <p className="text-xs text-[#666666]">
                     {student.headline || "Candidate account"}
                     {student.location ? ` · ${student.location}` : ""}
                   </p>
@@ -129,36 +129,36 @@ export function BrowseStudentsView({ navigate, onSelectStudent }) {
 
               <div className="mt-3 space-y-2 text-xs">
                 <div>
-                  <span className="text-slate-500">Assessment-verified skills: </span>
+                  <span className="text-[#666666]">Assessment-verified skills: </span>
                   {student.verified_skills.length > 0 ? (
-                    <span className="text-emerald-300">{student.verified_skills.map((s) => s.skill_name).join(", ")}</span>
+                    <span className="text-[#188038]">{student.verified_skills.map((s) => s.skill_name).join(", ")}</span>
                   ) : (
-                    <span className="text-slate-400">None available</span>
+                    <span className="text-[#666666]">None available</span>
                   )}
                 </div>
                 <div>
-                  <span className="text-slate-500">Self-reported skills: </span>
+                  <span className="text-[#666666]">Self-reported skills: </span>
                   {student.self_reported_skills.length > 0 ? (
-                    <span className="text-slate-200">{student.self_reported_skills.map((s) => s.skill_name).join(", ")}</span>
+                    <span className="text-[#191919]">{student.self_reported_skills.map((s) => s.skill_name).join(", ")}</span>
                   ) : (
-                    <span className="text-slate-400">None added</span>
+                    <span className="text-[#666666]">None added</span>
                   )}
                 </div>
                 <div>
-                  <span className="text-slate-500">Education: </span>
+                  <span className="text-[#666666]">Education: </span>
                   {student.educations.length > 0 ? (
-                    <span className="text-slate-200">{student.educations[0].degree} · {student.educations[0].institution}</span>
+                    <span className="text-[#191919]">{student.educations[0].degree} · {student.educations[0].institution}</span>
                   ) : (
-                    <span className="text-slate-400">Not listed</span>
+                    <span className="text-[#666666]">Not listed</span>
                   )}
                 </div>
                 <div>
-                  <span className="text-slate-500">Portfolio projects: </span>
-                  <span className="text-slate-200">{student.portfolio_count}</span>
+                  <span className="text-[#666666]">Portfolio projects: </span>
+                  <span className="text-[#191919]">{student.portfolio_count}</span>
                 </div>
               </div>
 
-              <div className="mt-4 flex justify-end gap-2 border-t border-slate-800 pt-3">
+              <div className="mt-4 flex justify-end gap-2 border-t border-[#D9DDE3] pt-3">
                 <Button
                   size="sm"
                   onClick={() => {
@@ -250,7 +250,7 @@ export function StudentDetailView({ studentId, activeUser, navigate, onReferStud
       <Card>
         <div className="grid gap-4 lg:grid-cols-2">
           <div>
-            <h4 className="mb-2 text-sm font-semibold text-white">Assessment-Verified Skills & Evidence</h4>
+            <h4 className="mb-2 text-sm font-semibold text-[#191919]">Assessment-Verified Skills & Evidence</h4>
             {verified_skills_info.verified_skills.length === 0 ? (
               <Banner tone="amber" title="Unavailable">
                 {verified_skills_info.status_message}
@@ -264,9 +264,9 @@ export function StudentDetailView({ studentId, activeUser, navigate, onReferStud
             )}
           </div>
           <div>
-            <h4 className="mb-2 text-sm font-semibold text-white">Self-Reported Skills (Unverified)</h4>
+            <h4 className="mb-2 text-sm font-semibold text-[#191919]">Self-Reported Skills (Unverified)</h4>
             {self_reported_skills.length === 0 ? (
-              <p className="text-xs text-slate-400">No self-reported skills listed.</p>
+              <p className="text-xs text-[#666666]">No self-reported skills listed.</p>
             ) : (
               <div className="flex flex-wrap gap-2">
                 {self_reported_skills.map((s) => (
@@ -280,31 +280,31 @@ export function StudentDetailView({ studentId, activeUser, navigate, onReferStud
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
-          <h4 className="mb-3 text-sm font-semibold text-white">Education ({educations.length})</h4>
+          <h4 className="mb-3 text-sm font-semibold text-[#191919]">Education ({educations.length})</h4>
           {educations.length === 0 ? (
-            <p className="text-xs text-slate-400">No education records listed.</p>
+            <p className="text-xs text-[#666666]">No education records listed.</p>
           ) : (
             <div className="space-y-3">
               {educations.map((e) => (
-                <div key={e.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <p className="text-sm font-medium text-white">{e.degree}</p>
-                  <p className="text-xs text-slate-300">{e.institution}</p>
-                  <p className="text-xs text-slate-500">{e.field_of_study || "—"} · {e.start_year}–{e.graduation_year || "Ongoing"}</p>
+                <div key={e.id} className="rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-3">
+                  <p className="text-sm font-medium text-[#191919]">{e.degree}</p>
+                  <p className="text-xs text-[#374151]">{e.institution}</p>
+                  <p className="text-xs text-[#666666]">{e.field_of_study || "—"} · {e.start_year}–{e.graduation_year || "Ongoing"}</p>
                 </div>
               ))}
             </div>
           )}
         </Card>
         <Card>
-          <h4 className="mb-3 text-sm font-semibold text-white">Portfolio Projects ({portfolio_projects.length})</h4>
+          <h4 className="mb-3 text-sm font-semibold text-[#191919]">Portfolio Projects ({portfolio_projects.length})</h4>
           {portfolio_projects.length === 0 ? (
-            <p className="text-xs text-slate-400">No portfolio projects listed.</p>
+            <p className="text-xs text-[#666666]">No portfolio projects listed.</p>
           ) : (
             <div className="space-y-3">
               {portfolio_projects.map((p) => (
-                <div key={p.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <p className="text-sm font-medium text-white">{p.title}</p>
-                  {p.description && <p className="mt-1 text-xs text-slate-400">{p.description}</p>}
+                <div key={p.id} className="rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-3">
+                  <p className="text-sm font-medium text-[#191919]">{p.title}</p>
+                  {p.description && <p className="mt-1 text-xs text-[#666666]">{p.description}</p>}
                   {p.technologies?.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {p.technologies.map((t) => <Badge key={t} tone="indigo">{t}</Badge>)}
@@ -423,7 +423,7 @@ export function ReferralsView({ activeUser, preselectedStudentId, notify, onChan
       {error && <Banner tone="rose">{error}</Banner>}
 
       <Card>
-        <h3 className="mb-4 text-sm font-semibold text-white">Submit a Referral</h3>
+        <h3 className="mb-4 text-sm font-semibold text-[#191919]">Submit a Referral</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Select Student" required>
@@ -523,16 +523,16 @@ export function ReferralsView({ activeUser, preselectedStudentId, notify, onChan
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-base font-semibold text-white">{ref.opportunity_title}</h4>
+                      <h4 className="text-base font-semibold text-[#191919]">{ref.opportunity_title}</h4>
                       <Badge tone={statusTone(ref.status)}>{ref.status}</Badge>
                       {ref.company_name && <Badge tone="slate">{ref.company_name}</Badge>}
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Student: <span className="text-slate-200">{ref.student?.full_name || ref.student_id}</span>
-                      {" · "}Referred by: <span className="text-slate-200">{ref.professional?.full_name || ref.professional_id}</span>
+                    <p className="mt-1 text-xs text-[#666666]">
+                      Student: <span className="text-[#191919]">{ref.student?.full_name || ref.student_id}</span>
+                      {" · "}Referred by: <span className="text-[#191919]">{ref.professional?.full_name || ref.professional_id}</span>
                     </p>
-                    <p className="mt-2 text-sm text-slate-300">{ref.message}</p>
-                    <p className="mt-2 text-xs text-slate-500">
+                    <p className="mt-2 text-sm text-[#374151]">{ref.message}</p>
+                    <p className="mt-2 text-xs text-[#666666]">
                       Submitted {formatDateTime(ref.created_at)} · History entries: {ref.status_history?.length || 0}
                     </p>
                   </div>

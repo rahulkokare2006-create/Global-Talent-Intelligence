@@ -116,7 +116,7 @@ export function PortfolioView({ activeUser, notify, onChanged }) {
       {error && <Banner tone="rose">{error}</Banner>}
 
       <Card>
-        <h3 className="mb-4 text-sm font-semibold text-white">
+        <h3 className="mb-4 text-sm font-semibold text-[#191919]">
           {editingId ? "Edit Project" : "Add Portfolio Project"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -167,22 +167,22 @@ export function PortfolioView({ activeUser, notify, onChanged }) {
               )}
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-base font-semibold text-white">{item.title}</h4>
-                  {item.completion_date && <span className="text-xs text-slate-500">{item.completion_date}</span>}
+                  <h4 className="text-base font-semibold text-[#191919]">{item.title}</h4>
+                  {item.completion_date && <span className="text-xs text-[#666666]">{item.completion_date}</span>}
                 </div>
-                {item.description && <p className="mt-2 text-sm text-slate-400">{item.description}</p>}
+                {item.description && <p className="mt-2 text-sm text-[#666666]">{item.description}</p>}
                 {item.technologies?.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {item.technologies.map((t) => <Badge key={t} tone="indigo">{t}</Badge>)}
                   </div>
                 )}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-4">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#D9DDE3] pt-4">
                   <div className="flex gap-3 text-xs">
                     {item.project_url && (
-                      <a href={item.project_url} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline">Live ↗</a>
+                      <a href={item.project_url} target="_blank" rel="noreferrer" className="text-[#0A66C2] hover:underline">Live ↗</a>
                     )}
                     {item.github_url && (
-                      <a href={item.github_url} target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">GitHub ↗</a>
+                      <a href={item.github_url} target="_blank" rel="noreferrer" className="text-[#0A66C2] hover:underline">GitHub ↗</a>
                     )}
                   </div>
                   <div className="flex gap-2">
@@ -337,12 +337,12 @@ export function ResumeView({ activeUser, notify, onChanged }) {
                   type="file"
                   accept=".pdf,.doc,.docx"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                  className="block w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-1 file:text-xs file:font-medium file:text-white"
+                  className="block w-full rounded-lg border border-[#D9DDE3] bg-white px-3 py-1.5 text-sm text-[#374151] file:mr-3 file:rounded-md file:border-0 file:bg-[#0A66C2] file:px-3 file:py-1 file:text-xs file:font-medium file:text-white"
                 />
               </Field>
             </div>
-            <label className="flex items-center gap-2 text-sm text-slate-300">
-              <input type="checkbox" checked={uploadDefault} onChange={(e) => setUploadDefault(e.target.checked)} className="h-4 w-4 accent-indigo-600" />
+            <label className="flex items-center gap-2 text-sm text-[#374151]">
+              <input type="checkbox" checked={uploadDefault} onChange={(e) => setUploadDefault(e.target.checked)} className="h-4 w-4 accent-[#0A66C2]" />
               Set as default resume
             </label>
             <div className="flex justify-end">
@@ -362,8 +362,8 @@ export function ResumeView({ activeUser, notify, onChanged }) {
                 <Input type="url" value={linkForm.file_url} onChange={(e) => setLinkForm({ ...linkForm, file_url: e.target.value })} placeholder="https://..." required />
               </Field>
             </div>
-            <label className="flex items-center gap-2 text-sm text-slate-300">
-              <input type="checkbox" checked={linkForm.is_default} onChange={(e) => setLinkForm({ ...linkForm, is_default: e.target.checked })} className="h-4 w-4 accent-indigo-600" />
+            <label className="flex items-center gap-2 text-sm text-[#374151]">
+              <input type="checkbox" checked={linkForm.is_default} onChange={(e) => setLinkForm({ ...linkForm, is_default: e.target.checked })} className="h-4 w-4 accent-[#0A66C2]" />
               Set as default resume
             </label>
             <div className="flex justify-end">
@@ -384,13 +384,13 @@ export function ResumeView({ activeUser, notify, onChanged }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-base font-semibold text-white">{r.title}</h4>
+                    <h4 className="text-base font-semibold text-[#191919]">{r.title}</h4>
                     {r.is_default && <Badge tone="emerald">Default</Badge>}
                     <Badge tone={r.storage_type === "uploaded_file" ? "indigo" : "amber"}>
                       {r.storage_type === "uploaded_file" ? "Uploaded File" : "External URL"}
                     </Badge>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#666666]">
                     {r.file_name}
                     {r.file_size_bytes ? ` · ${formatBytes(r.file_size_bytes)}` : ""}
                     {` · Updated ${formatDateTime(r.updated_at)}`}
@@ -400,7 +400,7 @@ export function ResumeView({ activeUser, notify, onChanged }) {
                   {r.storage_type === "uploaded_file" && r.download_url && (
                     <a
                       href={`${import.meta.env.VITE_API_BASE_URL || ""}${r.download_url}`}
-                      className="inline-flex items-center rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-2.5 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-500/25"
+                      className="inline-flex items-center rounded-lg border border-[#0A66C2]/30 bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-medium text-[#004182] hover:bg-[#D4E8FF]"
                     >
                       Download
                     </a>
@@ -410,7 +410,7 @@ export function ResumeView({ activeUser, notify, onChanged }) {
                       href={r.file_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/25"
+                      className="inline-flex items-center rounded-lg border border-[#B7791F]/35 bg-[#FEF7E0] px-2.5 py-1.5 text-xs font-medium text-[#7A5214] hover:bg-[#FDEFC7]"
                     >
                       Open Link ↗
                     </a>

@@ -116,7 +116,7 @@ export function ExperienceView({ activeUser, notify, onChanged }) {
       {error && <Banner tone="rose">{error}</Banner>}
 
       <Card>
-        <h3 className="mb-4 text-sm font-semibold text-white">
+        <h3 className="mb-4 text-sm font-semibold text-[#191919]">
           {editingId ? "Edit Work Experience" : "Add Work Experience"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -148,12 +148,12 @@ export function ExperienceView({ activeUser, notify, onChanged }) {
               />
             </Field>
             <Field label="Currently Working Here">
-              <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
+              <label className="mt-2 flex items-center gap-2 text-sm text-[#191919]">
                 <input
                   type="checkbox"
                   checked={form.is_current}
                   onChange={(e) => setForm({ ...form, is_current: e.target.checked, end_date: "" })}
-                  className="h-4 w-4 accent-indigo-600"
+                  className="h-4 w-4 accent-[#0A66C2]"
                 />
                 Current role
               </label>
@@ -187,14 +187,14 @@ export function ExperienceView({ activeUser, notify, onChanged }) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-base font-semibold text-white">{item.job_title}</h4>
+                    <h4 className="text-base font-semibold text-[#191919]">{item.job_title}</h4>
                     <Badge tone={item.is_current ? "emerald" : "slate"}>{item.employment_type.replace("_", " ")}</Badge>
                   </div>
-                  <p className="text-sm text-slate-300">{item.company_name}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm text-[#374151]">{item.company_name}</p>
+                  <p className="text-xs text-[#666666]">
                     {item.start_date} — {item.is_current ? "Present" : item.end_date || "—"}
                   </p>
-                  {item.description && <p className="mt-2 text-sm text-slate-400">{item.description}</p>}
+                  {item.description && <p className="mt-2 text-sm text-[#666666]">{item.description}</p>}
                   {item.skills_used?.length > 0 && (
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {item.skills_used.map((s) => <Badge key={s} tone="indigo">{s}</Badge>)}
@@ -311,7 +311,7 @@ export function EducationView({ activeUser, notify, onChanged }) {
       {error && <Banner tone="rose">{error}</Banner>}
 
       <Card>
-        <h3 className="mb-4 text-sm font-semibold text-white">
+        <h3 className="mb-4 text-sm font-semibold text-[#191919]">
           {editingId ? "Edit Education" : "Add Education"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -358,12 +358,12 @@ export function EducationView({ activeUser, notify, onChanged }) {
             <Card key={item.id}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h4 className="text-base font-semibold text-white">{item.degree}</h4>
-                  <p className="text-sm text-slate-300">{item.institution}</p>
-                  <p className="text-xs text-slate-500">
+                  <h4 className="text-base font-semibold text-[#191919]">{item.degree}</h4>
+                  <p className="text-sm text-[#374151]">{item.institution}</p>
+                  <p className="text-xs text-[#666666]">
                     {item.field_of_study ? `${item.field_of_study} · ` : ""}{item.start_year} — {item.graduation_year || "Ongoing"}
                   </p>
-                  {item.description && <p className="mt-2 text-sm text-slate-400">{item.description}</p>}
+                  {item.description && <p className="mt-2 text-sm text-[#666666]">{item.description}</p>}
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="secondary" onClick={() => startEdit(item)}>Edit</Button>
@@ -481,7 +481,7 @@ export function CertificationsView({ activeUser, notify, onChanged }) {
       {error && <Banner tone="rose">{error}</Banner>}
 
       <Card>
-        <h3 className="mb-4 text-sm font-semibold text-white">
+        <h3 className="mb-4 text-sm font-semibold text-[#191919]">
           {editingId ? "Edit Certification" : "Add Certification"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -536,17 +536,17 @@ export function CertificationsView({ activeUser, notify, onChanged }) {
             <Card key={item.id}>
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h4 className="text-base font-semibold text-white">{item.title}</h4>
-                  <p className="text-sm text-slate-300">{item.issuing_organization}</p>
+                  <h4 className="text-base font-semibold text-[#191919]">{item.title}</h4>
+                  <p className="text-sm text-[#374151]">{item.issuing_organization}</p>
                 </div>
                 <Badge tone={statusTone(item.status)}>{item.status}</Badge>
               </div>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[#666666]">
                 Issued: {item.issue_date} {item.expiry_date ? `· Expires: ${item.expiry_date}` : "· No expiry"}
               </p>
-              {item.credential_id && <p className="mt-1 text-xs text-slate-400">ID: {item.credential_id}</p>}
+              {item.credential_id && <p className="mt-1 text-xs text-[#666666]">ID: {item.credential_id}</p>}
               {item.credential_url && (
-                <a href={item.credential_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-indigo-400 hover:underline">
+                <a href={item.credential_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-[#0A66C2] hover:underline">
                   View Credential ↗
                 </a>
               )}
@@ -555,7 +555,7 @@ export function CertificationsView({ activeUser, notify, onChanged }) {
                   {item.skills.map((s) => <Badge key={s} tone="indigo">{s}</Badge>)}
                 </div>
               )}
-              <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-[#D9DDE3] pt-3">
                 <Badge tone="amber">Self-reported metadata</Badge>
                 <div className="flex gap-2">
                   <Button size="sm" variant="secondary" onClick={() => startEdit(item)}>Edit</Button>
@@ -646,7 +646,7 @@ export function SkillsView({ activeUser, notify, onChanged }) {
       {error && <Banner tone="rose">{error}</Banner>}
 
       <Card>
-        <h3 className="mb-4 text-sm font-semibold text-white">Add Self-Reported Skill</h3>
+        <h3 className="mb-4 text-sm font-semibold text-[#191919]">Add Self-Reported Skill</h3>
         <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-4">
           <Field label="Skill Name" required>
             <Input value={form.skill_name} onChange={(e) => setForm({ ...form, skill_name: e.target.value })} placeholder="e.g., FastAPI" required />
@@ -677,7 +677,7 @@ export function SkillsView({ activeUser, notify, onChanged }) {
         <div className="grid gap-5 lg:grid-cols-2">
           <Card>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">
+              <h3 className="text-sm font-semibold text-[#191919]">
                 Self-Reported Skills ({data?.self_reported_skills?.length || 0})
               </h3>
               <Badge tone="amber">Self-Reported · Unverified</Badge>
@@ -687,10 +687,10 @@ export function SkillsView({ activeUser, notify, onChanged }) {
             ) : (
               <div className="space-y-2.5">
                 {data.self_reported_skills.map((skill) => (
-                  <div key={skill.id} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5">
+                  <div key={skill.id} className="flex items-center justify-between rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] px-3.5 py-2.5">
                     <div>
-                      <p className="text-sm font-medium text-white">{skill.skill_name}</p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-sm font-medium text-[#191919]">{skill.skill_name}</p>
+                      <p className="text-xs text-[#666666]">
                         {skill.category || "General"} · {skill.proficiency_level}
                         {skill.years_experience !== null ? ` · ${skill.years_experience} yrs` : ""}
                       </p>
@@ -707,7 +707,7 @@ export function SkillsView({ activeUser, notify, onChanged }) {
 
           <Card>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">
+              <h3 className="text-sm font-semibold text-[#191919]">
                 Assessment-Verified Skills ({data?.verified_skills?.length || 0})
               </h3>
               <Badge tone={data?.assessment_module_available ? "emerald" : "amber"}>
@@ -721,8 +721,8 @@ export function SkillsView({ activeUser, notify, onChanged }) {
             ) : (
               <div className="space-y-2.5">
                 {data.verified_skills.map((skill, idx) => (
-                  <div key={idx} className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3.5 py-2.5">
-                    <span className="text-sm font-medium text-emerald-200">{skill.skill_name}</span>
+                  <div key={idx} className="flex items-center justify-between rounded-xl border border-[#188038]/25 bg-[#E6F4EA] px-3.5 py-2.5">
+                    <span className="text-sm font-medium text-[#13652C]">{skill.skill_name}</span>
                     <Badge tone="emerald">verified</Badge>
                   </div>
                 ))}

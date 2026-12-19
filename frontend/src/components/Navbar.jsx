@@ -257,6 +257,13 @@ export default function Navbar() {
                       Professional Profile
                     </Link>
                     <Link
+                      to="/professional"
+                      onClick={() => setOpenMenu(null)}
+                      className="block rounded px-2 py-1.5 font-medium text-[#0A66C2] hover:bg-[#E8F3FF]"
+                    >
+                      Professional Workspace (Live)
+                    </Link>
+                    <Link
                       to="/credentials"
                       onClick={() => setOpenMenu(null)}
                       className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]"

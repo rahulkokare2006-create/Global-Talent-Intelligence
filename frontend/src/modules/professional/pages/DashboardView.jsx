@@ -69,25 +69,25 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
           label="Profile Completion"
           value={`${completion.percentage}%`}
           sublabel={`${completion.completed_count} of ${completion.total_checks} sections complete`}
-          accent="text-indigo-300"
+          accent="text-[#0A66C2]"
         />
         <StatCard
           label="Total Points"
           value={data.total_points}
           sublabel="50 pts per confirmed mentorship"
-          accent="text-emerald-300"
+          accent="text-[#188038]"
         />
         <StatCard
           label="Pending Mentorship Requests"
           value={ms.pending_requests}
           sublabel={`${ms.accepted_sessions} accepted · ${ms.confirmed_sessions} confirmed`}
-          accent="text-amber-300"
+          accent="text-[#B7791F]"
         />
         <StatCard
           label="Referrals Submitted"
           value={rs.total}
           sublabel={`${rs.reviewed} reviewed · ${rs.verified_hires} verified hires`}
-          accent="text-sky-300"
+          accent="text-[#0A66C2]"
         />
       </div>
 
@@ -100,18 +100,18 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
                 <img
                   src={profile.profile_photo_url}
                   alt={profile.full_name}
-                  className="h-14 w-14 rounded-xl border border-slate-700 object-cover"
+                  className="h-14 w-14 rounded-xl border border-[#D9DDE3] object-cover"
                 />
               ) : (
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-500/15 text-lg font-bold text-indigo-300">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#0A66C2]/25 bg-[#E8F3FF] text-lg font-bold text-[#0A66C2]">
                   {(data.user?.full_name || "P").slice(0, 1).toUpperCase()}
                 </div>
               )}
               <div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-[#191919]">
                   {profile?.full_name || data.user?.full_name}
                 </h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-[#374151]">
                   {profile?.headline || "Add a professional headline to stand out"}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -129,19 +129,19 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
 
           <div className="mt-5 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-300">Profile completion progress</span>
-              <span className="font-semibold text-indigo-300">{completion.percentage}%</span>
+              <span className="font-medium text-[#374151]">Profile completion progress</span>
+              <span className="font-semibold text-[#0A66C2]">{completion.percentage}%</span>
             </div>
             <ProgressBar value={completion.percentage} />
             {completion.missing_items.length > 0 && (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#666666]">
                 Next to add: {completion.missing_items.slice(0, 4).join(", ")}
                 {completion.missing_items.length > 4 ? ` (+${completion.missing_items.length - 4} more)` : ""}
               </p>
             )}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-800 pt-4 sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#D9DDE3] pt-4 sm:grid-cols-3">
             {[
               ["Experience", counts.experiences, "experience"],
               ["Education", counts.educations, "education"],
@@ -154,10 +154,10 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
                 key={label}
                 type="button"
                 onClick={() => navigate(target)}
-                className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-left transition hover:border-indigo-500/40"
+                className="rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-3 text-left transition hover:border-[#0A66C2]/30"
               >
-                <p className="text-xs text-slate-400">{label}</p>
-                <p className="mt-1 text-lg font-semibold text-white">{val}</p>
+                <p className="text-xs text-[#666666]">{label}</p>
+                <p className="mt-1 text-lg font-semibold text-[#191919]">{val}</p>
               </button>
             ))}
           </div>
@@ -165,7 +165,7 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
 
         <Card>
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-white">Quick Actions</h3>
+            <h3 className="text-sm font-semibold text-[#191919]">Quick Actions</h3>
           </div>
           <div className="space-y-2">
             {[
@@ -179,16 +179,16 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
                 key={target}
                 type="button"
                 onClick={() => navigate(target)}
-                className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-200 transition hover:border-indigo-500/50 hover:text-white"
+                className="flex w-full items-center justify-between rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] px-3.5 py-2.5 text-sm text-[#191919] transition hover:border-[#0A66C2]/60 hover:text-[#191919]"
               >
                 <span>{label}</span>
-                <span className="text-xs text-indigo-400">Open →</span>
+                <span className="text-xs text-[#0A66C2]">Open →</span>
               </button>
             ))}
           </div>
 
-          <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-400">
-            <p className="font-medium text-slate-200">Reward Policy</p>
+          <div className="mt-4 rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-3 text-xs text-[#666666]">
+            <p className="font-medium text-[#191919]">Reward Policy</p>
             <p className="mt-1">
               50 pts awarded only after student confirms a completed mentorship (max 3 credited sessions/student/month). Referral points are disabled pending PRD alignment.
             </p>
@@ -198,14 +198,14 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
 
       {/* Recent Activities */}
       <Card>
-        <h3 className="mb-3 text-sm font-semibold text-white">Recent Activities</h3>
+        <h3 className="mb-3 text-sm font-semibold text-[#191919]">Recent Activities</h3>
         {data.recent_activities.length === 0 ? (
           <EmptyState
             title="No recent activity yet"
             description="Your referrals, mentorship sessions, and point awards will appear here as they happen."
           />
         ) : (
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-[#D9DDE3]">
             {data.recent_activities.map((item, idx) => (
               <div key={`${item.type}-${idx}`} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <div>
@@ -213,11 +213,11 @@ export default function DashboardView({ activeUser, navigate, refreshKey }) {
                     <Badge tone={item.type === "points" ? "emerald" : item.type === "referral" ? "sky" : "indigo"}>
                       {item.type}
                     </Badge>
-                    <span className="font-medium text-slate-100">{item.title}</span>
+                    <span className="font-medium text-[#191919]">{item.title}</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">{item.detail}</p>
+                  <p className="mt-1 text-xs text-[#666666]">{item.detail}</p>
                 </div>
-                <span className="text-xs text-slate-500">{formatDateTime(item.timestamp)}</span>
+                <span className="text-xs text-[#666666]">{formatDateTime(item.timestamp)}</span>
               </div>
             ))}
           </div>
