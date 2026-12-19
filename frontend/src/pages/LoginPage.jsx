@@ -17,7 +17,7 @@ export default function LoginPage() {
     if (role === "Company") {
       navigate("/company");
     } else if (role === "Professional") {
-      navigate("/profile/professional");
+      navigate("/professional/dashboard");
     } else {
       navigate("/dashboard");
     }
@@ -117,7 +117,7 @@ export default function LoginPage() {
         <div className="mt-5 border-t border-[#D9DDE3] pt-4 text-center text-xs text-[#666666]">
           New to Credentia?{" "}
           <Link to="/register" className="font-semibold text-[#0A66C2] hover:underline">
-            Create an account
+            Create account
           </Link>
         </div>
       </div>

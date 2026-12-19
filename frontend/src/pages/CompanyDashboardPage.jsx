@@ -3,6 +3,13 @@ import { Building2, CheckCircle2, EyeOff, Globe, MapPin, Search, ShieldCheck } f
 import { useAuth } from "../context/AuthContext";
 import { CANDIDATE_POOL, COMPANY_PROFILE } from "../data/company";
 
+const ROLE_REQUIRED_SKILLS = [
+  "Python & FastAPI",
+  "SQL & Relational Modeling",
+  "React & TypeScript",
+  "Docker & CI/CD",
+];
+
 export default function CompanyDashboardPage() {
   const { shortlistedCandidateIds, toggleShortlistCandidate } = useAuth();
   const [blindMode, setBlindMode] = useState(true);
@@ -239,6 +246,21 @@ export default function CompanyDashboardPage() {
                       {sk.name} (Lvl {sk.level})
                     </span>
                   ))}
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap gap-4 text-[11px]">
+                  <span className="text-[#188038]">
+                    <strong>Matching Skills:</strong>{" "}
+                    {ROLE_REQUIRED_SKILLS.filter((req) =>
+                      cand.verifiedSkills.some((s) => s.name === req)
+                    ).join(", ") || "None"}
+                  </span>
+                  <span className="text-[#B7791F]">
+                    <strong>Missing Skills:</strong>{" "}
+                    {ROLE_REQUIRED_SKILLS.filter(
+                      (req) => !cand.verifiedSkills.some((s) => s.name === req)
+                    ).join(", ") || "None"}
+                  </span>
                 </div>
 
                 <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">

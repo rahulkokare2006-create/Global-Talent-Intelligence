@@ -33,6 +33,7 @@ export default function RecruitmentPage() {
   const [jobTypeFilter, setJobTypeFilter] = useState("All");
   const [experienceFilter, setExperienceFilter] = useState("All");
   const [skillFilter, setSkillFilter] = useState("All");
+  const [salaryFilter, setSalaryFilter] = useState("All");
 
   const activeSkills = currentUser.skills || STUDENT_PROFILE.skills;
 
@@ -56,6 +57,9 @@ export default function RecruitmentPage() {
     if (jobTypeFilter !== "All" && job.jobType !== jobTypeFilter) return false;
     if (experienceFilter !== "All" && job.experienceBucket !== experienceFilter) return false;
     if (skillFilter !== "All" && !job.requiredSkills.includes(skillFilter)) return false;
+    if (salaryFilter === "Internship / Stipend" && !job.salary.includes("/ month")) return false;
+    if (salaryFilter === "₹10–20 LPA" && (!job.salary.includes("LPA") || job.salary.includes("32"))) return false;
+    if (salaryFilter === "₹20+ LPA" && !job.salary.includes("32")) return false;
     return true;
   });
 
@@ -161,6 +165,20 @@ export default function RecruitmentPage() {
                   {allSkills.map((sk) => (
                     <option key={sk} value={sk}>{sk}</option>
                   ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-medium text-[#191919]">Salary Range</label>
+                <select
+                  value={salaryFilter}
+                  onChange={(e) => setSalaryFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded border border-[#D9DDE3] bg-white px-2.5 py-2 text-xs text-[#191919]"
+                >
+                  <option value="All">All Salary Ranges</option>
+                  <option value="Internship / Stipend">Internship / Stipend</option>
+                  <option value="₹10–20 LPA">₹10–20 LPA</option>
+                  <option value="₹20+ LPA">₹20+ LPA</option>
                 </select>
               </div>
             </div>

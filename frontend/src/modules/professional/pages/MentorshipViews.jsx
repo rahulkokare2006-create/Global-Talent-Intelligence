@@ -94,7 +94,7 @@ export function MentorshipRequestsView({ activeUser, notify, onChanged }) {
 
       {/* Student Request Form */}
       <Card>
-        <h3 className="mb-3 text-sm font-semibold text-white">Request Mentorship (Browse Available Mentors)</h3>
+        <h3 className="mb-3 text-sm font-semibold text-[#191919]">Request Mentorship (Browse Available Mentors)</h3>
         {mentors.length === 0 ? (
           <EmptyState
             title="No other mentors currently available"
@@ -105,7 +105,7 @@ export function MentorshipRequestsView({ activeUser, notify, onChanged }) {
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="Select Mentor" required>
                 <select
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#D9DDE3] bg-white px-3 py-2 text-sm text-[#191919] focus:border-[#0A66C2] focus:outline-none"
                   value={reqForm.mentor_id}
                   onChange={(e) => setReqForm({ ...reqForm, mentor_id: e.target.value })}
                   required
@@ -169,19 +169,19 @@ export function MentorshipRequestsView({ activeUser, notify, onChanged }) {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-base font-semibold text-white">{m.topic}</h4>
+                      <h4 className="text-base font-semibold text-[#191919]">{m.topic}</h4>
                       <Badge tone={statusTone(m.status)}>{m.status}</Badge>
                       {m.awaiting_student_confirmation && (
                         <Badge tone="amber">Awaiting Student Confirmation</Badge>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Mentor: <span className="text-slate-200">{m.mentor?.full_name}</span>
-                      {" · "}Student: <span className="text-slate-200">{m.student?.full_name}</span>
+                    <p className="mt-1 text-xs text-[#666666]">
+                      Mentor: <span className="text-[#191919]">{m.mentor?.full_name}</span>
+                      {" · "}Student: <span className="text-[#191919]">{m.student?.full_name}</span>
                     </p>
-                    {m.message && <p className="mt-2 text-sm text-slate-300">{m.message}</p>}
+                    {m.message && <p className="mt-2 text-sm text-[#374151]">{m.message}</p>}
                     {m.scheduled_at && (
-                      <p className="mt-2 text-xs text-sky-300">
+                      <p className="mt-2 text-xs text-[#0A66C2]">
                         Scheduled: {formatDateTime(m.scheduled_at)}
                         {m.session_link && (
                           <a href={m.session_link} target="_blank" rel="noreferrer" className="ml-2 underline">
@@ -222,7 +222,7 @@ export function MentorshipRequestsView({ activeUser, notify, onChanged }) {
                 </div>
 
                 {isMentor && m.status === "Accepted" && (
-                  <div className="mt-4 grid gap-3 border-t border-slate-800 pt-4 md:grid-cols-3">
+                  <div className="mt-4 grid gap-3 border-t border-[#D9DDE3] pt-4 md:grid-cols-3">
                     <Input
                       type="datetime-local"
                       value={draft.scheduled_at}
@@ -291,7 +291,7 @@ export function MentorshipHistoryView({ activeUser }) {
       ) : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-950/60 text-xs uppercase text-slate-400">
+            <thead className="border-b border-[#D9DDE3] bg-[#F8F9FA] text-xs uppercase text-[#666666]">
               <tr>
                 <th className="px-4 py-3">Topic</th>
                 <th className="px-4 py-3">Mentor</th>
@@ -301,12 +301,12 @@ export function MentorshipHistoryView({ activeUser }) {
                 <th className="px-4 py-3">Updated</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-[#D9DDE3]">
               {items.map((m) => (
-                <tr key={m.id} className="hover:bg-slate-800/30">
-                  <td className="px-4 py-3 font-medium text-white">{m.topic}</td>
-                  <td className="px-4 py-3 text-slate-300">{m.mentor?.full_name}</td>
-                  <td className="px-4 py-3 text-slate-300">{m.student?.full_name}</td>
+                <tr key={m.id} className="hover:bg-[#F3F2EF]">
+                  <td className="px-4 py-3 font-medium text-[#191919]">{m.topic}</td>
+                  <td className="px-4 py-3 text-[#374151]">{m.mentor?.full_name}</td>
+                  <td className="px-4 py-3 text-[#374151]">{m.student?.full_name}</td>
                   <td className="px-4 py-3">
                     <Badge tone={statusTone(m.status)}>{m.status}</Badge>
                   </td>
@@ -314,14 +314,14 @@ export function MentorshipHistoryView({ activeUser }) {
                     {m.points_awarded ? (
                       <Badge tone="emerald">+50 pts</Badge>
                     ) : m.points_skip_reason ? (
-                      <span className="text-amber-300">{m.points_skip_reason}</span>
+                      <span className="text-[#B7791F]">{m.points_skip_reason}</span>
                     ) : m.awaiting_student_confirmation ? (
-                      <span className="text-amber-300">Pending confirm</span>
+                      <span className="text-[#B7791F]">Pending confirm</span>
                     ) : (
-                      <span className="text-slate-500">0 pts</span>
+                      <span className="text-[#666666]">0 pts</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-400">{formatDateTime(m.updated_at)}</td>
+                  <td className="px-4 py-3 text-xs text-[#666666]">{formatDateTime(m.updated_at)}</td>
                 </tr>
               ))}
             </tbody>

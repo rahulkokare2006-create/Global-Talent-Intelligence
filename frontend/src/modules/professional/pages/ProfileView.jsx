@@ -96,17 +96,17 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
                 <img
                   src={profile.profile_photo_url}
                   alt={profile.full_name}
-                  className="h-20 w-20 rounded-2xl border border-slate-700 object-cover"
+                  className="h-20 w-20 rounded-2xl border border-[#D9DDE3] object-cover"
                 />
               ) : (
-                <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-indigo-500/30 bg-indigo-500/15 text-2xl font-bold text-indigo-300">
+                <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#0A66C2]/25 bg-[#E8F3FF] text-2xl font-bold text-[#0A66C2]">
                   {profile.full_name.slice(0, 1).toUpperCase()}
                 </div>
               )}
               <div>
-                <h3 className="text-2xl font-bold text-white">{profile.full_name}</h3>
-                {profile.headline && <p className="mt-0.5 text-sm text-indigo-300">{profile.headline}</p>}
-                <p className="mt-1 text-sm text-slate-300">
+                <h3 className="text-2xl font-bold text-[#191919]">{profile.full_name}</h3>
+                {profile.headline && <p className="mt-0.5 text-sm text-[#0A66C2]">{profile.headline}</p>}
+                <p className="mt-1 text-sm text-[#374151]">
                   {[profile.current_designation, profile.company].filter(Boolean).join(" at ") || "Role not specified"}
                   {profile.location ? ` · ${profile.location}` : ""}
                 </p>
@@ -123,23 +123,23 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
 
             <div className="min-w-44 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Profile Completion</span>
-                <span className="font-semibold text-white">{profile.profile_completion?.percentage || 0}%</span>
+                <span className="text-[#666666]">Profile Completion</span>
+                <span className="font-semibold text-[#191919]">{profile.profile_completion?.percentage || 0}%</span>
               </div>
               <ProgressBar value={profile.profile_completion?.percentage || 0} />
               <div className="flex flex-wrap gap-2 pt-1 text-xs">
                 {profile.linkedin_url && (
-                  <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline">
+                  <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="text-[#0A66C2] hover:underline">
                     LinkedIn ↗
                   </a>
                 )}
                 {profile.github_url && (
-                  <a href={profile.github_url} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline">
+                  <a href={profile.github_url} target="_blank" rel="noreferrer" className="text-[#0A66C2] hover:underline">
                     GitHub ↗
                   </a>
                 )}
                 {profile.portfolio_url && (
-                  <a href={profile.portfolio_url} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline">
+                  <a href={profile.portfolio_url} target="_blank" rel="noreferrer" className="text-[#0A66C2] hover:underline">
                     Portfolio ↗
                   </a>
                 )}
@@ -148,9 +148,9 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
           </div>
 
           {profile.biography && (
-            <div className="mt-5 border-t border-slate-800 pt-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Biography</h4>
-              <p className="mt-2 whitespace-pre-line text-sm text-slate-200">{profile.biography}</p>
+            <div className="mt-5 border-t border-[#D9DDE3] pt-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-[#666666]">Biography</h4>
+              <p className="mt-2 whitespace-pre-line text-sm text-[#191919]">{profile.biography}</p>
             </div>
           )}
 
@@ -163,9 +163,9 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
           )}
 
           {profile.contact_email && (
-            <p className="mt-4 text-xs text-slate-400">
-              Contact Email: <span className="text-slate-200">{profile.contact_email}</span>
-              <span className="ml-2 text-slate-500">(Phone hidden on public profile view)</span>
+            <p className="mt-4 text-xs text-[#666666]">
+              Contact Email: <span className="text-[#191919]">{profile.contact_email}</span>
+              <span className="ml-2 text-[#666666]">(Phone hidden on public profile view)</span>
             </p>
           )}
         </Card>
@@ -175,11 +175,11 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <div className="mb-3 flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-white">Self-Reported Skills</h4>
+            <h4 className="text-sm font-semibold text-[#191919]">Self-Reported Skills</h4>
             <Badge tone="amber">Unverified</Badge>
           </div>
           {self_reported_skills.length === 0 ? (
-            <p className="text-xs text-slate-400">No self-reported skills added yet.</p>
+            <p className="text-xs text-[#666666]">No self-reported skills added yet.</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {self_reported_skills.map((s) => (
@@ -193,13 +193,13 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
 
         <Card>
           <div className="mb-3 flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-white">Assessment-Verified Skills</h4>
+            <h4 className="text-sm font-semibold text-[#191919]">Assessment-Verified Skills</h4>
             <Badge tone={verified_skills_info.assessment_module_available ? "emerald" : "amber"}>
               {verified_skills_info.assessment_module_available ? "Connected" : "Unavailable"}
             </Badge>
           </div>
           {verified_skills_info.verified_skills.length === 0 ? (
-            <p className="text-xs text-slate-400">{verified_skills_info.status_message}</p>
+            <p className="text-xs text-[#666666]">{verified_skills_info.status_message}</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {verified_skills_info.verified_skills.map((s, i) => (
@@ -213,21 +213,21 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
       {/* Experience & Education */}
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
-          <h4 className="mb-3 text-sm font-semibold text-white">Work Experience ({experiences.length})</h4>
+          <h4 className="mb-3 text-sm font-semibold text-[#191919]">Work Experience ({experiences.length})</h4>
           {experiences.length === 0 ? (
-            <p className="text-xs text-slate-400">No work experience entries yet.</p>
+            <p className="text-xs text-[#666666]">No work experience entries yet.</p>
           ) : (
             <div className="space-y-4">
               {experiences.map((exp) => (
-                <div key={exp.id} className="border-l-2 border-indigo-500/40 pl-3">
-                  <p className="text-sm font-medium text-white">{exp.job_title}</p>
-                  <p className="text-xs text-slate-300">
+                <div key={exp.id} className="border-l-2 border-[#0A66C2]/30 pl-3">
+                  <p className="text-sm font-medium text-[#191919]">{exp.job_title}</p>
+                  <p className="text-xs text-[#374151]">
                     {exp.company_name} · {exp.employment_type.replace("_", " ")}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#666666]">
                     {exp.start_date} — {exp.is_current ? "Present" : exp.end_date || "—"}
                   </p>
-                  {exp.description && <p className="mt-1 text-xs text-slate-400">{exp.description}</p>}
+                  {exp.description && <p className="mt-1 text-xs text-[#666666]">{exp.description}</p>}
                 </div>
               ))}
             </div>
@@ -235,16 +235,16 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
         </Card>
 
         <Card>
-          <h4 className="mb-3 text-sm font-semibold text-white">Education ({educations.length})</h4>
+          <h4 className="mb-3 text-sm font-semibold text-[#191919]">Education ({educations.length})</h4>
           {educations.length === 0 ? (
-            <p className="text-xs text-slate-400">No education entries yet.</p>
+            <p className="text-xs text-[#666666]">No education entries yet.</p>
           ) : (
             <div className="space-y-4">
               {educations.map((edu) => (
-                <div key={edu.id} className="border-l-2 border-sky-500/40 pl-3">
-                  <p className="text-sm font-medium text-white">{edu.degree}</p>
-                  <p className="text-xs text-slate-300">{edu.institution}</p>
-                  <p className="text-xs text-slate-500">
+                <div key={edu.id} className="border-l-2 border-[#0A66C2]/35 pl-3">
+                  <p className="text-sm font-medium text-[#191919]">{edu.degree}</p>
+                  <p className="text-xs text-[#374151]">{edu.institution}</p>
+                  <p className="text-xs text-[#666666]">
                     {edu.field_of_study ? `${edu.field_of_study} · ` : ""}
                     {edu.start_year} — {edu.graduation_year || "Ongoing"}
                   </p>
@@ -258,17 +258,17 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
       {/* Certifications & Portfolio */}
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
-          <h4 className="mb-3 text-sm font-semibold text-white">Certifications ({certifications.length})</h4>
+          <h4 className="mb-3 text-sm font-semibold text-[#191919]">Certifications ({certifications.length})</h4>
           {certifications.length === 0 ? (
-            <p className="text-xs text-slate-400">No certifications added yet.</p>
+            <p className="text-xs text-[#666666]">No certifications added yet.</p>
           ) : (
             <div className="space-y-3">
               {certifications.map((c) => (
-                <div key={c.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                <div key={c.id} className="rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-sm font-medium text-white">{c.title}</p>
-                      <p className="text-xs text-slate-400">{c.issuing_organization} · Issued {c.issue_date}</p>
+                      <p className="text-sm font-medium text-[#191919]">{c.title}</p>
+                      <p className="text-xs text-[#666666]">{c.issuing_organization} · Issued {c.issue_date}</p>
                     </div>
                     <Badge tone={statusTone(c.status)}>{c.status}</Badge>
                   </div>
@@ -279,15 +279,15 @@ export function ProfileView({ activeUser, targetUserId, navigate, notify }) {
         </Card>
 
         <Card>
-          <h4 className="mb-3 text-sm font-semibold text-white">Portfolio Projects ({portfolio_projects.length})</h4>
+          <h4 className="mb-3 text-sm font-semibold text-[#191919]">Portfolio Projects ({portfolio_projects.length})</h4>
           {portfolio_projects.length === 0 ? (
-            <p className="text-xs text-slate-400">No portfolio projects added yet.</p>
+            <p className="text-xs text-[#666666]">No portfolio projects added yet.</p>
           ) : (
             <div className="space-y-3">
               {portfolio_projects.map((p) => (
-                <div key={p.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <p className="text-sm font-medium text-white">{p.title}</p>
-                  {p.description && <p className="mt-1 text-xs text-slate-400">{p.description}</p>}
+                <div key={p.id} className="rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-3">
+                  <p className="text-sm font-medium text-[#191919]">{p.title}</p>
+                  {p.description && <p className="mt-1 text-xs text-[#666666]">{p.description}</p>}
                   {p.technologies?.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {p.technologies.map((t) => (
@@ -492,22 +492,22 @@ export function EditProfileView({ activeUser, navigate, notify, onSaved }) {
             </Field>
           </div>
 
-          <div className="flex flex-wrap gap-6 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-200">
+          <div className="flex flex-wrap gap-6 rounded-xl border border-[#D9DDE3] bg-[#F8F9FA] p-4">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#191919]">
               <input
                 type="checkbox"
                 checked={form.available_for_mentoring}
                 onChange={(e) => setForm({ ...form, available_for_mentoring: e.target.checked })}
-                className="h-4 w-4 accent-indigo-600"
+                className="h-4 w-4 accent-[#0A66C2]"
               />
               Available for Mentoring
             </label>
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-200">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#191919]">
               <input
                 type="checkbox"
                 checked={form.is_public}
                 onChange={(e) => setForm({ ...form, is_public: e.target.checked })}
-                className="h-4 w-4 accent-indigo-600"
+                className="h-4 w-4 accent-[#0A66C2]"
               />
               Make Profile Publicly Discoverable
             </label>

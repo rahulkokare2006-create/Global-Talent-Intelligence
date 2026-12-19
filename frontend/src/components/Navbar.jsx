@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Bell,
   Briefcase,
   ChevronDown,
   ClipboardCheck,
+  FileText,
   Home,
   MessageSquare,
   Search,
@@ -14,14 +15,6 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-
-const NAV_ITEMS = [
-  { to: "/dashboard", label: "Home", icon: Home },
-  { to: "/network", label: "My Network", icon: Users },
-  { to: "/jobs", label: "Jobs", icon: Briefcase },
-  { to: "/assessments", label: "Skill Assessment", icon: ClipboardCheck },
-  { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
-];
 
 const MOCK_NOTIFICATIONS = [
   {
@@ -60,8 +53,27 @@ export default function Navbar() {
   const { currentUser, isAuthenticated, switchDemoRole, logoutMock, searchQuery, setSearchQuery } =
     useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isPublicLanding = location.pathname === "/" && !isAuthenticated;
+
+  const homeRoute =
+    currentUser.role === "Company"
+      ? "/company"
+      : currentUser.role === "Professional"
+        ? "/professional/dashboard"
+        : "/dashboard";
+
+  const APP_NAV_ITEMS = [
+    { to: homeRoute, label: "Home", icon: Home },
+    { to: "/network", label: "My Network", icon: Users },
+    { to: "/jobs", label: "Jobs", icon: Briefcase },
+    { to: "/assessments", label: "Skill Assessment", icon: ClipboardCheck },
+    { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
+    { to: "/resume-builder", label: "Resume", icon: FileText },
+  ];
 
   function handleSearchSubmit(e) {
     e.preventDefault();
@@ -74,35 +86,57 @@ export default function Navbar() {
     setOpenMenu((prev) => (prev === name ? null : name));
   }
 
+  // LANDING PAGE TOP NAVIGATION
+  if (isPublicLanding) {
+    return (
+      <header className="sticky top-0 z-40 border-b border-[#D9DDE3] bg-white print:hidden">
+        <div className="mx-auto flex h-14 max-w-[1128px] items-center justify-between gap-4 px-4">
+          <Link to="/" className="flex items-center gap-2 shrink-0">
+            <div className="flex h-7 w-7 items-center justify-center rounded bg-[#0A66C2] text-sm font-bold text-white">
+              C
+            </div>
+            <span className="text-[17px] font-bold tracking-tight text-[#191919]">
+              Credentia
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-5 text-xs font-medium text-[#666666] md:flex">
+            <a href="#top" className="hover:text-[#0A66C2]">Home</a>
+            <a href="#how-it-works" className="hover:text-[#0A66C2]">How It Works</a>
+            <a href="#for-students" className="hover:text-[#0A66C2]">For Students</a>
+            <a href="#for-professionals" className="hover:text-[#0A66C2]">For Professionals</a>
+            <a href="#for-companies" className="hover:text-[#0A66C2]">For Companies</a>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              to="/login"
+              className="rounded border border-[#D9DDE3] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191919] hover:bg-[#F3F2EF]"
+            >
+              Login
+            </Link>
+            <Link
+              to="/register"
+              className="rounded bg-[#0A66C2] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#004182]"
+            >
+              Get Started
+            </Link>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  // APPLICATION TOP NAVIGATION
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D9DDE3] bg-white">
+    <header className="sticky top-0 z-40 border-b border-[#D9DDE3] bg-white print:hidden">
       <div className="mx-auto flex h-14 max-w-[1128px] items-center justify-between gap-3 px-4">
         {/* LEFT: Credentia Logo & Wordmark */}
         <div className="flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpenMenu(null)}>
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 28 28"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect width="28" height="28" rx="5" fill="#0A66C2" />
-              <path
-                d="M18.5 10.2C17.4 9.1 15.9 8.5 14.2 8.5C10.8 8.5 8.2 11 8.2 14C8.2 17 10.8 19.5 14.2 19.5C15.9 19.5 17.4 18.9 18.5 17.8"
-                stroke="white"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              />
-              <path
-                d="M13.5 14L15.4 15.9L19.8 11.4"
-                stroke="#E8F3FF"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <div className="flex h-7 w-7 items-center justify-center rounded bg-[#0A66C2] text-sm font-bold text-white">
+              C
+            </div>
             <span className="text-[17px] font-bold tracking-tight text-[#191919]">
               Credentia
             </span>
@@ -111,7 +145,7 @@ export default function Navbar() {
 
         {/* CENTRE: Main Navigation */}
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => {
+          {APP_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -119,18 +153,56 @@ export default function Navbar() {
                 to={item.to}
                 onClick={() => setOpenMenu(null)}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center border-b-2 px-3 py-1.5 text-[11px] font-medium transition-colors ${
+                  `flex flex-col items-center justify-center border-b-2 px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
                     isActive
                       ? "border-[#0A66C2] text-[#0A66C2]"
                       : "border-transparent text-[#666666] hover:text-[#191919]"
                   }`
                 }
               >
-                <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                <Icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
                 <span className="mt-0.5 whitespace-nowrap">{item.label}</span>
               </NavLink>
             );
           })}
+
+          {/* Career Tools Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => toggleMenu("tools")}
+              className="flex flex-col items-center justify-center border-b-2 border-transparent px-2.5 py-1.5 text-[11px] font-medium text-[#666666] hover:text-[#191919]"
+            >
+              <ChevronDown className="h-[17px] w-[17px]" strokeWidth={1.8} />
+              <span className="mt-0.5 whitespace-nowrap">Evidence & Tools</span>
+            </button>
+
+            {openMenu === "tools" && (
+              <div className="absolute left-0 mt-1.5 w-60 rounded-md border border-[#D9DDE3] bg-white p-1.5 text-xs shadow-sm">
+                <Link to="/evidence" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                  My Evidence Centre
+                </Link>
+                <Link to="/projects" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                  My Projects
+                </Link>
+                <Link to="/certificates" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                  My Certificates & Courses
+                </Link>
+                <Link to="/platforms" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                  Connect Developer Profiles
+                </Link>
+                <Link to="/credentials" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                  My Digital Credentials
+                </Link>
+                <Link to="/resume-builder" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 font-semibold text-[#0A66C2] hover:bg-[#E8F3FF]">
+                  Build My Resume (1-Click)
+                </Link>
+                <Link to="/roadmap" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                  Career Roadmap
+                </Link>
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* RIGHT: Search, Notifications, Messages, Profile */}
@@ -143,7 +215,7 @@ export default function Navbar() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skills, jobs, people..."
               aria-label="Global search"
-              className="h-8 w-52 rounded border border-[#D9DDE3] bg-[#F3F2EF] pl-8 pr-3 text-xs text-[#191919] placeholder-[#666666] focus:border-[#0A66C2] focus:bg-white focus:outline-none"
+              className="h-8 w-44 rounded border border-[#D9DDE3] bg-[#F3F2EF] pl-8 pr-3 text-xs text-[#191919] placeholder-[#666666] focus:border-[#0A66C2] focus:bg-white focus:outline-none"
             />
           </form>
 
@@ -210,133 +282,103 @@ export default function Navbar() {
           </div>
 
           {/* Profile Dropdown */}
-          {isAuthenticated ? (
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => toggleMenu("profile")}
-                className="flex items-center gap-1.5 rounded border border-transparent px-1.5 py-1 hover:bg-[#F3F2EF]"
-              >
-                <div
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white"
-                  style={{ backgroundColor: currentUser.avatarColor }}
-                >
-                  {currentUser.initials}
-                </div>
-                <div className="hidden text-left sm:block">
-                  <div className="text-xs font-medium leading-none text-[#191919]">
-                    {currentUser.name.split(" ")[0]}
-                  </div>
-                  <div className="mt-0.5 text-[10px] leading-none text-[#666666]">
-                    {currentUser.role}
-                  </div>
-                </div>
-                <ChevronDown className="h-3.5 w-3.5 text-[#666666]" />
-              </button>
-
-              {openMenu === "profile" && (
-                <div className="absolute right-0 mt-1.5 w-64 rounded-md border border-[#D9DDE3] bg-white p-2 shadow-sm">
-                  <div className="border-b border-[#D9DDE3] px-2 pb-2.5 pt-1">
-                    <div className="text-sm font-semibold text-[#191919]">{currentUser.name}</div>
-                    <div className="text-xs text-[#666666]">{currentUser.headline}</div>
-                  </div>
-
-                  <div className="py-1.5 text-xs">
-                    <Link
-                      to="/profile"
-                      onClick={() => setOpenMenu(null)}
-                      className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]"
-                    >
-                      Student Profile
-                    </Link>
-                    <Link
-                      to="/profile/professional"
-                      onClick={() => setOpenMenu(null)}
-                      className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]"
-                    >
-                      Professional Profile
-                    </Link>
-                    <Link
-                      to="/credentials"
-                      onClick={() => setOpenMenu(null)}
-                      className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]"
-                    >
-                      Digital Credentials
-                    </Link>
-                    <Link
-                      to="/roadmap"
-                      onClick={() => setOpenMenu(null)}
-                      className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]"
-                    >
-                      Career Roadmap
-                    </Link>
-                    <Link
-                      to="/company"
-                      onClick={() => setOpenMenu(null)}
-                      className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]"
-                    >
-                      Company Dashboard
-                    </Link>
-                  </div>
-
-                  <div className="border-t border-[#D9DDE3] px-2 py-2">
-                    <div className="mb-1.5 text-[11px] font-medium text-[#666666]">
-                      Demo Role View
-                    </div>
-                    <div className="grid grid-cols-3 gap-1">
-                      {["Student", "Professional", "Company"].map((role) => (
-                        <button
-                          key={role}
-                          type="button"
-                          onClick={() => {
-                            switchDemoRole(role);
-                            setOpenMenu(null);
-                            navigate(
-                              role === "Company"
-                                ? "/company"
-                                : role === "Professional"
-                                  ? "/profile/professional"
-                                  : "/dashboard"
-                            );
-                          }}
-                          className={`rounded border px-1.5 py-1 text-[11px] font-medium ${
-                            currentUser.role === role
-                              ? "border-[#0A66C2] bg-[#E8F3FF] text-[#0A66C2]"
-                              : "border-[#D9DDE3] bg-white text-[#666666] hover:bg-[#F3F2EF]"
-                          }`}
-                        >
-                          {role}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="border-t border-[#D9DDE3] pt-1 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        logoutMock();
-                        setOpenMenu(null);
-                        navigate("/login");
-                      }}
-                      className="w-full rounded px-2 py-1.5 text-left text-[#666666] hover:bg-[#F3F2EF] hover:text-[#191919]"
-                    >
-                      Sign out
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <Link
-              to="/login"
-              className="rounded border border-[#0A66C2] px-3 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#E8F3FF]"
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => toggleMenu("profile")}
+              className="flex items-center gap-1.5 rounded border border-transparent px-1.5 py-1 hover:bg-[#F3F2EF]"
             >
-              Sign in
-            </Link>
-          )}
+              <div
+                className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white"
+                style={{ backgroundColor: currentUser.avatarColor }}
+              >
+                {currentUser.initials}
+              </div>
+              <div className="hidden text-left sm:block">
+                <div className="text-xs font-medium leading-none text-[#191919]">
+                  {currentUser.name.split(" ")[0]}
+                </div>
+                <div className="mt-0.5 text-[10px] leading-none text-[#666666]">
+                  {currentUser.role}
+                </div>
+              </div>
+              <ChevronDown className="h-3.5 w-3.5 text-[#666666]" />
+            </button>
 
-          {/* Mobile Nav Toggle */}
+            {openMenu === "profile" && (
+              <div className="absolute right-0 mt-1.5 w-64 rounded-md border border-[#D9DDE3] bg-white p-2 shadow-sm">
+                <div className="border-b border-[#D9DDE3] px-2 pb-2.5 pt-1">
+                  <div className="text-sm font-semibold text-[#191919]">{currentUser.name}</div>
+                  <div className="text-xs text-[#666666]">{currentUser.headline}</div>
+                </div>
+
+                <div className="py-1.5 text-xs">
+                  <Link to="/profile" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                    Student Profile
+                  </Link>
+                  <Link to="/professional/dashboard" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                    Professional Dashboard
+                  </Link>
+                  <Link to="/profile/professional" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                    Professional Profile
+                  </Link>
+                  <Link to="/professional" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 font-medium text-[#0A66C2] hover:bg-[#E8F3FF]">
+                    Professional Workspace (Live)
+                  </Link>
+                  <Link to="/company" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                    Company Dashboard
+                  </Link>
+                </div>
+
+                <div className="border-t border-[#D9DDE3] px-2 py-2">
+                  <div className="mb-1.5 text-[11px] font-medium text-[#666666]">
+                    Demo Role View
+                  </div>
+                  <div className="grid grid-cols-3 gap-1">
+                    {["Student", "Professional", "Company"].map((role) => (
+                      <button
+                        key={role}
+                        type="button"
+                        onClick={() => {
+                          switchDemoRole(role);
+                          setOpenMenu(null);
+                          navigate(
+                            role === "Company"
+                              ? "/company"
+                              : role === "Professional"
+                                ? "/professional/dashboard"
+                                : "/dashboard"
+                          );
+                        }}
+                        className={`rounded border px-1.5 py-1 text-[11px] font-medium ${
+                          currentUser.role === role
+                            ? "border-[#0A66C2] bg-[#E8F3FF] text-[#0A66C2]"
+                            : "border-[#D9DDE3] bg-white text-[#666666] hover:bg-[#F3F2EF]"
+                        }`}
+                      >
+                        {role}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border-t border-[#D9DDE3] pt-1 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logoutMock();
+                      setOpenMenu(null);
+                      navigate("/");
+                    }}
+                    className="w-full rounded px-2 py-1.5 text-left text-[#666666] hover:bg-[#F3F2EF] hover:text-[#191919]"
+                  >
+                    Sign out to Landing Page
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -348,39 +390,28 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-[#D9DDE3] bg-white px-4 py-3 md:hidden">
-          <form onSubmit={handleSearchSubmit} className="mb-3">
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills, jobs, people..."
-              className="h-9 w-full rounded border border-[#D9DDE3] bg-[#F3F2EF] px-3 text-xs text-[#191919]"
-            />
-          </form>
-          <div className="grid grid-cols-2 gap-1.5">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-2 rounded border px-3 py-2 text-xs font-medium ${
-                      isActive
-                        ? "border-[#0A66C2] bg-[#E8F3FF] text-[#0A66C2]"
-                        : "border-[#D9DDE3] bg-white text-[#191919]"
-                    }`
-                  }
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </NavLink>
-              );
-            })}
+          <div className="grid grid-cols-2 gap-1.5 text-xs">
+            {[
+              ...APP_NAV_ITEMS.map((i) => ({ to: i.to, label: i.label })),
+              { to: "/evidence", label: "My Evidence" },
+              { to: "/projects", label: "My Projects" },
+              { to: "/certificates", label: "Certificates & Courses" },
+              { to: "/platforms", label: "Developer Profiles" },
+              { to: "/credentials", label: "Digital Credentials" },
+              { to: "/roadmap", label: "Career Roadmap" },
+            ].map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className="rounded border border-[#D9DDE3] bg-white px-3 py-2 font-medium text-[#191919]"
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </div>
         </div>
       )}

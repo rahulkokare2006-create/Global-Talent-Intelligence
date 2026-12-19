@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="mt-12 border-t border-[#D9DDE3] bg-white">
+    <footer className="mt-12 border-t border-[#D9DDE3] bg-white print:hidden">
       <div className="mx-auto max-w-[1128px] px-4 py-8">
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div>
@@ -15,45 +15,44 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-[#666666]">
-              Global Talent Intelligence Platform built around verified skills, transparent evidence, and fair opportunity discovery.
+              Don&apos;t just claim your skills. Prove them. Evidence-based Global Talent Intelligence Platform.
             </p>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-[#191919]">
-              Platform
+              Verification & Tools
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-xs text-[#666666]">
-              <li><Link to="/dashboard" className="hover:text-[#0A66C2] hover:underline">Home Feed</Link></li>
+              <li><Link to="/evidence" className="hover:text-[#0A66C2] hover:underline">My Evidence Centre</Link></li>
               <li><Link to="/assessments" className="hover:text-[#0A66C2] hover:underline">Skill Assessments</Link></li>
               <li><Link to="/credentials" className="hover:text-[#0A66C2] hover:underline">Digital Credentials</Link></li>
-              <li><Link to="/leaderboard" className="hover:text-[#0A66C2] hover:underline">Talent Leaderboard</Link></li>
+              <li><Link to="/resume-builder" className="hover:text-[#0A66C2] hover:underline">Build My Resume</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-[#191919]">
-              Careers & Hiring
+              Opportunities & Network
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-xs text-[#666666]">
               <li><Link to="/jobs" className="hover:text-[#0A66C2] hover:underline">Browse Jobs</Link></li>
+              <li><Link to="/leaderboard" className="hover:text-[#0A66C2] hover:underline">Talent Leaderboard</Link></li>
               <li><Link to="/roadmap" className="hover:text-[#0A66C2] hover:underline">Career Roadmap</Link></li>
-              <li><Link to="/network" className="hover:text-[#0A66C2] hover:underline">My Network</Link></li>
               <li><Link to="/company" className="hover:text-[#0A66C2] hover:underline">Company Dashboard</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-[#191919]">
-              Contact & Integrity
+              Company & Legal
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-xs text-[#666666]">
-              <li>support@credentia.platform</li>
-              <li>verification@credentia.platform</li>
-              <li>Pune & Bengaluru, India</li>
-              <li className="pt-1 text-[11px] text-[#666666]">
-                Rankings reflect verified evidence only, never popularity.
-              </li>
+              <li><Link to="/#why-credentia" className="hover:text-[#0A66C2] hover:underline">About</Link></li>
+              <li><a href="mailto:support@credentia.platform" className="hover:text-[#0A66C2] hover:underline">Contact</a></li>
+              <li><Link to="/credentials/verify" className="hover:text-[#0A66C2] hover:underline">Privacy</Link></li>
+              <li><Link to="/credentials/verify" className="hover:text-[#0A66C2] hover:underline">Terms</Link></li>
+              <li><Link to="/#how-it-works" className="hover:text-[#0A66C2] hover:underline">Help</Link></li>
             </ul>
           </div>
         </div>

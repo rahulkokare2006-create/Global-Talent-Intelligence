@@ -7,8 +7,14 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import StudentDashboardPage from "./pages/StudentDashboardPage";
 import StudentProfilePage from "./pages/StudentProfilePage";
+import ProfessionalDashboardPage from "./pages/ProfessionalDashboardPage";
 import ProfessionalProfilePage from "./pages/ProfessionalProfilePage";
 import ProfessionalPage from "./modules/professional/ProfessionalPage";
+import CertificatesCoursesPage from "./pages/CertificatesCoursesPage";
+import ProjectsPage from "./pages/ProjectsPage";
+import DeveloperPlatformsPage from "./pages/DeveloperPlatformsPage";
+import EvidenceCentrePage from "./pages/EvidenceCentrePage";
+import ResumeBuilderPage from "./pages/ResumeBuilderPage";
 import AssessmentPage from "./modules/assessment/AssessmentPage";
 import CredentialsPage from "./pages/CredentialsPage";
 import CredentialVerifyPage from "./pages/CredentialVerifyPage";
@@ -31,8 +37,14 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/dashboard" element={<StudentDashboardPage />} />
             <Route path="/profile" element={<StudentProfilePage />} />
+            <Route path="/professional/dashboard" element={<ProfessionalDashboardPage />} />
             <Route path="/profile/professional" element={<ProfessionalProfilePage />} />
             <Route path="/professional" element={<ProfessionalPage />} />
+            <Route path="/certificates" element={<CertificatesCoursesPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/platforms" element={<DeveloperPlatformsPage />} />
+            <Route path="/evidence" element={<EvidenceCentrePage />} />
+            <Route path="/resume-builder" element={<ResumeBuilderPage />} />
             <Route path="/assessments" element={<AssessmentPage />} />
             <Route path="/credentials" element={<CredentialsPage />} />
             <Route path="/credentials/verify" element={<CredentialVerifyPage />} />

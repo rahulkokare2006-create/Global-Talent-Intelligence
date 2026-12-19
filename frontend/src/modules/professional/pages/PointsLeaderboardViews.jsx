@@ -31,9 +31,9 @@ export function PointsView({ activeUser }) {
       />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Total Points" value={data.total_points} accent="text-emerald-300" />
-        <StatCard label="Confirmed Mentorship Sessions" value={data.confirmed_mentorship_sessions} accent="text-indigo-300" />
-        <StatCard label="Credited Sessions" value={data.credited_sessions} sublabel="Max 3/student/month" accent="text-sky-300" />
+        <StatCard label="Total Points" value={data.total_points} accent="text-[#188038]" />
+        <StatCard label="Confirmed Mentorship Sessions" value={data.confirmed_mentorship_sessions} accent="text-[#0A66C2]" />
+        <StatCard label="Credited Sessions" value={data.credited_sessions} sublabel="Max 3/student/month" accent="text-[#0A66C2]" />
       </div>
 
       <Banner tone="sky" title="Active Reward Rules">
@@ -49,7 +49,7 @@ export function PointsView({ activeUser }) {
       ) : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-950/60 text-xs uppercase text-slate-400">
+            <thead className="border-b border-[#D9DDE3] bg-[#F8F9FA] text-xs uppercase text-[#666666]">
               <tr>
                 <th className="px-4 py-3">Points</th>
                 <th className="px-4 py-3">Reason</th>
@@ -58,14 +58,14 @@ export function PointsView({ activeUser }) {
                 <th className="px-4 py-3">Awarded At</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-[#D9DDE3]">
               {txItems.map((tx) => (
-                <tr key={tx.id} className="hover:bg-slate-800/30">
+                <tr key={tx.id} className="hover:bg-[#F3F2EF]">
                   <td className="px-4 py-3"><Badge tone="emerald">+{tx.points}</Badge></td>
-                  <td className="px-4 py-3 text-slate-100">{tx.reason}</td>
-                  <td className="px-4 py-3 text-slate-300">{tx.student_name || tx.student_id}</td>
-                  <td className="px-4 py-3 text-xs text-slate-400">{tx.credit_month}</td>
-                  <td className="px-4 py-3 text-xs text-slate-400">{formatDateTime(tx.created_at)}</td>
+                  <td className="px-4 py-3 text-[#191919]">{tx.reason}</td>
+                  <td className="px-4 py-3 text-[#374151]">{tx.student_name || tx.student_id}</td>
+                  <td className="px-4 py-3 text-xs text-[#666666]">{tx.credit_month}</td>
+                  <td className="px-4 py-3 text-xs text-[#666666]">{formatDateTime(tx.created_at)}</td>
                 </tr>
               ))}
             </tbody>
@@ -107,7 +107,7 @@ export function LeaderboardView({ navigate, onViewProfile }) {
       ) : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-950/60 text-xs uppercase text-slate-400">
+            <thead className="border-b border-[#D9DDE3] bg-[#F8F9FA] text-xs uppercase text-[#666666]">
               <tr>
                 <th className="px-4 py-3">Rank</th>
                 <th className="px-4 py-3">Professional</th>
@@ -116,22 +116,22 @@ export function LeaderboardView({ navigate, onViewProfile }) {
                 <th className="px-4 py-3">Profile</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-[#D9DDE3]">
               {items.map((row) => (
-                <tr key={row.professional_id} className="hover:bg-slate-800/30">
+                <tr key={row.professional_id} className="hover:bg-[#F3F2EF]">
                   <td className="px-4 py-3">
                     <Badge tone={row.rank === 1 ? "emerald" : row.rank <= 3 ? "indigo" : "slate"}>
                       #{row.rank}
                     </Badge>
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-medium text-white">{row.full_name}</p>
-                    <p className="text-xs text-slate-400">
+                    <p className="font-medium text-[#191919]">{row.full_name}</p>
+                    <p className="text-xs text-[#666666]">
                       {[row.current_designation, row.company].filter(Boolean).join(" at ") || row.headline || "Mentor"}
                     </p>
                   </td>
-                  <td className="px-4 py-3 font-semibold text-emerald-300">{row.total_points}</td>
-                  <td className="px-4 py-3 text-slate-200">{row.confirmed_mentorship_sessions}</td>
+                  <td className="px-4 py-3 font-semibold text-[#188038]">{row.total_points}</td>
+                  <td className="px-4 py-3 text-[#191919]">{row.confirmed_mentorship_sessions}</td>
                   <td className="px-4 py-3">
                     <Button
                       size="sm"
