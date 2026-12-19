@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const ROLES = [
   {
     id: "Student",
     title: "Student",
-    subtitle: "Verify skills, build projects, and get discovered for internships & roles.",
+    subtitle: "Verify skills, upload projects, and get discovered for internships & roles.",
   },
   {
     id: "Professional",
@@ -20,6 +21,25 @@ const ROLES = [
   },
 ];
 
+const ONBOARDING_STEPS = {
+  Student: [
+    "Complete your 13-section student profile",
+    "Upload certificates, courses, or projects to My Evidence",
+    "Connect GitHub, LeetCode, CodeChef, or HackerRank (mock preview)",
+    "Take a practical Skill Assessment to earn Level 1–4 verification",
+  ],
+  Professional: [
+    "Add current designation, career history, and leadership impact",
+    "Connect your public GitHub repositories",
+    "Verify specialist engineering skills through assessments",
+  ],
+  Company: [
+    "Review your Meridian Cloud company profile",
+    "Configure Blind Recruitment Mode for fair evaluation",
+    "Search candidates by verified skill levels and job match",
+  ],
+};
+
 export default function RegisterPage() {
   const { registerMock } = useAuth();
   const navigate = useNavigate();
@@ -29,8 +49,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [location, setLocation] = useState("");
+  const [onboardingStep, setOnboardingStep] = useState(false);
 
-  // Role-specific fields
   const [institution, setInstitution] = useState("");
   const [gradYear, setGradYear] = useState("2027");
   const [designation, setDesignation] = useState("");
@@ -56,14 +76,65 @@ export default function RegisterPage() {
       location: location || "India",
       company: companyName,
     });
+    setOnboardingStep(true);
+  }
 
+  function finishOnboarding() {
     if (role === "Company") {
       navigate("/company");
     } else if (role === "Professional") {
-      navigate("/profile/professional");
+      navigate("/professional/dashboard");
     } else {
       navigate("/dashboard");
     }
+  }
+
+  if (onboardingStep) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-10">
+        <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
+          <span className="inline-block rounded bg-[#E6F4EA] px-2.5 py-1 text-xs font-semibold text-[#188038]">
+            Account Created (Mock) · {role} Onboarding
+          </span>
+          <h1 className="mt-3 text-xl font-semibold text-[#191919]">
+            Welcome to Credentia{name ? `, ${name}` : ""}
+          </h1>
+          <p className="mt-1 text-xs text-[#666666]">
+            Here is your recommended {role.toLowerCase()} onboarding checklist:
+          </p>
+
+          <ul className="mt-4 space-y-2.5">
+            {ONBOARDING_STEPS[role].map((step) => (
+              <li
+                key={step}
+                className="flex items-start gap-2.5 rounded border border-[#D9DDE3] bg-[#F8F9FA] p-3 text-xs text-[#191919]"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0A66C2]" />
+                <span>{step}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={finishOnboarding}
+              className="rounded bg-[#0A66C2] px-5 py-2 text-xs font-semibold text-white hover:bg-[#004182]"
+            >
+              Continue to {role} Dashboard
+            </button>
+            {role === "Student" && (
+              <Link
+                to="/evidence"
+                className="rounded border border-[#D9DDE3] bg-white px-4 py-2 text-xs font-semibold text-[#191919] hover:bg-[#F3F2EF]"
+              >
+                Open My Evidence Centre
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -71,10 +142,9 @@ export default function RegisterPage() {
       <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
         <h1 className="text-xl font-semibold text-[#191919]">Create your Credentia account</h1>
         <p className="mt-1 text-xs text-[#666666]">
-          Select your role to customize your onboarding details (mock registration).
+          Select your role to customize your registration and onboarding (mock registration).
         </p>
 
-        {/* Role Selector */}
         <div className="mt-5 grid gap-2.5 sm:grid-cols-3">
           {ROLES.map((item) => {
             const selected = role === item.id;
@@ -157,13 +227,10 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Role-Specific Fields */}
           {role === "Student" && (
             <div className="grid gap-4 rounded-md border border-[#D9DDE3] bg-[#F8F9FA] p-3.5 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-[#191919]">
-                  College / University
-                </label>
+                <label className="block text-xs font-medium text-[#191919]">College / University</label>
                 <input
                   type="text"
                   required
@@ -174,9 +241,7 @@ export default function RegisterPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#191919]">
-                  Expected Graduation Year
-                </label>
+                <label className="block text-xs font-medium text-[#191919]">Expected Graduation Year</label>
                 <input
                   type="text"
                   value={gradYear}

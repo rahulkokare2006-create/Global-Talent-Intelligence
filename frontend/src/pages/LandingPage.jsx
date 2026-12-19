@@ -2,30 +2,30 @@ import { Link } from "react-router-dom";
 import {
   Award,
   Briefcase,
+  Building2,
   CheckCircle2,
   ClipboardCheck,
   FileCheck2,
   GraduationCap,
   ShieldCheck,
-  Building2,
   UserCheck,
 } from "lucide-react";
 
 export default function LandingPage() {
   return (
-    <div className="bg-[#F3F2EF]">
+    <div id="top" className="bg-[#F3F2EF]">
       {/* HERO SECTION */}
       <section className="border-b border-[#D9DDE3] bg-white">
         <div className="mx-auto grid max-w-[1128px] items-center gap-10 px-4 py-12 md:grid-cols-12 md:py-16">
           <div className="md:col-span-7">
             <span className="inline-block rounded bg-[#E8F3FF] px-2.5 py-1 text-xs font-semibold text-[#0A66C2]">
-              Global Talent Intelligence Platform
+              Don&apos;t just claim your skills. Prove them.
             </span>
             <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#191919] sm:text-4xl">
-              Your Skills Deserve to Be Recognised.
+              Your Skills Deserve More Than a Resume.
             </h1>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#666666]">
-              Demonstrate your abilities, earn trusted credentials and connect with opportunities worldwide.
+              Demonstrate what you can do, build trusted credentials and get discovered through your actual abilities.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -33,30 +33,29 @@ export default function LandingPage() {
                 to="/register"
                 className="rounded bg-[#0A66C2] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#004182]"
               >
-                Get Started
+                Create Free Account
               </Link>
-              <Link
-                to="/leaderboard"
+              <a
+                href="#how-it-works"
                 className="rounded border border-[#D9DDE3] bg-white px-5 py-2.5 text-sm font-semibold text-[#191919] hover:bg-[#F3F2EF]"
               >
-                Explore Talent
-              </Link>
+                Explore How It Works
+              </a>
               <Link
-                to="/dashboard"
+                to="/login"
                 className="px-2 py-2 text-sm font-medium text-[#0A66C2] hover:underline"
               >
-                Open Student Demo →
+                Sign in →
               </Link>
             </div>
           </div>
 
-          {/* Subtle, practical skill verification representation */}
           <div className="md:col-span-5">
             <div className="rounded-lg border border-[#D9DDE3] bg-[#F8F9FA] p-5">
               <div className="flex items-center justify-between border-b border-[#D9DDE3] pb-3">
                 <div>
                   <div className="text-xs font-medium text-[#666666]">
-                    Skill Verification Record
+                    Evidence-Based Skill Record
                   </div>
                   <div className="text-sm font-semibold text-[#191919]">
                     SQL & Relational Modeling
@@ -68,18 +67,18 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <div className="mt-4 space-y-2.5 text-xs">
+              <div className="mt-4 space-y-2 text-xs">
                 <div className="flex items-center justify-between rounded border border-[#D9DDE3] bg-white px-3 py-2">
-                  <span className="text-[#666666]">Assessment Evidence</span>
-                  <span className="font-medium text-[#191919]">Query Lab · 89/100</span>
+                  <span className="text-[#666666]">Practical Assessment</span>
+                  <span className="font-medium text-[#191919]">Query Optimization · 89/100</span>
                 </div>
                 <div className="flex items-center justify-between rounded border border-[#D9DDE3] bg-white px-3 py-2">
-                  <span className="text-[#666666]">Credential Status</span>
-                  <span className="font-medium text-[#188038]">Active · CRD-2026-8841</span>
+                  <span className="text-[#666666]">Verified Project</span>
+                  <span className="font-medium text-[#191919]">QueryTrace Analyzer</span>
                 </div>
                 <div className="flex items-center justify-between rounded border border-[#D9DDE3] bg-white px-3 py-2">
-                  <span className="text-[#666666]">Ranking Principle</span>
-                  <span className="font-medium text-[#191919]">Evidence-based only</span>
+                  <span className="text-[#666666]">Digital Credential</span>
+                  <span className="font-medium text-[#188038]">CRD-2026-8841 · Active</span>
                 </div>
               </div>
             </div>
@@ -88,11 +87,11 @@ export default function LandingPage() {
       </section>
 
       {/* 1. HOW CREDENTIA WORKS */}
-      <section className="mx-auto max-w-[1128px] px-4 py-12">
+      <section id="how-it-works" className="mx-auto max-w-[1128px] px-4 py-12">
         <div className="mb-6">
-          <h2 className="text-xl font-semibold text-[#191919]">How Credentia Works</h2>
+          <h2 className="text-xl font-semibold text-[#191919]">1. How Credentia Works</h2>
           <p className="mt-1 text-sm text-[#666666]">
-            A straightforward four-step path from practical proof to verified career discovery.
+            A practical path from submitting evidence and passing assessments to earning trusted credentials.
           </p>
         </div>
 
@@ -100,26 +99,26 @@ export default function LandingPage() {
           {[
             {
               step: "1",
-              title: "Demonstrate your skills",
-              desc: "Complete coding, debugging, adaptive, and explanation-based assessments.",
-              icon: ClipboardCheck,
-            },
-            {
-              step: "2",
-              title: "Verify your achievements",
-              desc: "Pair test outcomes with real projects, internships, and measurable work.",
+              title: "Submit Real Evidence",
+              desc: "Upload projects, certificates, courses, internships, and connect developer profiles.",
               icon: FileCheck2,
             },
             {
+              step: "2",
+              title: "Verify Your Skills",
+              desc: "Complete practical coding, debugging, adaptive, and explanation-based assessments.",
+              icon: ClipboardCheck,
+            },
+            {
               step: "3",
-              title: "Earn digital credentials",
-              desc: "Receive structured Level 0–4 credentials with transparent evidence records.",
+              title: "Earn Digital Credentials",
+              desc: "Receive Level 0–4 skill credentials backed by transparent evidence records.",
               icon: Award,
             },
             {
               step: "4",
-              title: "Get discovered by recruiters",
-              desc: "Match with companies searching by verified skills rather than pedigree.",
+              title: "Get Discovered Fairly",
+              desc: "Connect with recruiters searching by verified abilities instead of resume buzzwords.",
               icon: Briefcase,
             },
           ].map((item) => {
@@ -140,100 +139,93 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2, 3, 4: FOR STUDENTS, PROFESSIONALS, COMPANIES */}
+      {/* 2, 3, 4, 5: CORE PLATFORM PILLARS */}
+      <section className="mx-auto max-w-[1128px] px-4 pb-12">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              num: "2. Skill Verification",
+              text: "Distinguish Credentia Verified Skills (Levels 1–4) from unverified claims. Uploading a certificate alone never auto-verifies a skill.",
+            },
+            {
+              num: "3. Digital Credentials",
+              text: "Track issuance, expiry, issuer trust, and revocation status in a structured credential wallet and verification portal.",
+            },
+            {
+              num: "4. Professional Identity",
+              text: "Build a complete profile combining projects, coding platforms, research, internships, and one-click ATS-friendly resumes.",
+            },
+            {
+              num: "5. Talent Discovery",
+              text: "Evidence-only leaderboards and blind recruitment tools ensure opportunities reflect ability rather than popularity or college labels.",
+            },
+          ].map((pillar) => (
+            <div key={pillar.num} className="rounded-lg border border-[#D9DDE3] bg-white p-5">
+              <h3 className="text-sm font-semibold text-[#0A66C2]">{pillar.num}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#666666]">{pillar.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6, 7, 8: FOR STUDENTS, PROFESSIONALS, COMPANIES */}
       <section className="mx-auto max-w-[1128px] px-4 pb-12">
         <div className="grid gap-5 md:grid-cols-3">
-          <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
+          <div id="for-students" className="rounded-lg border border-[#D9DDE3] bg-white p-6">
             <div className="flex items-center gap-2.5">
               <GraduationCap className="h-5 w-5 text-[#0A66C2]" />
-              <h3 className="text-base font-semibold text-[#191919]">For Students</h3>
+              <h3 className="text-base font-semibold text-[#191919]">6. For Students</h3>
             </div>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#666666]">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Prove your abilities beyond marksheets and university names.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Build your professional identity with verified projects.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Discover internships and entry-level roles matched to your skills.</span>
-              </li>
+            <ul className="mt-4 space-y-2 text-xs text-[#666666]">
+              <li>• Prove your abilities with projects, coding profiles, and assessments.</li>
+              <li>• Build a 13-section verified student profile and 1-click resume.</li>
+              <li>• Follow personalized career roadmaps to close missing skill gaps.</li>
             </ul>
-            <Link
-              to="/dashboard"
-              className="mt-5 inline-block text-xs font-semibold text-[#0A66C2] hover:underline"
-            >
-              View Student Dashboard →
+            <Link to="/dashboard" className="mt-5 inline-block text-xs font-semibold text-[#0A66C2] hover:underline">
+              Explore Student Dashboard →
             </Link>
           </div>
 
-          <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
+          <div id="for-professionals" className="rounded-lg border border-[#D9DDE3] bg-white p-6">
             <div className="flex items-center gap-2.5">
               <UserCheck className="h-5 w-5 text-[#0A66C2]" />
-              <h3 className="text-base font-semibold text-[#191919]">For Professionals</h3>
+              <h3 className="text-base font-semibold text-[#191919]">7. For Professionals</h3>
             </div>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#666666]">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Showcase production experience, leadership, and mentoring impact.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Build professional credibility backed by verified credentials.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Connect with senior engineering teams and specialist opportunities.</span>
-              </li>
+            <ul className="mt-4 space-y-2 text-xs text-[#666666]">
+              <li>• Showcase career history, architecture projects, and mentoring impact.</li>
+              <li>• Earn specialist Level 3–4 credentials backed by practical evaluations.</li>
+              <li>• Connect with peers and senior engineering opportunities.</li>
             </ul>
-            <Link
-              to="/profile/professional"
-              className="mt-5 inline-block text-xs font-semibold text-[#0A66C2] hover:underline"
-            >
-              View Professional Profile →
+            <Link to="/professional/dashboard" className="mt-5 inline-block text-xs font-semibold text-[#0A66C2] hover:underline">
+              Explore Professional Dashboard →
             </Link>
           </div>
 
-          <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
+          <div id="for-companies" className="rounded-lg border border-[#D9DDE3] bg-white p-6">
             <div className="flex items-center gap-2.5">
               <Building2 className="h-5 w-5 text-[#0A66C2]" />
-              <h3 className="text-base font-semibold text-[#191919]">For Companies</h3>
+              <h3 className="text-base font-semibold text-[#191919]">8. For Companies</h3>
             </div>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#666666]">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Discover verified talent with transparent evidence and match scores.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Search by demonstrated skills and verified Level 0–4 benchmarks.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
-                <span>Evaluate fairly using Blind Recruitment Mode before shortlisting.</span>
-              </li>
+            <ul className="mt-4 space-y-2 text-xs text-[#666666]">
+              <li>• Search candidates by demonstrated skills and verified Level 0–4 mastery.</li>
+              <li>• Inspect matching vs. missing skills and real project evidence.</li>
+              <li>• Enable Blind Recruitment Mode to evaluate fairly before shortlisting.</li>
             </ul>
-            <Link
-              to="/company"
-              className="mt-5 inline-block text-xs font-semibold text-[#0A66C2] hover:underline"
-            >
-              Open Company Dashboard →
+            <Link to="/company" className="mt-5 inline-block text-xs font-semibold text-[#0A66C2] hover:underline">
+              Explore Company Dashboard →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 5. WHY CREDENTIA */}
-      <section className="border-t border-[#D9DDE3] bg-white py-12">
+      {/* 9. WHY CREDENTIA */}
+      <section id="why-credentia" className="border-t border-[#D9DDE3] bg-white py-12">
         <div className="mx-auto max-w-[1128px] px-4">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-xl font-semibold text-[#191919]">Why Credentia?</h2>
+              <h2 className="text-xl font-semibold text-[#191919]">9. Why Credentia?</h2>
               <p className="mt-1 text-sm text-[#666666]">
-                Designed for trust, clarity, and merit-based career progression.
+                A trustworthy talent platform built on evidence, clarity, and fairness.
               </p>
             </div>
             <ShieldCheck className="h-6 w-6 text-[#0A66C2]" />
@@ -242,26 +234,23 @@ export default function LandingPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                title: "Evidence-based skill assessment",
-                text: "Every verified level links back to practical coding, debugging, and written reasoning evidence.",
+                title: "Evidence over claims",
+                text: "Likes, followers, and ordinary posts never increase your Credentia Rank.",
               },
               {
-                title: "Transparent skill levels",
-                text: "Clear 0–4 scale (No evidence to Advanced) separates verified mastery from self-reported claims.",
+                title: "Fair & transparent",
+                text: "Clear 0–4 skill levels explain exactly what was assessed and why.",
               },
               {
-                title: "Fair talent discovery",
-                text: "Likes, followers, and college labels never inflate your Credentia Rank.",
+                title: "No false verification",
+                text: "Self-reported claims and uploaded certificates stay clearly marked until verified.",
               },
               {
-                title: "Verifiable credentials",
-                text: "Track issuance, expiry, issuer trust, and revocation status in one organized ledger.",
+                title: "Built for daily use",
+                text: "Calm, practical tools for students, professionals, and hiring teams.",
               },
             ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-lg border border-[#D9DDE3] bg-[#F8F9FA] p-4"
-              >
+              <div key={item.title} className="rounded-lg border border-[#D9DDE3] bg-[#F8F9FA] p-4">
                 <h3 className="text-sm font-semibold text-[#191919]">{item.title}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#666666]">{item.text}</p>
               </div>
