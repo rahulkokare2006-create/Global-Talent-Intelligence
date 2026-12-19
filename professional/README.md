@@ -2,37 +2,56 @@
 
 **Owner:** Developer 3  
 **FastAPI Prefix:** `/api/v1/professional`  
-**Status:** Architecture & documentation ready (implementation not started)
+**Status:** Implemented (Backend + Frontend + Tests)
 
 ---
 
-## Developer Responsibilities
+## Implemented Features
 
-Developer 3 owns candidate/professional identity profiles and credential portfolios:
-- Core professional profile management (headline, bio, location, availability, links)
-- Work experience, education, certifications, and self-reported vs. verified skills
-- Portfolio items and resume/credential metadata tied to `user_id`
-- Frontend profile & portfolio views under `frontend/` when UI development begins
-
----
-
-## FastAPI & Shared SQLite Integration
-
-- **Router Mounting:** Expose `router = APIRouter()` in `professional/router.py` and mount it in [`../backend/main.py`](../backend/main.py) at `/api/v1/professional`.
-- **Database Access:** Import `Base` and `get_db` from `backend.database` so all profile and portfolio tables reside in the single shared SQLite database (`data/talent_intelligence.db`).
-- **Common Identity:** All profile records use the shared `user_id` primary/foreign key specified in [`../docs/API_CONTRACTS.md`](../docs/API_CONTRACTS.md).
-- **Cross-Module Consumers:** `ranking/` and `recruitment/` read candidate profile summaries via agreed service methods or API contracts.
+- **Professional Profile Management:** Full create/view/edit/update, public profile view, weighted profile completion percentage with exact missing items.
+- **Work Experience Management:** Full CRUD with employment types, current role handling, and skills used.
+- **Education Management:** Full CRUD (institution, degree, field of study, start/graduation years, description; excludes marks/GPA).
+- **Certifications & Skills:** Certification CRUD plus strict separation between self-reported skills (`source = "self_reported"`, `is_verified = False` enforced by SQLite `CHECK` constraints) and read-only assessment-verified skills from Developer 1.
+- **Portfolio Management:** Full CRUD with technologies, live URL, GitHub URL, image URL, and completion date.
+- **Resume Management:** External URL metadata (`storage_type = "external_url"`) **and** real validated file upload storage (`storage_type = "uploaded_file"`, `.pdf/.doc/.docx`, max 5 MB, magic-byte validation, safe download endpoint), plus default resume selection.
+- **Verified Student Discovery:** Search/filter by name, skill, education, and verification status. Honestly reports when Developer 1's `assessment_*` tables are unavailable rather than fabricating verified records.
+- **Student Referral System:** Submit referrals, track status (`Submitted` → `Reviewed` → `Verified Hire`) with audit history, authorized status updates. Referral points are intentionally disabled pending team PRD alignment.
+- **Mentorship System:** Browse available mentors, request mentorship, accept/reject/cancel, schedule sessions, mark completed (0 points), and student confirmation (50 points inside an atomic SQLite `BEGIN IMMEDIATE` transaction, capped at 3 credited sessions per student per UTC month, duplicate-credit prevented by `UNIQUE(mentorship_id)`).
+- **Professional Points & Leaderboard:** Immutable point ledger (`points = 50` DB check constraint) and SQL-aggregated global leaderboard with profile links.
 
 ---
 
-## Recommended Internal Layout (When Development Starts)
+## Authentication Note
+
+Shared JWT authentication is not implemented yet (see [`../docs/API_CONTRACTS.md`](../docs/API_CONTRACTS.md)). Private and mutating endpoints verify the acting user via the `X-User-Id` header against the shared `users` table and enforce ownership and role authorization checks.
+
+---
+
+## Database Tables (`professional_*`)
+
+- `professional_profiles`
+- `professional_experiences`
+- `professional_educations`
+- `professional_certifications`
+- `professional_skills`
+- `professional_portfolio_projects`
+- `professional_resumes`
+- `professional_referrals`
+- `professional_mentorships`
+- `professional_point_transactions`
+
+---
+
+## Internal Layout
 
 ```text
 professional/
 ├── __init__.py
-├── router.py      # FastAPI APIRouter endpoints (/api/v1/professional/*)
-├── models.py      # SQLAlchemy models inheriting from backend.database.Base
-├── schemas.py     # Pydantic request/response schemas
-├── service.py     # Profile & portfolio CRUD and lookup helpers
+├── models.py          # SQLAlchemy models inheriting from backend.database.Base
+├── schemas.py         # Pydantic v2 request/response validation schemas
+├── service.py         # Business logic, transactions, cross-module read-only checks
+├── router.py          # FastAPI APIRouter mounted at /api/v1/professional
+├── tests/
+│   └── test_professional_api.py
 └── README.md
 ```
