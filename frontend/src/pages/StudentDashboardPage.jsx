@@ -75,7 +75,7 @@ export default function StudentDashboardPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1128px] px-4 py-6 space-y-5">
+    <div className="mx-auto max-w-[1128px] space-y-5 overflow-x-hidden px-4 py-6">
       {/* DASHBOARD HEADER & QUICK ACTIONS */}
       <section className="rounded-lg border border-[#D9DDE3] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -152,9 +152,9 @@ export default function StudentDashboardPage() {
       </section>
 
       {/* 3-COLUMN WORKSPACE */}
-      <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)_300px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[240px_minmax(0,1fr)_300px]">
         {/* LEFT SIDEBAR */}
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-[#666666]">
               Verified Skill Summary
@@ -226,7 +226,7 @@ export default function StudentDashboardPage() {
         </aside>
 
         {/* CENTRE SECTION: Post Composer & Activity Feed */}
-        <section className="space-y-4">
+        <section className="min-w-0 space-y-4">
           <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
             <form onSubmit={handlePublish}>
               <div className="flex items-start gap-3">

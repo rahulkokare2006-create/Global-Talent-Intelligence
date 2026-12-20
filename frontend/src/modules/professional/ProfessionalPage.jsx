@@ -222,7 +222,7 @@ export default function ProfessionalPage({ activeUser: activeUserProp }) {
   }
 
   return (
-    <div className="mx-auto max-w-[1128px] space-y-4 px-4 py-6">
+    <div className="mx-auto max-w-[1128px] space-y-4 overflow-x-hidden px-4 py-6">
       {!activeUserProp && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D9DDE3] bg-white px-5 py-3">
           <div>
@@ -256,9 +256,9 @@ export default function ProfessionalPage({ activeUser: activeUserProp }) {
         </div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[248px_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[248px_minmax(0,1fr)]">
         {/* Sidebar navigation matching Credentia card styling */}
-        <aside className="h-fit rounded-lg border border-[#D9DDE3] bg-white p-3.5 lg:sticky lg:top-[72px]">
+        <aside className="min-w-0 h-fit rounded-lg border border-[#D9DDE3] bg-white p-3.5 lg:sticky lg:top-[72px]">
           <div className="mb-3 border-b border-[#D9DDE3] pb-3">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-[#0A66C2]">
               Developer 3 · Professional
