@@ -209,6 +209,7 @@ export function ResumeView({ activeUser, notify, onChanged }) {
   const [mode, setMode] = useState("upload"); // "upload" | "link"
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [downloadingId, setDownloadingId] = useState(null);
 
   const [linkForm, setLinkForm] = useState({ title: "", file_name: "", file_url: "", is_default: false });
   const [uploadTitle, setUploadTitle] = useState("");
@@ -308,6 +309,28 @@ export function ResumeView({ activeUser, notify, onChanged }) {
     }
   }
 
+  async function handleDownload(resume) {
+    setDownloadingId(resume.id);
+    try {
+      const blob = await professionalApi.downloadResume(
+        activeUser.user_id,
+        resume.download_url
+      );
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = resume.file_name || "resume";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch (err) {
+      notify(err.message, "error");
+    } finally {
+      setDownloadingId(null);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <SectionHeader
@@ -398,12 +421,14 @@ export function ResumeView({ activeUser, notify, onChanged }) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {r.storage_type === "uploaded_file" && r.download_url && (
-                    <a
-                      href={`${import.meta.env.VITE_API_BASE_URL || ""}${r.download_url}`}
-                      className="inline-flex items-center rounded-lg border border-[#0A66C2]/30 bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-medium text-[#004182] hover:bg-[#D4E8FF]"
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={downloadingId === r.id}
+                      onClick={() => handleDownload(r)}
                     >
-                      Download
-                    </a>
+                      {downloadingId === r.id ? "Downloading..." : "Download"}
+                    </Button>
                   )}
                   {r.storage_type === "external_url" && r.file_url && (
                     <a

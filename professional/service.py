@@ -1885,6 +1885,13 @@ def get_leaderboard(db: Session, page: int = 1, page_size: int = 20) -> dict[str
         .outerjoin(ProfessionalProfile, ProfessionalProfile.user_id == User.user_id)
         .outerjoin(points_subq, points_subq.c.professional_id == User.user_id)
         .outerjoin(confirmed_subq, confirmed_subq.c.professional_id == User.user_id)
+        # Exclude explicitly private profiles, while preserving users without a profile.
+        .filter(
+            or_(
+                ProfessionalProfile.user_id.is_(None),
+                ProfessionalProfile.is_public.is_(True),
+            )
+        )
         .filter(
             or_(
                 func.coalesce(points_subq.c.total_points, 0) > 0,

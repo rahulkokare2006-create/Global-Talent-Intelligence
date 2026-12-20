@@ -34,7 +34,7 @@ export const professionalApi = {
     apiRequest(`${BASE}/profiles/${userId}`, withUser(userId, { method: "PATCH", body: JSON.stringify(payload) })),
 
   // Experience
-  listExperiences: (userId) => apiRequest(`${BASE}/profiles/${userId}/experiences`),
+  listExperiences: (userId) => apiRequest(`${BASE}/profiles/${userId}/experiences`, withUser(userId)),
   createExperience: (userId, payload) =>
     apiRequest(`${BASE}/profiles/${userId}/experiences`, withUser(userId, { method: "POST", body: JSON.stringify(payload) })),
   updateExperience: (userId, id, payload) =>
@@ -43,7 +43,7 @@ export const professionalApi = {
     apiRequest(`${BASE}/profiles/${userId}/experiences/${id}`, withUser(userId, { method: "DELETE" })),
 
   // Education
-  listEducations: (userId) => apiRequest(`${BASE}/profiles/${userId}/educations`),
+  listEducations: (userId) => apiRequest(`${BASE}/profiles/${userId}/educations`, withUser(userId)),
   createEducation: (userId, payload) =>
     apiRequest(`${BASE}/profiles/${userId}/educations`, withUser(userId, { method: "POST", body: JSON.stringify(payload) })),
   updateEducation: (userId, id, payload) =>
@@ -52,7 +52,7 @@ export const professionalApi = {
     apiRequest(`${BASE}/profiles/${userId}/educations/${id}`, withUser(userId, { method: "DELETE" })),
 
   // Certifications
-  listCertifications: (userId) => apiRequest(`${BASE}/profiles/${userId}/certifications`),
+  listCertifications: (userId) => apiRequest(`${BASE}/profiles/${userId}/certifications`, withUser(userId)),
   createCertification: (userId, payload) =>
     apiRequest(`${BASE}/profiles/${userId}/certifications`, withUser(userId, { method: "POST", body: JSON.stringify(payload) })),
   updateCertification: (userId, id, payload) =>
@@ -61,7 +61,7 @@ export const professionalApi = {
     apiRequest(`${BASE}/profiles/${userId}/certifications/${id}`, withUser(userId, { method: "DELETE" })),
 
   // Skills
-  listSkills: (userId) => apiRequest(`${BASE}/profiles/${userId}/skills`),
+  listSkills: (userId) => apiRequest(`${BASE}/profiles/${userId}/skills`, withUser(userId)),
   createSkill: (userId, payload) =>
     apiRequest(`${BASE}/profiles/${userId}/skills`, withUser(userId, { method: "POST", body: JSON.stringify(payload) })),
   updateSkill: (userId, id, payload) =>
@@ -70,7 +70,7 @@ export const professionalApi = {
     apiRequest(`${BASE}/profiles/${userId}/skills/${id}`, withUser(userId, { method: "DELETE" })),
 
   // Portfolio
-  listPortfolio: (userId) => apiRequest(`${BASE}/profiles/${userId}/portfolio`),
+  listPortfolio: (userId) => apiRequest(`${BASE}/profiles/${userId}/portfolio`, withUser(userId)),
   createProject: (userId, payload) =>
     apiRequest(`${BASE}/profiles/${userId}/portfolio`, withUser(userId, { method: "POST", body: JSON.stringify(payload) })),
   updateProject: (userId, id, payload) =>
@@ -79,7 +79,26 @@ export const professionalApi = {
     apiRequest(`${BASE}/profiles/${userId}/portfolio/${id}`, withUser(userId, { method: "DELETE" })),
 
   // Resumes
-  listResumes: (userId) => apiRequest(`${BASE}/profiles/${userId}/resumes`),
+  downloadResume: async (userId, downloadUrl) => {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_BASE_URL || ""}${downloadUrl}`,
+      { headers: { "X-User-Id": userId } }
+    );
+
+    if (!response.ok) {
+      let message = `Request failed with status ${response.status}`;
+      try {
+        const payload = await response.json();
+        message = payload?.error?.details || payload?.message || message;
+      } catch {
+        // Keep the HTTP status message when the response is not JSON.
+      }
+      throw new Error(message);
+    }
+
+    return response.blob();
+  },
+  listResumes: (userId) => apiRequest(`${BASE}/profiles/${userId}/resumes`, withUser(userId)),
   createResumeLink: (userId, payload) =>
     apiRequest(`${BASE}/profiles/${userId}/resumes/link`, withUser(userId, { method: "POST", body: JSON.stringify(payload) })),
   uploadResume: (userId, payload) =>

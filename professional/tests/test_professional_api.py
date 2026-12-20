@@ -162,6 +162,41 @@ def test_profile_crud_completion_and_privacy(env):
     assert bad.status_code == 422
 
 
+
+def test_private_profile_sections_require_owner_or_admin(env):
+    client, _, _ = env
+    _create_profile(client, CANDIDATE_1, "Aarav Sharma")
+
+    section_urls = [
+        f"/api/v1/professional/profiles/{CANDIDATE_1}/experiences",
+        f"/api/v1/professional/profiles/{CANDIDATE_1}/educations",
+        f"/api/v1/professional/profiles/{CANDIDATE_1}/certifications",
+        f"/api/v1/professional/profiles/{CANDIDATE_1}/skills",
+        f"/api/v1/professional/profiles/{CANDIDATE_1}/portfolio",
+    ]
+
+    # Public profile sections remain anonymously readable.
+    for url in section_urls:
+        assert client.get(url).status_code == 200
+
+    # Make the profile private.
+    private_update = client.patch(
+        f"/api/v1/professional/profiles/{CANDIDATE_1}",
+        headers=_hdr(CANDIDATE_1),
+        json={"is_public": False},
+    )
+    assert private_update.status_code == 200
+
+    # Private sections must reject anonymous and unrelated users.
+    for url in section_urls:
+        assert client.get(url).status_code == 401
+        assert client.get(url, headers=_hdr(CANDIDATE_2)).status_code == 403
+
+        # Owner and admin retain access.
+        assert client.get(url, headers=_hdr(CANDIDATE_1)).status_code == 200
+        assert client.get(url, headers=_hdr(ADMIN_1)).status_code == 200
+
+
 def test_experience_education_certifications_portfolio(env):
     client, _, _ = env
     _create_profile(client, CANDIDATE_1, "Aarav Sharma")
@@ -317,9 +352,12 @@ def test_resume_external_link_and_validated_upload(env):
     assert ext.json()["data"]["download_url"] is None
     assert ext.json()["data"]["is_default"] is True
 
-    # Download on external link returns 400
+    # External resume download requires authentication; external URLs are not stored files.
     ext_id = ext.json()["data"]["id"]
-    assert client.get(f"/api/v1/professional/resumes/{ext_id}/download").status_code == 400
+    ext_url = f"/api/v1/professional/resumes/{ext_id}/download"
+    assert client.get(ext_url).status_code == 401
+    assert client.get(ext_url, headers=_hdr(CANDIDATE_2)).status_code == 403
+    assert client.get(ext_url, headers=_hdr(CANDIDATE_1)).status_code == 400
 
     # Fake PDF rejected by magic bytes
     fake_b64 = base64.b64encode(b"not a real pdf file").decode("ascii")
@@ -358,14 +396,25 @@ def test_resume_external_link_and_validated_upload(env):
     assert up_data["file_size_bytes"] == len(valid_pdf)
     assert len(list(resumes_dir.glob("*.pdf"))) == 1
 
-    dl = client.get(up_data["download_url"])
+    # Resume downloads are restricted to the owner or an admin.
+    dl_url = up_data["download_url"]
+    assert client.get(dl_url).status_code == 401
+    assert client.get(dl_url, headers=_hdr(CANDIDATE_2)).status_code == 403
+
+    dl = client.get(dl_url, headers=_hdr(CANDIDATE_1))
     assert dl.status_code == 200
     assert dl.content == valid_pdf
 
     # Delete removes disk file and promotes remaining resume to default
     assert client.delete(f"/api/v1/professional/profiles/{CANDIDATE_1}/resumes/{up_data['id']}", headers=_hdr(CANDIDATE_1)).status_code == 200
     assert len(list(resumes_dir.glob("*.pdf"))) == 0
-    remaining = client.get(f"/api/v1/professional/profiles/{CANDIDATE_1}/resumes").json()["data"]
+    list_url = f"/api/v1/professional/profiles/{CANDIDATE_1}/resumes"
+    assert client.get(list_url).status_code == 401
+    assert client.get(list_url, headers=_hdr(CANDIDATE_2)).status_code == 403
+
+    remaining_response = client.get(list_url, headers=_hdr(CANDIDATE_1))
+    assert remaining_response.status_code == 200
+    remaining = remaining_response.json()["data"]
     assert len(remaining) == 1
     assert remaining[0]["is_default"] is True
 
@@ -625,6 +674,18 @@ def test_mentorship_points_monthly_cap_duplicate_guard_and_leaderboard(env):
     assert lb[1]["professional_id"] == MENTOR_2
     assert lb[1]["rank"] == 2
     assert lb[1]["total_points"] == 50
+
+    # Private profiles must not appear on the public leaderboard.
+    private_update = client.patch(
+        f"/api/v1/professional/profiles/{MENTOR_2}",
+        headers=_hdr(MENTOR_2),
+        json={"is_public": False},
+    )
+    assert private_update.status_code == 200
+
+    private_lb = client.get("/api/v1/professional/leaderboard").json()["data"]["items"]
+    assert [item["professional_id"] for item in private_lb] == [CANDIDATE_1]
+    assert private_lb[0]["rank"] == 1
 
     # Verify dashboard summary reflects real data
     dash = client.get(f"/api/v1/professional/dashboard/{CANDIDATE_1}", headers=_hdr(CANDIDATE_1)).json()["data"]

@@ -22,6 +22,7 @@ from backend.database import get_db
 from backend.models import User
 from backend.schemas import APIResponse, error_response, success_response
 from professional import service
+from professional.models import ProfessionalProfile, ProfessionalResume
 from professional.schemas import (
     CertificationCreate,
     CertificationUpdate,
@@ -101,6 +102,36 @@ def _require_owner_or_admin(acting_user: User, target_user_id: str) -> JSONRespo
                 403,
                 "FORBIDDEN",
                 "You are not authorized to modify another user's records.",
+            )
+        )
+    return None
+
+
+def _require_public_profile_or_owner(
+    target_user_id: str,
+    x_user_id: str | None,
+    db: Session,
+) -> JSONResponse | None:
+    profile = (
+        db.query(ProfessionalProfile)
+        .filter(ProfessionalProfile.user_id == target_user_id)
+        .first()
+    )
+
+    # Preserve anonymous access to public profiles.
+    if profile is None or profile.is_public:
+        return None
+
+    acting_user, err = _get_acting_user_or_error(x_user_id, db)
+    if err:
+        return err
+
+    if acting_user.user_id != target_user_id and acting_user.role != "admin":
+        return _handle_error(
+            service.ProfessionalError(
+                403,
+                "FORBIDDEN",
+                "This profile is set to private.",
             )
         )
     return None
@@ -217,7 +248,14 @@ def patch_profile(
 
 
 @router.get("/profiles/{user_id}/experiences", response_model=APIResponse)
-def list_experiences(user_id: str, db: Session = Depends(get_db)):
+def list_experiences(
+    user_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    auth_err = _require_public_profile_or_owner(user_id, x_user_id, db)
+    if auth_err:
+        return auth_err
     return _run(
         lambda: service.list_experiences(db, user_id),
         "Work experiences retrieved successfully.",
@@ -289,7 +327,14 @@ def delete_experience(
 
 
 @router.get("/profiles/{user_id}/educations", response_model=APIResponse)
-def list_educations(user_id: str, db: Session = Depends(get_db)):
+def list_educations(
+    user_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    auth_err = _require_public_profile_or_owner(user_id, x_user_id, db)
+    if auth_err:
+        return auth_err
     return _run(
         lambda: service.list_educations(db, user_id),
         "Education records retrieved successfully.",
@@ -361,7 +406,14 @@ def delete_education(
 
 
 @router.get("/profiles/{user_id}/certifications", response_model=APIResponse)
-def list_certifications(user_id: str, db: Session = Depends(get_db)):
+def list_certifications(
+    user_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    auth_err = _require_public_profile_or_owner(user_id, x_user_id, db)
+    if auth_err:
+        return auth_err
     return _run(
         lambda: service.list_certifications(db, user_id),
         "Certifications retrieved successfully.",
@@ -433,7 +485,14 @@ def delete_certification(
 
 
 @router.get("/profiles/{user_id}/skills", response_model=APIResponse)
-def list_skills(user_id: str, db: Session = Depends(get_db)):
+def list_skills(
+    user_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    auth_err = _require_public_profile_or_owner(user_id, x_user_id, db)
+    if auth_err:
+        return auth_err
     return _run(
         lambda: service.list_skills(db, user_id),
         "Skills retrieved successfully.",
@@ -505,7 +564,14 @@ def delete_skill(
 
 
 @router.get("/profiles/{user_id}/portfolio", response_model=APIResponse)
-def list_portfolio(user_id: str, db: Session = Depends(get_db)):
+def list_portfolio(
+    user_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    auth_err = _require_public_profile_or_owner(user_id, x_user_id, db)
+    if auth_err:
+        return auth_err
     return _run(
         lambda: service.list_projects(db, user_id),
         "Portfolio projects retrieved successfully.",
@@ -577,7 +643,17 @@ def delete_portfolio(
 
 
 @router.get("/profiles/{user_id}/resumes", response_model=APIResponse)
-def list_resumes(user_id: str, db: Session = Depends(get_db)):
+def list_resumes(
+    user_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    acting_user, err = _get_acting_user_or_error(x_user_id, db)
+    if err:
+        return err
+    auth_err = _require_owner_or_admin(acting_user, user_id)
+    if auth_err:
+        return auth_err
     return _run(
         lambda: service.list_resumes(db, user_id),
         "Resumes retrieved successfully.",
@@ -664,7 +740,29 @@ def set_default_resume(
 
 
 @router.get("/resumes/{resume_id}/download")
-def download_resume(resume_id: str, db: Session = Depends(get_db)):
+def download_resume(
+    resume_id: str,
+    x_user_id: str | None = Header(default=None, alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    acting_user, err = _get_acting_user_or_error(x_user_id, db)
+    if err:
+        return err
+
+    record = (
+        db.query(ProfessionalResume)
+        .filter(ProfessionalResume.id == resume_id)
+        .first()
+    )
+    if not record:
+        return _handle_error(
+            service.ProfessionalError(404, "RESOURCE_NOT_FOUND", "Resume not found.")
+        )
+
+    auth_err = _require_owner_or_admin(acting_user, record.user_id)
+    if auth_err:
+        return auth_err
+
     try:
         path, file_name, mime_type = service.get_resume_file_for_download(db, resume_id)
         return FileResponse(path=path, media_type=mime_type, filename=file_name)
