@@ -32,6 +32,7 @@ from professional.models import (
     ProfessionalSkill,
 )
 from ranking.models import RankingMemberProfile, RankingPointEvent, RankingSkillLevel
+from ranking.service import ensure_ranking_seeded
 from recruitment.models import CompanyProfile, JobApplication, JobOpening
 
 STUDENT_1_ID = "11111111-1111-4111-8111-111111111111"
@@ -42,6 +43,7 @@ RECRUITER_ID = "33333333-3333-4333-8333-333333333333"
 
 def seed_all_demo_data(db: Session) -> None:
     """Seed working profile, evidence, company jobs, mentorship, social, and notification records."""
+    ensure_ranking_seeded(db)
     _seed_student_data(db)
     _seed_professional_data(db)
     _seed_company_and_jobs(db)
