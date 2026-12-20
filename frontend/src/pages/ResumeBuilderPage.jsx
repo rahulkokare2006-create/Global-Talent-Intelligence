@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Download, Eye, FileText, Save } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, Eye, FileText, Save, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { DEFAULT_RANKING_USER_ID, rankingService } from "../api/services";
 import ResumePreview from "../components/ResumePreview";
 import Modal from "../components/Modal";
 
@@ -38,6 +39,21 @@ export default function ResumeBuilderPage() {
   const [sections, setSections] = useState(DEFAULT_SECTIONS);
   const [previewModal, setPreviewModal] = useState(false);
   const [savedNotice, setSavedNotice] = useState("");
+  const [aiResumeAudit, setAiResumeAudit] = useState(null);
+  const [aiResumeError, setAiResumeError] = useState("");
+
+  async function handleVerifyWithEngine() {
+    setAiResumeError("");
+    try {
+      const res = await rankingService.assembleResume({
+        user_id: DEFAULT_RANKING_USER_ID,
+        job_id: "job-backend-01",
+      });
+      setAiResumeAudit(res.data);
+    } catch (err) {
+      setAiResumeError(`AI Engine offline (${err.message}).`);
+    }
+  }
 
   // Editable resume content initialized from Credentia profile
   const [name, setName] = useState(studentProfile.name);
@@ -113,6 +129,14 @@ export default function ResumeBuilderPage() {
           >
             <Eye className="h-3.5 w-3.5" />
             Preview Resume
+          </button>
+          <button
+            type="button"
+            onClick={handleVerifyWithEngine}
+            className="inline-flex items-center gap-1.5 rounded border border-[#188038] bg-[#E6F4EA] px-3 py-1.5 text-xs font-semibold text-[#188038] hover:bg-[#D7EEDB]"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Verify with AI Engine
           </button>
           <button
             type="button"
@@ -282,6 +306,22 @@ export default function ResumeBuilderPage() {
           />
         </div>
       </div>
+
+      {(aiResumeAudit || aiResumeError) && (
+        <div className="rounded-lg border border-[#BCE2C6] bg-[#E6F4EA] px-4 py-3 text-xs print:hidden">
+          {aiResumeError ? (
+            <span className="font-medium text-[#B06000]">{aiResumeError}</span>
+          ) : (
+            <div className="space-y-1 text-[#1E3A25]">
+              <div className="font-semibold text-[#188038]">
+                Verified-Only Audit (Engine A2) — Alias: {aiResumeAudit.alias} · Omitted unverified:{" "}
+                {aiResumeAudit.omitted_unverified_count}
+              </div>
+              <div>{aiResumeAudit.note}</div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Fullscreen Preview Modal */}
       <Modal

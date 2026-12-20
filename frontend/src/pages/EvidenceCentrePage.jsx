@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Award, FileCheck2 } from "lucide-react";
+import { Award, FileCheck2, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { DEFAULT_RANKING_USER_ID, rankingService } from "../api/services";
 import Modal from "../components/Modal";
 
 const EVIDENCE_CATEGORIES = [
@@ -41,6 +42,22 @@ export default function EvidenceCentrePage() {
   const [categoryFilter, setCategoryFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [selectedItem, setSelectedItem] = useState(null);
+  const [livePoints, setLivePoints] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    rankingService
+      .getUserPoints(DEFAULT_RANKING_USER_ID)
+      .then((res) => {
+        if (active) setLivePoints(res.data);
+      })
+      .catch(() => {
+        if (active) setLivePoints(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filtered = evidenceItems.filter((item) => {
     if (categoryFilter !== "All" && item.category !== categoryFilter) return false;
@@ -84,6 +101,27 @@ export default function EvidenceCentrePage() {
           </Link>
         </div>
       </div>
+
+      {/* Live AI Engine Verification Summary (PRD P1-P8) */}
+      {livePoints && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#BCE2C6] bg-[#E6F4EA] px-4 py-3 text-xs">
+          <div className="flex items-start gap-2">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#188038]" />
+            <div>
+              <div className="font-semibold text-[#188038]">
+                Live AI Engine Ledger Connected — {livePoints.alias} ({livePoints.rank_label})
+              </div>
+              <div className="text-[#2D4F36]">{livePoints.why}</div>
+            </div>
+          </div>
+          <Link
+            to="/leaderboard"
+            className="rounded border border-[#188038] bg-white px-3 py-1.5 font-semibold text-[#188038] hover:bg-[#F8F9FA]"
+          >
+            Inspect Full Ledger →
+          </Link>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="grid gap-3 rounded-lg border border-[#D9DDE3] bg-white p-4 sm:grid-cols-2">

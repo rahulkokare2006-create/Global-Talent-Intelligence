@@ -1,11 +1,48 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, CheckCircle2, Compass, FolderGit2 } from "lucide-react";
+import { BookOpen, CheckCircle2, Compass, FolderGit2, ShieldCheck } from "lucide-react";
+import { DEFAULT_RANKING_USER_ID, rankingService } from "../api/services";
 import { TARGET_ROLES } from "../data/roadmap";
+
+const REJECTION_CODES = [
+  "SQL_BELOW_LEVEL",
+  "PYTHON_BELOW_LEVEL",
+  "ALGORITHMS_GAP",
+  "MISSING_DATA_STRUCTURES",
+  "SYSTEM_DESIGN_GAP",
+];
 
 export default function CareerRoadmapPage() {
   const [selectedRoleId, setSelectedRoleId] = useState(TARGET_ROLES[0].id);
   const [completedTaskIds, setCompletedTaskIds] = useState(["wk-1", "wk-2", "fs-1"]);
+  const [rejectionCodes, setRejectionCodes] = useState(["SQL_BELOW_LEVEL", "ALGORITHMS_GAP"]);
+  const [roadmapLang, setRoadmapLang] = useState("en");
+  const [weeklyHours, setWeeklyHours] = useState(6);
+  const [aiRoadmap, setAiRoadmap] = useState(null);
+  const [aiError, setAiError] = useState("");
+
+  function toggleRejectionCode(code) {
+    setRejectionCodes((prev) =>
+      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
+    );
+  }
+
+  async function handleGenerateAiRoadmap() {
+    setAiError("");
+    try {
+      const res = await rankingService.generateRoadmap({
+        user_id: DEFAULT_RANKING_USER_ID,
+        job_id: "job-backend-01",
+        rejection_reason_codes: rejectionCodes,
+        language: roadmapLang,
+        data_use: "low",
+        weekly_hours: Number(weeklyHours) || 6,
+      });
+      setAiRoadmap(res.data);
+    } catch (err) {
+      setAiError(`AI Engine offline (${err.message}).`);
+    }
+  }
 
   const role = TARGET_ROLES.find((r) => r.id === selectedRoleId) || TARGET_ROLES[0];
 
@@ -216,6 +253,95 @@ export default function CareerRoadmapPage() {
           </div>
         </section>
       </div>
+
+      {/* LIVE AI REJECTION-TO-ROADMAP GENERATOR (PRD A3, A4, G2-G4) */}
+      <section className="rounded-lg border border-[#D9DDE3] bg-white p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[#191919]">
+              <ShieldCheck className="h-4 w-4 text-[#0A66C2]" />
+              Live AI Gap-to-Roadmap Generator (Engines A3/A4/G2–G4)
+            </h2>
+            <p className="text-xs text-[#666666]">
+              Turns rejection reason codes into a prerequisite-ordered free-resource plan. Studying awards 0 points before verification.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleGenerateAiRoadmap}
+            className="rounded-full bg-[#0A66C2] px-4 py-2 text-xs font-semibold text-white hover:bg-[#004182]"
+          >
+            Generate AI Roadmap
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {REJECTION_CODES.map((code) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => toggleRejectionCode(code)}
+              className={`rounded border px-2 py-1 text-[11px] font-medium ${
+                rejectionCodes.includes(code)
+                  ? "border-[#0A66C2] bg-[#E8F3FF] text-[#0A66C2]"
+                  : "border-[#D9DDE3] bg-white text-[#555555]"
+              }`}
+            >
+              {code}
+            </button>
+          ))}
+          <select
+            value={roadmapLang}
+            onChange={(e) => setRoadmapLang(e.target.value)}
+            className="rounded border border-[#D9DDE3] bg-white px-2.5 py-1 text-[#191919]"
+          >
+            <option value="en">English (en)</option>
+            <option value="hi">Hindi (hi)</option>
+            <option value="kn">Kannada (kn)</option>
+          </select>
+          <input
+            type="number"
+            min={1}
+            max={40}
+            value={weeklyHours}
+            onChange={(e) => setWeeklyHours(e.target.value)}
+            className="w-20 rounded border border-[#D9DDE3] bg-white px-2 py-1 text-[#191919]"
+            aria-label="Weekly hours"
+          />
+        </div>
+
+        {aiError && (
+          <div className="rounded border border-[#FDE293] bg-[#FEF7E0] px-3 py-2 text-xs text-[#B06000]">
+            {aiError}
+          </div>
+        )}
+
+        {aiRoadmap && (
+          <div className="space-y-2 text-xs">
+            <div className="text-[#555555]">
+              Prerequisite Order:{" "}
+              <span className="font-mono font-semibold text-[#0A66C2]">
+                {aiRoadmap.prerequisite_order.join(" → ")}
+              </span>{" "}
+              ({aiRoadmap.total_weeks} weeks total)
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {(aiRoadmap.weekly_plan || []).map((w, idx) => (
+                <div key={idx} className="rounded border border-[#D9DDE3] bg-[#F8F9FA] p-3">
+                  <div className="flex justify-between font-semibold text-[#191919]">
+                    <span>Wk {w.week_start}–{w.week_end}: {w.skill_name}</span>
+                    <span className="text-[#666666]">{w.estimated_hours}h</span>
+                  </div>
+                  <div className="mt-1 text-[#333333]">{w.resource_title} ({w.resource_language})</div>
+                  <div className="mt-1 text-[11px] font-medium text-[#B06000]">
+                    0 pts before verification
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

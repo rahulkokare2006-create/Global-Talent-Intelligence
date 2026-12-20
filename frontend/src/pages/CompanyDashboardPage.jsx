@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Building2, CheckCircle2, EyeOff, Globe, MapPin, Search, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { rankingService } from "../api/services";
 import { CANDIDATE_POOL, COMPANY_PROFILE } from "../data/company";
 
 const ROLE_REQUIRED_SKILLS = [
@@ -17,6 +18,25 @@ export default function CompanyDashboardPage() {
   const [minLevel, setMinLevel] = useState(1);
   const [minMatch, setMinMatch] = useState(75);
   const [minExperience, setMinExperience] = useState(0);
+  const [aiMatches, setAiMatches] = useState(null);
+  const [aiError, setAiError] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+
+  async function runAiBlindMatch() {
+    setAiLoading(true);
+    setAiError("");
+    try {
+      const res = await rankingService.matchCandidates({
+        job_id: "job-backend-01",
+        include_cohort_peers: true,
+      });
+      setAiMatches(res.data);
+    } catch (err) {
+      setAiError(`AI Engine offline (${err.message}). Showing sample pool below.`);
+    } finally {
+      setAiLoading(false);
+    }
+  }
 
   const filteredCandidates = CANDIDATE_POOL.filter((cand) => {
     const q = skillQuery.trim().toLowerCase();
@@ -277,6 +297,60 @@ export default function CompanyDashboardPage() {
             );
           })}
         </div>
+      </section>
+
+      {/* LIVE AI BLIND MATCHING ENGINE (PRD G1, I2, I3) */}
+      <section className="rounded-lg border border-[#D9DDE3] bg-white p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[#191919]">
+              <ShieldCheck className="h-4 w-4 text-[#0A66C2]" />
+              Live AI Blind Candidate Matching (Engine I2/I3)
+            </h2>
+            <p className="text-xs text-[#666666]">
+              Calls <code className="rounded bg-[#F3F2EF] px-1">POST /api/v1/ranking/match</code> — scores
+              proven verified levels only, hides name/college/marks, and flags claimed-not-demonstrated skills.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={runAiBlindMatch}
+            disabled={aiLoading}
+            className="rounded-full bg-[#0A66C2] px-4 py-2 text-xs font-semibold text-white hover:bg-[#004182] disabled:opacity-50"
+          >
+            {aiLoading ? "Matching..." : "Run AI Blind Match"}
+          </button>
+        </div>
+
+        {aiError && (
+          <div className="rounded border border-[#FDE293] bg-[#FEF7E0] px-3 py-2 text-xs text-[#B06000]">
+            {aiError}
+          </div>
+        )}
+
+        {aiMatches?.candidates && (
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {aiMatches.candidates.map((c) => (
+              <div key={c.user_id} className="rounded-lg border border-[#D9DDE3] bg-[#F8F9FA] p-3.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-sm font-bold text-[#191919]">{c.alias}</span>
+                    <span className="ml-2 text-[#0A66C2]">{c.rank_label}</span>
+                  </div>
+                  <span className="text-sm font-bold text-[#188038]">
+                    {c.match_percentage.toFixed(1)}%
+                  </span>
+                </div>
+                <p className="mt-1 text-[#555555]">{c.why}</p>
+                {c.claimed_but_not_demonstrated?.length > 0 && (
+                  <p className="mt-1 font-medium text-[#B06000]">
+                    Claimed, not demonstrated: {c.claimed_but_not_demonstrated.join(", ")}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

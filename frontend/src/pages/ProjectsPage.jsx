@@ -1,7 +1,20 @@
 import { useState } from "react";
-import { Edit3, ExternalLink, FolderGit2, Plus, Trash2, Users } from "lucide-react";
+import { Code2, Edit3, ExternalLink, FolderGit2, GitBranch, Plus, Trash2, Users } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { rankingService } from "../api/services";
 import UploadComponent from "../components/UploadComponent";
+
+const SAMPLE_SNIPPET = `def sum_scores(nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total`;
+
+const SAMPLE_GIT_LOG = `commit a1b2c3d4
+Author: Demo <demo@local>
+Date: 2026-12-10
+
+ranking/points.py | 42 ++++++`;
 
 const EMPTY_PROJECT = {
   id: null,
@@ -24,6 +37,31 @@ export default function ProjectsPage() {
   const { projects, addOrUpdateProject, deleteProject } = useAuth();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(EMPTY_PROJECT);
+  const [codeInput, setCodeInput] = useState(SAMPLE_SNIPPET);
+  const [astResult, setAstResult] = useState(null);
+  const [gitInput, setGitInput] = useState(SAMPLE_GIT_LOG);
+  const [gitResult, setGitResult] = useState(null);
+  const [checkError, setCheckError] = useState("");
+
+  async function handleAstCheck() {
+    setCheckError("");
+    try {
+      const res = await rankingService.inspectProject({ source_code: codeInput, skill: "python" });
+      setAstResult(res.data);
+    } catch (err) {
+      setCheckError(`AI Engine offline (${err.message}).`);
+    }
+  }
+
+  async function handleGitCheck() {
+    setCheckError("");
+    try {
+      const res = await rankingService.analyzeGitLog(gitInput);
+      setGitResult(res.data);
+    } catch (err) {
+      setCheckError(`AI Engine offline (${err.message}).`);
+    }
+  }
 
   function startNew() {
     setForm(EMPTY_PROJECT);
@@ -333,6 +371,71 @@ export default function ProjectsPage() {
           </article>
         ))}
       </div>
+
+      {/* LIVE AI CODE & REPOSITORY VERIFICATION (PRD V4 & V5) */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="rounded-lg border border-[#D9DDE3] bg-white p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
+              <Code2 className="h-4 w-4 text-[#0A66C2]" />
+              Verify Project Code (AST Engine V4)
+            </h2>
+            <button
+              type="button"
+              onClick={handleAstCheck}
+              className="rounded-full bg-[#0A66C2] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#004182]"
+            >
+              Inspect Code
+            </button>
+          </div>
+          <textarea
+            rows={4}
+            value={codeInput}
+            onChange={(e) => setCodeInput(e.target.value)}
+            className="w-full rounded border border-[#D9DDE3] bg-[#F8F9FA] p-2.5 font-mono text-xs text-[#191919]"
+          />
+          {astResult && (
+            <div className="rounded border border-[#BCE2C6] bg-[#E6F4EA] p-3 text-xs text-[#1E3A25]">
+              <div className="font-semibold text-[#188038]">{astResult.why}</div>
+              {(astResult.probes || []).map((p) => (
+                <div key={p.function_name} className="mt-1 text-[#B06000]">Probe: {p.question}</div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="rounded-lg border border-[#D9DDE3] bg-white p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
+              <GitBranch className="h-4 w-4 text-[#555555]" />
+              Git Log Analyzer (Engine V5 · 0 pts)
+            </h2>
+            <button
+              type="button"
+              onClick={handleGitCheck}
+              className="rounded-full border border-[#D9DDE3] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191919] hover:bg-[#F3F2EF]"
+            >
+              Analyze Log
+            </button>
+          </div>
+          <textarea
+            rows={4}
+            value={gitInput}
+            onChange={(e) => setGitInput(e.target.value)}
+            className="w-full rounded border border-[#D9DDE3] bg-[#F8F9FA] p-2.5 font-mono text-xs text-[#191919]"
+          />
+          {gitResult && (
+            <div className="rounded border border-[#D9DDE3] bg-[#F8F9FA] p-3 text-xs text-[#333333]">
+              {gitResult.why}
+            </div>
+          )}
+        </section>
+      </div>
+      {checkError && (
+        <div className="rounded border border-[#FDE293] bg-[#FEF7E0] px-3 py-2 text-xs text-[#B06000]">
+          {checkError}
+        </div>
+      )}
     </div>
   );
 }
