@@ -27,6 +27,7 @@ import JobDetailPage from "./pages/JobDetailPage";
 import NetworkPage from "./pages/NetworkPage";
 import CompanyDashboardPage from "./pages/CompanyDashboardPage";
 import CareerRoadmapPage from "./pages/CareerRoadmapPage";
+import SocialFeedPage from "./pages/SocialFeedPage";
 
 function getHomePathForRole(role) {
   if (role === "Professional") return "/professional";
@@ -94,6 +95,7 @@ export default function App() {
             <Route path="/recruiter/students/:studentId" element={<RequireRole allowedRoles={["Company"]}><PublicStudentProfilePage /></RequireRole>} />
 
             {/* Shared authenticated routes */}
+            <Route path="/feed" element={<RequireRole allowedRoles={["Student", "Professional", "Company"]}><SocialFeedPage /></RequireRole>} />
             <Route path="/students/:studentId" element={<RequireRole allowedRoles={["Student", "Professional", "Company"]}><PublicStudentProfilePage /></RequireRole>} />
             <Route path="/settings" element={<RequireRole allowedRoles={["Student", "Professional", "Company"]}><SettingsPage /></RequireRole>} />
             <Route path="*" element={<Navigate to="/" replace />} />

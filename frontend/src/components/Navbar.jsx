@@ -119,6 +119,7 @@ export default function Navbar() {
   ];
 
   const PROFESSIONAL_NAV_ITEMS = [
+    { to: "/feed", label: "Feed", icon: Home },
     { to: "/professional", label: "Professional Dashboard", icon: LayoutDashboard },
     { to: "/network", label: "My Network", icon: Users },
     { to: "/settings", label: "Settings", icon: Settings },
@@ -128,7 +129,8 @@ export default function Navbar() {
     { to: "/company", label: "Recruiter Home", icon: Building2 },
     { to: "/company?tab=discover", label: "Discover Students", icon: Search },
     { to: "/company?tab=jobs", label: "Job Openings", icon: Briefcase },
-    { to: "/company?tab=saved", label: "Shortlisted", icon: Users },
+    { to: "/company?tab=applications", label: "Shortlisted", icon: Users },
+    { to: "/feed", label: "Feed", icon: Home },
     { to: "/settings", label: "Settings", icon: Settings },
   ];
 
@@ -187,7 +189,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={triggerInstall}
-                className="inline-flex items-center gap-1.5 rounded border border-[#0A66C2] bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#D8EAFF]"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border border-[#0A66C2] bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#D8EAFF]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Install App</span>
@@ -236,8 +238,8 @@ export default function Navbar() {
               Credentia
             </span>
           </Link>
-          <span className="hidden rounded bg-[#E8F3FF] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#0A66C2] sm:inline-block">
-            {isRecruiter ? "Company / Recruiter" : role}
+          <span className="hidden whitespace-nowrap rounded bg-[#E8F3FF] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#0A66C2] sm:inline-block">
+            {isRecruiter ? "Company" : role}
           </span>
         </div>
 
@@ -314,7 +316,7 @@ export default function Navbar() {
               type="button"
               onClick={triggerInstall}
               aria-label="Install Credentia App"
-              className="inline-flex items-center gap-1.5 rounded border border-[#0A66C2] bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#D8EAFF]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border border-[#0A66C2] bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#D8EAFF]"
             >
               <Download className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Install App</span>

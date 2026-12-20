@@ -27,7 +27,18 @@ export default function CompanyDashboardPage() {
 
   const { savedCandidateIds, toggleSaveCandidate } = useAuth();
 
-  const [activeTab, setActiveTab] = useState(initialTab);
+  const [activeTab, setActiveTab] = useState(
+    initialTab === "shortlisted" ? "applications" : initialTab
+  );
+
+  useEffect(() => {
+    const t = searchParams.get("tab");
+    if (t) {
+      setActiveTab(t === "shortlisted" ? "applications" : t);
+    } else {
+      setActiveTab("discover");
+    }
+  }, [searchParams]);
   const [blindMode, setBlindMode] = useState(true);
   const [skillQuery, setSkillQuery] = useState(searchParams.get("q") || "");
   const [maxRank, setMaxRank] = useState(100);
