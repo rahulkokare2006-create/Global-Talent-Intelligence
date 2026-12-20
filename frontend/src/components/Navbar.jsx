@@ -252,13 +252,19 @@ export default function Navbar() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpenMenu(null)}
-                className={({ isActive }) =>
-                  `flex flex-col items-center justify-center border-b-2 px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
-                    isActive
+                className={({ isActive }) => {
+                  const hasQuery = item.to.includes("?");
+                  const active = hasQuery
+                    ? `${location.pathname}${location.search}` === item.to
+                    : item.to === "/company"
+                      ? location.pathname === "/company" && !location.search
+                      : isActive;
+                  return `flex flex-col items-center justify-center border-b-2 px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                    active
                       ? "border-[#0A66C2] text-[#0A66C2]"
                       : "border-transparent text-[#666666] hover:text-[#191919]"
-                  }`
-                }
+                  }`;
+                }}
               >
                 <Icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
                 <span className="mt-0.5 whitespace-nowrap">{item.label}</span>
