@@ -7,6 +7,7 @@ import {
   Building2,
   ChevronDown,
   ClipboardCheck,
+  Download,
   FileText,
   Home,
   LayoutDashboard,
@@ -20,6 +21,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { notificationsService } from "../api/services";
+import { usePwaInstall } from "../hooks/usePwaInstall";
 
 const STUDENT_NOTIFICATIONS = [
   { id: "n1", text: "Verified points and cohort ranking are synced with Python engine.", time: "2h ago" },
@@ -60,6 +62,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [liveNotifications, setLiveNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const { canShowInstall, showIosTip, setShowIosTip, triggerInstall } = usePwaInstall();
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -180,6 +183,16 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {canShowInstall && (
+              <button
+                type="button"
+                onClick={triggerInstall}
+                className="inline-flex items-center gap-1.5 rounded border border-[#0A66C2] bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#D8EAFF]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Install App</span>
+              </button>
+            )}
             <Link
               to="/login"
               className="rounded border border-[#D9DDE3] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191919] hover:bg-[#F3F2EF]"
@@ -194,6 +207,19 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
+        {showIosTip && (
+          <div className="border-t border-[#D9DDE3] bg-[#E8F3FF] px-4 py-2 text-center text-xs text-[#0A66C2]">
+            To install on iPhone/iPad: tap <strong>Share</strong> and choose{" "}
+            <strong>Add to Home Screen</strong>.{" "}
+            <button
+              type="button"
+              onClick={() => setShowIosTip(false)}
+              className="ml-2 font-semibold underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
       </header>
     );
   }
@@ -281,8 +307,19 @@ export default function Navbar() {
           )}
         </nav>
 
-        {/* RIGHT: Search, Notifications, Messages, Profile */}
+        {/* RIGHT: Search, Install App, Notifications, Messages, Profile */}
         <div className="flex items-center gap-2">
+          {canShowInstall && (
+            <button
+              type="button"
+              onClick={triggerInstall}
+              aria-label="Install Credentia App"
+              className="inline-flex items-center gap-1.5 rounded border border-[#0A66C2] bg-[#E8F3FF] px-2.5 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#D8EAFF]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Install App</span>
+            </button>
+          )}
           {role !== "Professional" && (
             <form onSubmit={handleSearchSubmit} className="relative hidden lg:block">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666666]" />
@@ -549,6 +586,33 @@ export default function Navbar() {
               </NavLink>
             ))}
           </div>
+          {canShowInstall && (
+            <button
+              type="button"
+              onClick={() => {
+                triggerInstall();
+                setMobileOpen(false);
+              }}
+              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded bg-[#0A66C2] px-3 py-2 text-xs font-semibold text-white hover:bg-[#004182]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Install Credentia App
+            </button>
+          )}
+        </div>
+      )}
+
+      {showIosTip && (
+        <div className="border-t border-[#D9DDE3] bg-[#E8F3FF] px-4 py-2 text-center text-xs text-[#0A66C2]">
+          To install on iPhone/iPad: tap <strong>Share</strong> and choose{" "}
+          <strong>Add to Home Screen</strong>.{" "}
+          <button
+            type="button"
+            onClick={() => setShowIosTip(false)}
+            className="ml-2 font-semibold underline"
+          >
+            Dismiss
+          </button>
         </div>
       )}
     </header>

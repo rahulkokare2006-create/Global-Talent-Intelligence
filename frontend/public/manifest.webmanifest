@@ -1,0 +1,25 @@
+{
+  "name": "Credentia — Global Talent Intelligence",
+  "short_name": "Credentia",
+  "description": "Evidence-based skill verification, mentorship, and blind recruitment platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F2EF",
+  "theme_color": "#0A66C2",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
