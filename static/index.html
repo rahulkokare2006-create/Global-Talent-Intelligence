@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Team Aura — AI-Powered Global Talent Intelligence Ecosystem. Evidence over claims. Blind, explainable skill verification and hiring." />
+  <title>Team Aura — Global Talent Intelligence Ecosystem</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span>
+          Team Aura
+          <span class="brand-sub">Global Talent Intelligence</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#ecosystems">Ecosystems</a>
+        <a href="#principles">Principles</a>
+        <a href="industry/index.html">Industry Dashboard</a>
+        <a href="#auth" class="btn btn-primary btn-sm">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container stack-lg">
+      <!-- HERO + AUTH SPLIT -->
+      <section class="grid grid-2" style="align-items: start;">
+        <div class="hero">
+          <span class="hero-eyebrow">Track PS-3 · The Unproven Talent · CodeBharat 2026</span>
+          <h1>Recognition from verified ability — never college name, marks, or connections.</h1>
+          <p class="hero-sub">
+            One platform connecting <strong>Students</strong> (learn and prove),
+            <strong>Industries</strong> (discover and hire blindly), and
+            <strong>Professionals</strong> (mentor, refer, and grow). Every level,
+            rank, and match shows its exact reason.
+          </p>
+
+          <div class="row mt-4">
+            <a href="industry/index.html" class="btn btn-primary">Open Industry Demo</a>
+            <a href="#principles" class="btn">Read 5 Principles</a>
+          </div>
+
+          <div class="notice mt-4">
+            <span aria-hidden="true">🛡️</span>
+            <span>
+              <strong>Honest demo scope:</strong> All profiles, credentials, and ranks are
+              <em>within the seeded fictional cohort</em>. Zero real personal data is used.
+            </span>
+          </div>
+        </div>
+
+        <!-- AUTH CARD (U1) -->
+        <section id="auth" class="card" aria-labelledby="auth-heading">
+          <div class="row-between mb-2">
+            <h2 id="auth-heading">Access Platform</h2>
+            <span class="badge badge-primary">Alias-first</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-auth-tab="login">
+              Log in
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-auth-tab="register">
+              Register
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="stack mt-3" novalidate>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" placeholder="recruiter@meridian.example" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </div>
+            <div class="field">
+              <label for="login-role">Workspace role</label>
+              <select id="login-role" name="role">
+                <option value="industry" selected>Industry (Company Recruiter)</option>
+                <option value="student">Student / Learner</option>
+                <option value="professional">Professional / Mentor</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+            <div class="divider"></div>
+            <button type="button" id="demo-industry-btn" class="btn btn-block">
+              Try Industry Demo (Meridian Cloud Systems)
+            </button>
+            <p class="xs muted text-center" id="auth-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="stack mt-3" hidden novalidate>
+            <div class="field">
+              <label for="reg-role">Account type</label>
+              <select id="reg-role" name="role">
+                <option value="student">Student (learn &amp; prove)</option>
+                <option value="industry">Industry (company hiring)</option>
+                <option value="professional">Professional (mentor &amp; refer)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-alias">Public alias</label>
+              <input id="reg-alias" name="alias" type="text" placeholder="e.g. aura-dev-501" required />
+              <span class="field-hint">Shown instead of your real name in blind scoring and ranking views.</span>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            <p class="xs muted text-center" id="reg-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+
+      <!-- THREE CONNECTED ECOSYSTEMS -->
+      <section id="ecosystems" class="stack">
+        <div class="row-between">
+          <h2>Three Connected Ecosystems</h2>
+          <span class="small muted">One shared database · Verified evidence everywhere</span>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card card-interactive stack-sm">
+            <span class="badge badge-verified" style="align-self: flex-start;">Student</span>
+            <h3>Learn, Prove &amp; Get Hired</h3>
+            <p class="small muted">
+              Adaptive Rasch tests, sandboxed coding challenges, project AST checks,
+              signed credentials, explainable points, and a prerequisite-ordered roadmap.
+            </p>
+            <p class="xs subtle mt-2">Key screens: Profile, Evidence, Results, Points, Roadmap, Jobs, Resume, Invites</p>
+          </article>
+
+          <article class="card card-interactive stack-sm">
+            <span class="badge badge-primary" style="align-self: flex-start;">Industry</span>
+            <h3>Discover Verified Talent Fast</h3>
+            <p class="small muted">
+              Create jobs with minimum skill levels, inspect blind ranked candidates
+              scaled by confidence, review evidence, send invites, and give structured feedback.
+            </p>
+            <div class="mt-2">
+              <a href="industry/index.html" class="btn btn-primary btn-sm">Open Industry Workspace →</a>
+            </div>
+          </article>
+
+          <article class="card card-interactive stack-sm">
+            <span class="badge badge-live" style="align-self: flex-start;">Professional</span>
+            <h3>Mentor, Refer &amp; Grow</h3>
+            <p class="small muted">
+              Browse blind verified students, issue signed referrals pointing at credential IDs
+              (0 scoring boost), mentor learners, and build transparent reputation points.
+            </p>
+            <p class="xs subtle mt-2">Key screens: Profile, Student Browse, Refer, Mentoring, Leaderboard</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FIVE CORE PRINCIPLES -->
+      <section id="principles" class="card stack">
+        <div class="row-between">
+          <h2>Core Principles (Apply to Every Feature)</h2>
+          <span class="small muted">Team ID CB26-020</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="row" style="align-items: flex-start; flex-wrap: nowrap;">
+            <span class="principle-num">1</span>
+            <div>
+              <h3>Evidence over claims</h3>
+              <p class="small muted">Nothing earns points or trust without verified evidence. Uploads, referrals, and posts earn 0 points.</p>
+            </div>
+          </div>
+          <div class="row" style="align-items: flex-start; flex-wrap: nowrap;">
+            <span class="principle-num">2</span>
+            <div>
+              <h3>Explain everything</h3>
+              <p class="small muted">Every level (0–4), status, rank, and job match displays its exact "why" line and confidence level.</p>
+            </div>
+          </div>
+          <div class="row" style="align-items: flex-start; flex-wrap: nowrap;">
+            <span class="principle-num">3</span>
+            <div>
+              <h3>No automatic accusations</h3>
+              <p class="small muted">Statuses are strictly <strong>Verified</strong>, <strong>Provisional</strong>, <strong>Needs live verification</strong>, or <strong>Invalid</strong>.</p>
+            </div>
+          </div>
+          <div class="row" style="align-items: flex-start; flex-wrap: nowrap;">
+            <span class="principle-num">4</span>
+            <div>
+              <h3>Protected attributes never score</h3>
+              <p class="small muted">College, marks, name, gender, country, and language never affect levels, points, or job matching.</p>
+            </div>
+          </div>
+          <div class="row" style="align-items: flex-start; flex-wrap: nowrap;">
+            <span class="principle-num">5</span>
+            <div>
+              <h3>Honest scope</h3>
+              <p class="small muted">Ranks are "within the cohort" in this demo. EdDSA signatures prove a record is unchanged — not infallible.</p>
+            </div>
+          </div>
+          <div class="card-muted stack-sm">
+            <div class="xs strong muted">STATUS LEGEND</div>
+            <div class="row">
+              <span class="badge badge-verified">Verified</span>
+              <span class="badge badge-provisional">Provisional</span>
+              <span class="badge badge-live">Needs live verification</span>
+              <span class="badge badge-invalid">Invalid</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row-between">
+      <span><strong>Team Aura</strong> · Track PS-3 The Unproven Talent · CodeBharat 2026</span>
+      <span>Plain HTML/CSS/JS · Zero external CDNs · Mobile-ready (360px+)</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

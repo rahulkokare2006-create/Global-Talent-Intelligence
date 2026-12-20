@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industry Dashboard — Team Aura</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span>
+          Team Aura
+          <span class="brand-sub">Industry Hiring Workspace</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Workspace navigation">
+        <a href="../index.html">Landing</a>
+        <a href="index.html" class="active">Industry</a>
+        <span id="data-source-badge" class="badge badge-provisional">Cohort Seed Mode</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container stack-lg">
+      <!-- COMPANY HEADER + METRICS -->
+      <section class="card stack">
+        <div class="row-between">
+          <div class="row" style="align-items: flex-start;">
+            <div id="company-initials" class="avatar" aria-hidden="true">MC</div>
+            <div>
+              <h1 id="company-name" style="font-size: 1.45rem;">Meridian Cloud Systems</h1>
+              <p id="company-meta" class="small muted mt-1">Cloud Infrastructure &amp; Developer APIs · Bengaluru &amp; Pune, India</p>
+              <p id="company-desc" class="small mt-2" style="max-width: 68ch;"></p>
+            </div>
+          </div>
+          <div class="row">
+            <span class="badge badge-verified">Blind Evaluation: ON</span>
+          </div>
+        </div>
+
+        <div class="grid grid-2 grid-4">
+          <div class="kpi">
+            <div class="kpi-label">Active Jobs</div>
+            <div id="kpi-jobs" class="kpi-value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Verified Cohort Candidates</div>
+            <div id="kpi-candidates" class="kpi-value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Invites Sent</div>
+            <div id="kpi-invites" class="kpi-value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Feedback Recorded</div>
+            <div id="kpi-feedback" class="kpi-value">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLIND PRINCIPLE NOTICE -->
+      <div class="notice">
+        <span aria-hidden="true">🛡️</span>
+        <span>
+          <strong>Fairness Guarantee (PRD Principle 4):</strong>
+          Candidate ranks are computed strictly from <strong>proven skill levels × requirement weight × confidence weight</strong>
+          (good 1.0, provisional 0.6, low 0.3) <em>within the seeded cohort</em>.
+          College, marks, name, gender, country, and language are never inputs.
+        </span>
+      </div>
+
+      <!-- DASHBOARD TABS -->
+      <section class="card">
+        <div class="tabs" role="tablist" aria-label="Industry sections">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="candidates">
+            Ranked Candidates
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="jobs">
+            Jobs &amp; Create
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="invites">
+            Invites
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="feedback">
+            Decisions &amp; Feedback
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="profile">
+            Company Profile &amp; Feed
+          </button>
+        </div>
+
+        <!-- TAB 1: RANKED CANDIDATES (I2, I3, R3) -->
+        <div id="tab-candidates" class="tab-panel stack mt-4" role="tabpanel">
+          <div class="grid grid-2" style="align-items: end;">
+            <div class="field">
+              <label for="rank-job-select">Rank candidates for job</label>
+              <select id="rank-job-select"></select>
+            </div>
+            <div class="field">
+              <label for="confidence-filter">Minimum confidence</label>
+              <select id="confidence-filter">
+                <option value="all">All confidence levels</option>
+                <option value="good">Good only (1.0x weight)</option>
+                <option value="provisional">Provisional &amp; Good (0.6x+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="job-req-summary" class="card-muted small"></div>
+          <div id="candidates-list" class="stack"></div>
+        </div>
+
+        <!-- TAB 2: JOBS & CREATE (I1) -->
+        <div id="tab-jobs" class="tab-panel stack mt-4" role="tabpanel" hidden>
+          <div class="grid grid-2" style="align-items: start;">
+            <div class="stack">
+              <h3>Open Roles</h3>
+              <div id="jobs-list" class="stack"></div>
+            </div>
+
+            <form id="create-job-form" class="card-muted stack" novalidate>
+              <div class="row-between">
+                <h3>Create a Job Posting</h3>
+                <span class="badge badge-primary">I1</span>
+              </div>
+
+              <div class="field">
+                <label for="kit-role-select">Quick-fill from kit role (optional)</label>
+                <select id="kit-role-select">
+                  <option value="">-- Custom role --</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="job-title">Job title</label>
+                <input id="job-title" type="text" placeholder="e.g. Junior Backend Engineer" required />
+              </div>
+
+              <div class="field">
+                <label for="job-desc">Description</label>
+                <textarea id="job-desc" placeholder="Describe the role and how skills will be evaluated..." required></textarea>
+              </div>
+
+              <div class="stack-sm">
+                <div class="row-between">
+                  <label class="small strong">Required skills &amp; minimum levels (0–4)</label>
+                  <button type="button" id="add-skill-row-btn" class="btn btn-sm">+ Add skill</button>
+                </div>
+                <div id="job-skills-rows" class="stack-sm"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Publish Job &amp; Rank Cohort</button>
+              <p id="job-form-msg" class="xs muted" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 3: INVITES (I4) -->
+        <div id="tab-invites" class="tab-panel stack mt-4" role="tabpanel" hidden>
+          <div class="row-between">
+            <div>
+              <h3>Sent Invites &amp; Interview Requests</h3>
+              <p class="small muted">Students can accept or decline invites before identity is revealed.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Candidate Alias</th>
+                  <th>Job</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Sent</th>
+                </tr>
+              </thead>
+              <tbody id="invites-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: FEEDBACK & DECISIONS (I5, A3) -->
+        <div id="tab-feedback" class="tab-panel stack mt-4" role="tabpanel" hidden>
+          <div class="row-between">
+            <div>
+              <h3>Structured Decisions &amp; Feedback Log</h3>
+              <p class="small muted">
+                Every rejection reason code maps to concrete skill gaps so the student's roadmap updates automatically.
+              </p>
+            </div>
+          </div>
+          <div id="feedback-list" class="stack"></div>
+        </div>
+
+        <!-- TAB 5: COMPANY PROFILE & FEED (U3, I6) -->
+        <div id="tab-profile" class="tab-panel stack mt-4" role="tabpanel" hidden>
+          <div class="grid grid-2" style="align-items: start;">
+            <form id="company-profile-form" class="card-muted stack" novalidate>
+              <div class="row-between">
+                <h3>Company Profile</h3>
+                <span class="badge badge-primary">U3</span>
+              </div>
+              <div class="field">
+                <label for="pf-name">Company name</label>
+                <input id="pf-name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="pf-category">Category / Sector</label>
+                <input id="pf-category" type="text" required />
+              </div>
+              <div class="field">
+                <label for="pf-location">Location</label>
+                <input id="pf-location" type="text" />
+              </div>
+              <div class="field">
+                <label for="pf-website">Website</label>
+                <input id="pf-website" type="url" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label for="pf-desc">Description</label>
+                <textarea id="pf-desc"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Company Profile</button>
+              <p id="profile-form-msg" class="xs muted" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="stack">
+              <form id="company-post-form" class="card-muted stack" novalidate>
+                <div class="row-between">
+                  <h3>Post to Platform Feed</h3>
+                  <span class="badge badge-primary">I6</span>
+                </div>
+                <div class="field">
+                  <label for="post-title">Post headline</label>
+                  <input id="post-title" type="text" placeholder="e.g. Opening Q1 Blind Backend Hiring Cohort" required />
+                </div>
+                <div class="field">
+                  <label for="post-body">Message</label>
+                  <textarea id="post-body" placeholder="Share hiring updates or skill tips with students and mentors..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publish Post</button>
+                <p id="post-form-msg" class="xs muted" role="status" aria-live="polite"></p>
+              </form>
+
+              <div class="stack-sm">
+                <h3>Recent Company Posts</h3>
+                <div id="company-posts-list" class="stack-sm"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CANDIDATE DETAIL MODAL (I3) -->
+  <div id="detail-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal stack">
+      <div class="row-between">
+        <div>
+          <h2 id="detail-title">Candidate Evidence</h2>
+          <p id="detail-subtitle" class="small muted"></p>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="detail-modal">Close</button>
+      </div>
+      <div id="detail-body" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- INVITE MODAL (I4) -->
+  <div id="invite-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="invite-title">
+    <div class="modal stack">
+      <div class="row-between">
+        <h2 id="invite-title">Send Interview Invite</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="invite-modal">Close</button>
+      </div>
+      <form id="invite-form" class="stack">
+        <input id="inv-candidate-id" type="hidden" />
+        <input id="inv-candidate-alias" type="hidden" />
+        <p class="small muted">Inviting <strong id="inv-target-label"></strong> for <strong id="inv-job-label"></strong>.</p>
+        <div class="field">
+          <label for="inv-message">Invitation message</label>
+          <textarea id="inv-message" required placeholder="Explain why their verified skills match and suggest next steps..."></textarea>
+        </div>
+        <div class="row" style="justify-content: flex-end;">
+          <button type="button" class="btn" data-close-modal="invite-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FEEDBACK MODAL (I5) -->
+  <div id="feedback-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <div class="modal stack">
+      <div class="row-between">
+        <h2 id="feedback-title">Record Decision &amp; Feedback</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="feedback-modal">Close</button>
+      </div>
+      <form id="feedback-form" class="stack">
+        <input id="fb-candidate-id" type="hidden" />
+        <input id="fb-candidate-alias" type="hidden" />
+        <p class="small muted">Recording decision for <strong id="fb-target-label"></strong> on <strong id="fb-job-label"></strong>.</p>
+        <div class="field">
+          <label for="fb-decision">Decision</label>
+          <select id="fb-decision" required>
+            <option value="not_selected">Not selected (sends gap feedback to roadmap)</option>
+            <option value="needs_live_check">Needs live verification</option>
+            <option value="selected">Selected (eligible to transition to Professional)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fb-reason-code">Structured reason code</label>
+          <select id="fb-reason-code" required></select>
+        </div>
+        <div class="field">
+          <label for="fb-message">Actionable note for candidate</label>
+          <textarea id="fb-message" required placeholder="Keep it specific and constructive — no proxy comments."></textarea>
+        </div>
+        <div class="row" style="justify-content: flex-end;">
+          <button type="button" class="btn" data-close-modal="feedback-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Feedback</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container row-between">
+      <span><strong>Team Aura</strong> · Industry Workspace · Blind Hiring by Default</span>
+      <span>Ranks shown are <em>within the seeded cohort</em></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <script src="industry.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "project": "Team Aura — AI-Powered Global Talent Intelligence Ecosystem",
+    "track": "PS-3 The Unproven Talent",
+    "event": "CodeBharat 2026",
+    "team_id": "CB26-020",
+    "scope_label": "within the seeded cohort",
+    "disclaimer": "All users, companies, credentials, and metrics in this file are strictly fictional demo data. Protected attributes (college, marks, name, gender, country, language) are never inputs to scoring, ranking, or matching."
+  },
+  "companies": [
+    {
+      "company_id": "cmp-meridian",
+      "user_id": "33333333-3333-4333-8333-333333333333",
+      "name": "Meridian Cloud Systems",
+      "initials": "MC",
+      "category": "Cloud Infrastructure & Developer APIs",
+      "description": "We build telemetry ingestion pipelines and developer billing APIs. We shortlist strictly on verified skills, executed-code evidence, and project understanding — never college name, marks, or resume style.",
+      "website": "https://meridiancloud.example.com",
+      "location": "Bengaluru & Pune, India"
+    },
+    {
+      "company_id": "cmp-clearmetric",
+      "user_id": "33333333-3333-4333-8333-333333333334",
+      "name": "ClearMetric Analytics",
+      "initials": "CM",
+      "category": "Data Engineering & BI Tooling",
+      "description": "Analytics platform focused on reliable SQL pipelines, ETL validation, and open data quality standards.",
+      "website": "https://clearmetric.example.com",
+      "location": "Hyderabad / Remote"
+    }
+  ],
+  "kit_roles": [
+    {
+      "kit_id": "kit-backend-py",
+      "title": "Junior Backend Engineer (Python & SQL)",
+      "description": "Build and maintain validated REST APIs, indexed relational schemas, and automated regression tests.",
+      "required_skills": [
+        { "skill": "Python", "min_level": 3, "weight": 0.4 },
+        { "skill": "SQL", "min_level": 3, "weight": 0.35 },
+        { "skill": "REST APIs", "min_level": 2, "weight": 0.15 },
+        { "skill": "Testing", "min_level": 2, "weight": 0.1 }
+      ]
+    },
+    {
+      "kit_id": "kit-data-intern",
+      "title": "Data & SQL Engineering Intern",
+      "description": "Support ETL validation, schema normalization, and query profiling with staff engineering mentorship.",
+      "required_skills": [
+        { "skill": "SQL", "min_level": 3, "weight": 0.5 },
+        { "skill": "Python", "min_level": 2, "weight": 0.3 },
+        { "skill": "Testing", "min_level": 1, "weight": 0.2 }
+      ]
+    },
+    {
+      "kit_id": "kit-frontend-web",
+      "title": "Frontend Web Developer (Accessible UI)",
+      "description": "Build fast, mobile-first web interfaces that work reliably on low-end phones and slow networks.",
+      "required_skills": [
+        { "skill": "HTML/CSS", "min_level": 3, "weight": 0.35 },
+        { "skill": "JavaScript", "min_level": 3, "weight": 0.4 },
+        { "skill": "REST APIs", "min_level": 2, "weight": 0.25 }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "job-101",
+      "company_id": "cmp-meridian",
+      "title": "Junior Backend Engineer (Python & SQL)",
+      "description": "Join our core telemetry API team. Candidates are ranked strictly by proven skill levels, scaled by confidence, inside a blind evaluation view.",
+      "status": "open",
+      "created_at": "2026-12-18T09:00:00Z",
+      "required_skills": [
+        { "skill": "Python", "min_level": 3, "weight": 0.4 },
+        { "skill": "SQL", "min_level": 3, "weight": 0.35 },
+        { "skill": "REST APIs", "min_level": 2, "weight": 0.15 },
+        { "skill": "Testing", "min_level": 2, "weight": 0.1 }
+      ]
+    },
+    {
+      "job_id": "job-102",
+      "company_id": "cmp-meridian",
+      "title": "Data & SQL Engineering Intern",
+      "description": "Six-month structured internship focused on idempotent ingestion checks and SQL query optimization.",
+      "status": "open",
+      "created_at": "2026-12-19T11:30:00Z",
+      "required_skills": [
+        { "skill": "SQL", "min_level": 3, "weight": 0.5 },
+        { "skill": "Python", "min_level": 2, "weight": 0.3 },
+        { "skill": "Testing", "min_level": 1, "weight": 0.2 }
+      ]
+    }
+  ],
+  "feedback_reason_codes": [
+    { "code": "SQL_BELOW_LEVEL", "label": "SQL below required level", "skill_gap": "SQL", "roadmap_hint": "Complete indexing, JOIN optimization, and GROUP BY edge-case exercises." },
+    { "code": "PYTHON_BELOW_LEVEL", "label": "Python below required level", "skill_gap": "Python", "roadmap_hint": "Practice debugging, edge cases, and writing functions tested against hidden inputs." },
+    { "code": "API_DESIGN_GAP", "label": "REST API design gap", "skill_gap": "REST APIs", "roadmap_hint": "Review status codes, input validation, and pagination contract tests." },
+    { "code": "TESTING_GAP", "label": "Automated testing gap", "skill_gap": "Testing", "roadmap_hint": "Add unit tests for boundary values and failure paths before submitting." },
+    { "code": "NEEDS_LIVE_CHECK", "label": "Needs live verification", "skill_gap": "Verification", "roadmap_hint": "Book a short live walkthrough to explain your own code on fresh inputs." },
+    { "code": "ROLE_FILLED", "label": "Role filled / timing", "skill_gap": null, "roadmap_hint": "Strong verified profile — no skill gap flagged for this decision." },
+    { "code": "SELECTED", "label": "Selected for role", "skill_gap": null, "roadmap_hint": "Student can transition to a Professional account with credential chain intact." }
+  ],
+  "candidates": [
+    {
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "alias": "aura-dev-104",
+      "role": "student",
+      "goal_role": "Backend Engineer",
+      "consent_to_reveal": false,
+      "overall_confidence": "good",
+      "credential_jti": "cred-jti-104-v2",
+      "verified_skills": [
+        { "skill": "Python", "level": 4, "range": "3.6–4.0", "confidence": "good", "status": "Verified", "why": "Passed 14/15 hidden sandbox tests and explained own fixed code on fresh inputs." },
+        { "skill": "SQL", "level": 3, "range": "2.7–3.3", "confidence": "good", "status": "Verified", "why": "Adaptive Rasch test (6 items) + normalized schema query task." },
+        { "skill": "REST APIs", "level": 3, "range": "2.6–3.3", "confidence": "good", "status": "Verified", "why": "Built validated endpoint with proper 400/404/409 responses." },
+        { "skill": "Testing", "level": 2, "range": "1.7–2.4", "confidence": "provisional", "status": "Provisional", "why": "Good boundary assertions; awaiting reviewer confirmation on mock setup." }
+      ],
+      "claimed_not_demonstrated": ["Kubernetes", "Apache Kafka"],
+      "evidence": [
+        { "type": "Practical skill", "title": "Python 3-challenge sandbox (debug, implement, edge cases)", "status": "Verified", "confidence": "good", "note": "Executed-code evidence unlocks Level 4." },
+        { "type": "Project", "title": "QueryTrace Slow-Query Analyzer (AST + fresh-input check)", "status": "Verified", "confidence": "good", "note": "Accurately predicted outputs on 4/4 unseen SQLite inputs." },
+        { "type": "Certificate", "title": "OpenSQL Foundations (cert-id: OSQL-2026-441)", "status": "Verified", "confidence": "good", "note": "Issuer record found in mock registry." },
+        { "type": "Repository activity", "title": "git log summary: 42 commits over 9 weeks, 18 files", "status": "Provisional", "confidence": "provisional", "note": "Informational only, never decisive." }
+      ],
+      "integrity_notes": [],
+      "private_profile": {
+        "real_name": "Fictional Student A",
+        "college": "Regional Institute of Technology (Hidden in Blind View)",
+        "marks": "7.4 CGPA (Never scored)",
+        "language": "Hindi",
+        "country": "India"
+      }
+    },
+    {
+      "user_id": "22222222-2222-4222-8222-222222222222",
+      "alias": "aura-dev-219",
+      "role": "student",
+      "goal_role": "Data Engineer",
+      "consent_to_reveal": false,
+      "overall_confidence": "good",
+      "credential_jti": "cred-jti-219-v1",
+      "verified_skills": [
+        { "skill": "Python", "level": 3, "range": "2.6–3.2", "confidence": "good", "status": "Verified", "why": "Strong debugging & data-cleaning challenge performance." },
+        { "skill": "SQL", "level": 4, "range": "3.7–4.0", "confidence": "good", "status": "Verified", "why": "Executed window-function & indexing challenges on hidden dataset." },
+        { "skill": "REST APIs", "level": 2, "range": "1.6–2.3", "confidence": "provisional", "status": "Provisional", "why": "Open answer capped below Level 4 pending executed-code proof." },
+        { "skill": "Testing", "level": 3, "range": "2.7–3.2", "confidence": "good", "status": "Verified", "why": "Wrote idempotent ETL regression tests passing all hidden cases." }
+      ],
+      "claimed_not_demonstrated": ["Spark", "Airflow"],
+      "evidence": [
+        { "type": "Practical skill", "title": "SQL Query Optimization & Indexing Sandbox", "status": "Verified", "confidence": "good", "note": "15/15 hidden tests passed." },
+        { "type": "Understanding", "title": "Explain own code output (English)", "status": "Verified", "confidence": "good", "note": "Clear explanation of GROUP BY null handling." },
+        { "type": "Course", "title": "Data Validation Short Check", "status": "Verified", "confidence": "good", "note": "Passed short knowledge check." }
+      ],
+      "integrity_notes": [],
+      "private_profile": {
+        "real_name": "Fictional Student B",
+        "college": "State Polytechnic College (Hidden in Blind View)",
+        "marks": "6.9 CGPA (Never scored)",
+        "language": "Kannada",
+        "country": "India"
+      }
+    },
+    {
+      "user_id": "55555555-5555-4555-8555-555555555555",
+      "alias": "aura-dev-312",
+      "role": "student",
+      "goal_role": "Backend Engineer",
+      "consent_to_reveal": false,
+      "overall_confidence": "provisional",
+      "credential_jti": "cred-jti-312-v1",
+      "verified_skills": [
+        { "skill": "Python", "level": 3, "range": "2.3–3.2", "confidence": "provisional", "status": "Provisional", "why": "Solved challenges; one answer submitted in <3s so down-weighted." },
+        { "skill": "SQL", "level": 2, "range": "1.6–2.4", "confidence": "provisional", "status": "Provisional", "why": "Solid SELECT/JOIN basics; struggled on indexing edge case." },
+        { "skill": "REST APIs", "level": 2, "range": "1.5–2.2", "confidence": "good", "status": "Verified", "why": "Consistent answers across 4 adaptive items." },
+        { "skill": "Testing", "level": 1, "range": "0.7–1.4", "confidence": "low", "status": "Needs live verification", "why": "Low project explanation score; flagged for short live check." }
+      ],
+      "claimed_not_demonstrated": ["Docker", "Redis", "PostgreSQL internals"],
+      "evidence": [
+        { "type": "Skill", "title": "Adaptive Python Test (5 items)", "status": "Provisional", "confidence": "provisional", "note": "Includes 1 fast-answer note; queued for reviewer." },
+        { "type": "Project", "title": "TaskTracker API (AST check)", "status": "Needs live verification", "confidence": "low", "note": "Learner could not predict output on 2/3 fresh inputs." },
+        { "type": "Certificate", "title": "Cloud Intro Cert (cert-id: CLD-999-UNKNOWN)", "status": "Needs live verification", "confidence": "low", "note": "Not found in mock registry — marked Needs verification, never 'fake'." }
+      ],
+      "integrity_notes": [
+        "Item Q3 answered in 2.1s (under 3s threshold) — down-weighted automatically; not an accusation."
+      ],
+      "private_profile": {
+        "real_name": "Fictional Student C",
+        "college": "Metro Engineering College (Hidden in Blind View)",
+        "marks": "9.1 CGPA (Never scored)",
+        "language": "English",
+        "country": "India"
+      }
+    },
+    {
+      "user_id": "66666666-6666-4666-8666-666666666666",
+      "alias": "aura-dev-408",
+      "role": "student",
+      "goal_role": "Full-Stack Developer",
+      "consent_to_reveal": true,
+      "overall_confidence": "good",
+      "credential_jti": "cred-jti-408-v3",
+      "verified_skills": [
+        { "skill": "Python", "level": 3, "range": "2.6–3.3", "confidence": "good", "status": "Verified", "why": "Passed 13/15 hidden sandbox tests." },
+        { "skill": "SQL", "level": 2, "range": "1.7–2.3", "confidence": "good", "status": "Verified", "why": "Correct relational modeling; needs more query-plan practice for Level 3." },
+        { "skill": "REST APIs", "level": 3, "range": "2.7–3.4", "confidence": "good", "status": "Verified", "why": "Clean API schema validation & error envelopes." },
+        { "skill": "Testing", "level": 2, "range": "1.8–2.4", "confidence": "good", "status": "Verified", "why": "Good edge-case test coverage on API routes." }
+      ],
+      "claimed_not_demonstrated": ["GraphQL"],
+      "evidence": [
+        { "type": "Practical skill", "title": "API Error-Handling Sandbox", "status": "Verified", "confidence": "good", "note": "Passed all hidden tests." },
+        { "type": "Understanding", "title": "Own-code explanation (Kannada -> rubric neutral)", "status": "Verified", "confidence": "good", "note": "Language-neutral rubric applied." }
+      ],
+      "integrity_notes": [],
+      "private_profile": {
+        "real_name": "Fictional Student D",
+        "college": "Coastal Institute of Science (Hidden in Blind View)",
+        "marks": "8.2 CGPA (Never scored)",
+        "language": "Kannada",
+        "country": "India"
+      }
+    }
+  ],
+  "referrals": [
+    {
+      "referral_id": "ref-001",
+      "job_id": "job-101",
+      "candidate_user_id": "11111111-1111-4111-8111-111111111111",
+      "mentor_alias": "pro-mentor-07",
+      "endorsement_token": "ed25519-endorse-104-v2-signed",
+      "credential_jti": "cred-jti-104-v2",
+      "note": "Mentored through two SQL query-plan reviews; strong debugging discipline.",
+      "scoring_impact": "0 points / 0 level change (informational endorsement only)"
+    }
+  ],
+  "invites": [
+    {
+      "invite_id": "inv-001",
+      "job_id": "job-101",
+      "candidate_alias": "aura-dev-219",
+      "candidate_user_id": "22222222-2222-4222-8222-222222222222",
+      "message": "Your verified SQL Level 4 and Testing Level 3 strongly match our telemetry pipeline role. Would you like to schedule a 30-minute technical conversation?",
+      "status": "accepted",
+      "sent_at": "2026-12-19T14:00:00Z"
+    },
+    {
+      "invite_id": "inv-002",
+      "job_id": "job-102",
+      "candidate_alias": "aura-dev-408",
+      "candidate_user_id": "66666666-6666-4666-8666-666666666666",
+      "message": "We'd love to invite you for an interview for our Data & SQL Engineering Intern role.",
+      "status": "pending",
+      "sent_at": "2026-12-20T05:15:00Z"
+    }
+  ],
+  "feedback": [
+    {
+      "feedback_id": "fb-001",
+      "job_id": "job-101",
+      "candidate_alias": "aura-dev-312",
+      "candidate_user_id": "55555555-5555-4555-8555-555555555555",
+      "decision": "not_selected",
+      "reason_code": "SQL_BELOW_LEVEL",
+      "reason_label": "SQL below required level",
+      "skill_gaps": ["SQL", "Testing"],
+      "message": "Your REST API fundamentals are solid. Focusing on SQL indexing/JOIN edge cases and adding automated tests will raise your match for future backend cohorts.",
+      "created_at": "2026-12-19T16:40:00Z"
+    }
+  ],
+  "posts": [
+    {
+      "post_id": "post-001",
+      "author_company": "Meridian Cloud Systems",
+      "author_role": "industry",
+      "title": "Blind Hiring for Q1 Backend Cohort",
+      "body": "We just opened Junior Backend Engineer (Python & SQL). Every applicant is reviewed in blind mode using verified skill levels and executed-code evidence only — zero college or marks filters.",
+      "created_at": "2026-12-19T08:00:00Z"
+    }
+  ],
+  "cert_registry": [
+    { "issuer": "OpenSQL Foundations", "cert_id": "OSQL-2026-441", "skill": "SQL", "status": "issuer record found" },
+    { "issuer": "PyCore Academy", "cert_id": "PYC-2026-118", "skill": "Python", "status": "issuer record found" }
+  ]
+}
