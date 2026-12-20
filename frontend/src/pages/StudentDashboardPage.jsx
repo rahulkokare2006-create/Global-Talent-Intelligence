@@ -333,8 +333,11 @@ export default function StudentDashboardPage() {
           {/* Trending Skills */}
           <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
+              <span className="font-bold text-[#0A66C2]">
+                {totalAccumulatedPoints.toLocaleString()} pts
+              </span>
               <Flame className="h-4 w-4 text-[#0A66C2]" />
-              Trending Skills
+              <span>Trending Skills</span>
             </h2>
             <div className="mt-2.5 space-y-2 text-xs">
               {TRENDING_SKILLS.map((sk) => (
