@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Code2, ExternalLink, GitBranch, Info, Link2, RefreshCw, Terminal, Trophy } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { studentService } from "../api/services";
 
 const PLATFORM_ICONS = {
   github: GitBranch,
@@ -15,9 +16,17 @@ export default function DeveloperPlatformsPage() {
   const [linkedinDraft, setLinkedinDraft] = useState(studentProfile.linkedinUrl || "");
   const [linkedinSaved, setLinkedinSaved] = useState(false);
 
-  function saveLinkedin(e) {
+  async function saveLinkedin(e) {
     e.preventDefault();
-    setStudentProfile((prev) => ({ ...prev, linkedinUrl: linkedinDraft.trim() }));
+    const clean = linkedinDraft.trim();
+    setStudentProfile((prev) => ({ ...prev, linkedinUrl: clean }));
+    try {
+      await studentService.updateProfile({
+        external_links: { linkedin: clean },
+      });
+    } catch {
+      // fallback to local state if unauthenticated
+    }
     setLinkedinSaved(true);
     setTimeout(() => setLinkedinSaved(false), 2500);
   }

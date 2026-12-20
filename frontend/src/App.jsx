@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import LandingPage from "./pages/LandingPage";
@@ -8,8 +8,6 @@ import RegisterPage from "./pages/RegisterPage";
 import StudentDashboardPage from "./pages/StudentDashboardPage";
 import StudentProfilePage from "./pages/StudentProfilePage";
 import PublicStudentProfilePage from "./pages/PublicStudentProfilePage";
-import ProfessionalDashboardPage from "./pages/ProfessionalDashboardPage";
-import ProfessionalProfilePage from "./pages/ProfessionalProfilePage";
 import ProfessionalPage from "./modules/professional/ProfessionalPage";
 import CertificatesCoursesPage from "./pages/CertificatesCoursesPage";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -30,6 +28,29 @@ import NetworkPage from "./pages/NetworkPage";
 import CompanyDashboardPage from "./pages/CompanyDashboardPage";
 import CareerRoadmapPage from "./pages/CareerRoadmapPage";
 
+function getHomePathForRole(role) {
+  if (role === "Professional") return "/professional";
+  if (role === "Company" || role === "Recruiter") return "/company";
+  return "/dashboard";
+}
+
+function RequireRole({ allowedRoles, children }) {
+  const { isAuthenticated, currentUser } = useAuth();
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  const role = currentUser?.role === "Recruiter" ? "Company" : currentUser?.role || "Student";
+  if (!allowedRoles.includes(role)) {
+    return <Navigate to={getHomePathForRole(role)} replace />;
+  }
+  return children;
+}
+
+function ProfessionalRouteShell() {
+  const { currentUser } = useAuth();
+  return <ProfessionalPage activeUser={currentUser} />;
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -37,35 +58,44 @@ export default function App() {
         <Navbar />
         <main className="flex-1">
           <Routes>
+            {/* Public routes */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/dashboard" element={<StudentDashboardPage />} />
-            <Route path="/profile" element={<StudentProfilePage />} />
-            <Route path="/students/:studentId" element={<PublicStudentProfilePage />} />
-            <Route path="/recruiter/students/:studentId" element={<PublicStudentProfilePage />} />
-            <Route path="/professional/dashboard" element={<ProfessionalDashboardPage />} />
-            <Route path="/profile/professional" element={<ProfessionalProfilePage />} />
-            <Route path="/professional" element={<ProfessionalPage />} />
-            <Route path="/achievements" element={<AchievementsPage />} />
-            <Route path="/points" element={<PointsHistoryPage />} />
-            <Route path="/certificates" element={<CertificatesCoursesPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/platforms" element={<DeveloperPlatformsPage />} />
-            <Route path="/evidence" element={<EvidenceCentrePage />} />
-            <Route path="/resume-builder" element={<ResumeBuilderPage />} />
-            <Route path="/assessments" element={<AssessmentPage />} />
-            <Route path="/credentials" element={<CredentialsPage />} />
-            <Route path="/credentials/verify" element={<CredentialVerifyPage />} />
-            <Route path="/credentials/verify/:credentialId" element={<CredentialVerifyPage />} />
-            <Route path="/leaderboard" element={<RankingPage />} />
-            <Route path="/jobs" element={<RecruitmentPage />} />
-            <Route path="/jobs/:jobId" element={<JobDetailPage />} />
-            <Route path="/network" element={<NetworkPage />} />
-            <Route path="/company" element={<CompanyDashboardPage />} />
-            <Route path="/roadmap" element={<CareerRoadmapPage />} />
-            <Route path="/search" element={<SearchPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
+
+            {/* Student routes */}
+            <Route path="/dashboard" element={<RequireRole allowedRoles={["Student"]}><StudentDashboardPage /></RequireRole>} />
+            <Route path="/profile" element={<RequireRole allowedRoles={["Student"]}><StudentProfilePage /></RequireRole>} />
+            <Route path="/achievements" element={<RequireRole allowedRoles={["Student"]}><AchievementsPage /></RequireRole>} />
+            <Route path="/points" element={<RequireRole allowedRoles={["Student"]}><PointsHistoryPage /></RequireRole>} />
+            <Route path="/certificates" element={<RequireRole allowedRoles={["Student"]}><CertificatesCoursesPage /></RequireRole>} />
+            <Route path="/projects" element={<RequireRole allowedRoles={["Student"]}><ProjectsPage /></RequireRole>} />
+            <Route path="/platforms" element={<RequireRole allowedRoles={["Student"]}><DeveloperPlatformsPage /></RequireRole>} />
+            <Route path="/evidence" element={<RequireRole allowedRoles={["Student"]}><EvidenceCentrePage /></RequireRole>} />
+            <Route path="/resume-builder" element={<RequireRole allowedRoles={["Student"]}><ResumeBuilderPage /></RequireRole>} />
+            <Route path="/assessments" element={<RequireRole allowedRoles={["Student"]}><AssessmentPage /></RequireRole>} />
+            <Route path="/credentials" element={<RequireRole allowedRoles={["Student"]}><CredentialsPage /></RequireRole>} />
+            <Route path="/credentials/verify" element={<RequireRole allowedRoles={["Student", "Company"]}><CredentialVerifyPage /></RequireRole>} />
+            <Route path="/credentials/verify/:credentialId" element={<RequireRole allowedRoles={["Student", "Company"]}><CredentialVerifyPage /></RequireRole>} />
+            <Route path="/leaderboard" element={<RequireRole allowedRoles={["Student"]}><RankingPage /></RequireRole>} />
+            <Route path="/jobs" element={<RequireRole allowedRoles={["Student"]}><RecruitmentPage /></RequireRole>} />
+            <Route path="/jobs/:jobId" element={<RequireRole allowedRoles={["Student"]}><JobDetailPage /></RequireRole>} />
+            <Route path="/network" element={<RequireRole allowedRoles={["Student", "Professional"]}><NetworkPage /></RequireRole>} />
+            <Route path="/roadmap" element={<RequireRole allowedRoles={["Student"]}><CareerRoadmapPage /></RequireRole>} />
+            <Route path="/search" element={<RequireRole allowedRoles={["Student"]}><SearchPage /></RequireRole>} />
+
+            {/* Professional routes */}
+            <Route path="/professional" element={<RequireRole allowedRoles={["Professional"]}><ProfessionalRouteShell /></RequireRole>} />
+            <Route path="/professional/dashboard" element={<Navigate to="/professional" replace />} />
+            <Route path="/profile/professional" element={<Navigate to="/professional" replace />} />
+
+            {/* Company / Recruiter routes */}
+            <Route path="/company" element={<RequireRole allowedRoles={["Company"]}><CompanyDashboardPage /></RequireRole>} />
+            <Route path="/recruiter/students/:studentId" element={<RequireRole allowedRoles={["Company"]}><PublicStudentProfilePage /></RequireRole>} />
+
+            {/* Shared authenticated routes */}
+            <Route path="/students/:studentId" element={<RequireRole allowedRoles={["Student", "Professional", "Company"]}><PublicStudentProfilePage /></RequireRole>} />
+            <Route path="/settings" element={<RequireRole allowedRoles={["Student", "Professional", "Company"]}><SettingsPage /></RequireRole>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: credentia-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: credentia-db
+          property: connectionString
+      - key: CREDENTIA_JWT_SECRET
+        generateValue: true
+      - key: CREDENTIA_ALLOW_DEV_HEADER
+        value: "false"
+      - key: CREDENTIA_CORS_ORIGINS
+        value: "https://your-vercel-app.vercel.app"
+
+databases:
+  - name: credentia-db
+    plan: free

@@ -20,10 +20,11 @@ dist-ssr/
 .npm
 .eslintcache
 
-# SQLite / Local Database Files
+# SQLite / Local Database & Upload Files
 data/*.db
 data/*.sqlite
 data/*.sqlite3
+data/uploads/
 *.db-journal
 *.db-wal
 *.db-shm

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Download, Eye, FileText, Save } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, Eye, FileText, Save, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { DEFAULT_RANKING_USER_ID, rankingApi } from "../api/services";
 import ResumePreview from "../components/ResumePreview";
 import Modal from "../components/Modal";
 
@@ -30,14 +31,38 @@ const DEFAULT_SECTIONS = [
 ];
 
 export default function ResumeBuilderPage() {
-  const { studentProfile, projects, certificates, platforms, savedResumes, saveResumeSnapshot } =
-    useAuth();
+  const {
+    currentUser,
+    activeRankingUserId,
+    studentProfile,
+    projects,
+    certificates,
+    platforms,
+    savedResumes,
+    saveResumeSnapshot,
+  } = useAuth();
 
   const [template, setTemplate] = useState(TEMPLATES[0]);
   const [targetRole, setTargetRole] = useState(TARGET_ROLES[0]);
   const [sections, setSections] = useState(DEFAULT_SECTIONS);
   const [previewModal, setPreviewModal] = useState(false);
   const [savedNotice, setSavedNotice] = useState("");
+  const [aiAudit, setAiAudit] = useState(null);
+  const [aiAuditError, setAiAuditError] = useState("");
+
+  async function handleVerifyWithEngine() {
+    setAiAuditError("");
+    const targetUserId = activeRankingUserId || currentUser?.user_id || DEFAULT_RANKING_USER_ID;
+    try {
+      const res = await rankingApi.assembleResume({
+        user_id: targetUserId,
+        job_id: "job-backend-01",
+      });
+      setAiAudit(res.data);
+    } catch (err) {
+      setAiAuditError(err.message || "AI Resume audit unavailable.");
+    }
+  }
 
   // Editable resume content initialized from Credentia profile
   const [name, setName] = useState(studentProfile.name);
@@ -116,6 +141,14 @@ export default function ResumeBuilderPage() {
           </button>
           <button
             type="button"
+            onClick={handleVerifyWithEngine}
+            className="inline-flex items-center gap-1.5 rounded border border-[#188038] bg-[#E6F4EA] px-3 py-1.5 text-xs font-semibold text-[#188038] hover:bg-[#D7EEDB]"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Verify with AI Engine
+          </button>
+          <button
+            type="button"
             onClick={handleSaveResume}
             className="inline-flex items-center gap-1.5 rounded border border-[#0A66C2] bg-white px-3 py-1.5 text-xs font-semibold text-[#0A66C2] hover:bg-[#E8F3FF]"
           >
@@ -133,9 +166,28 @@ export default function ResumeBuilderPage() {
         </div>
       </div>
 
-      {savedNotice && (
-        <div className="rounded border border-[#188038]/30 bg-[#E6F4EA] px-4 py-2 text-xs font-medium text-[#188038] print:hidden">
-          {savedNotice}
+      {(savedNotice || aiAudit || aiAuditError) && (
+        <div className="space-y-2 print:hidden">
+          {savedNotice && (
+            <div className="rounded border border-[#188038]/30 bg-[#E6F4EA] px-4 py-2 text-xs font-medium text-[#188038]">
+              {savedNotice}
+            </div>
+          )}
+          {aiAuditError && (
+            <div className="rounded border border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">
+              {aiAuditError}
+            </div>
+          )}
+          {aiAudit && (
+            <div className="rounded border border-[#BCE2C6] bg-[#E6F4EA] px-4 py-2.5 text-xs text-[#1E3A25]">
+              <strong className="text-[#188038]">
+                Verified-Only AI Resume Audit (Engine A2):
+              </strong>{" "}
+              Alias <code>{aiAudit.alias}</code> · Verified skills:{" "}
+              <strong>{(aiAudit.verified_skills || []).length}</strong> · Unverified claims omitted:{" "}
+              <strong>{aiAudit.omitted_unverified_count}</strong>. {aiAudit.note}
+            </div>
+          )}
         </div>
       )}
 

@@ -20,6 +20,7 @@ export default function UploadComponent({
       sizeLabel: `${Math.max(1, Math.round(file.size / 1024))} KB`,
       isImage,
       previewUrl,
+      rawFile: file,
     });
   }
 

@@ -1,11 +1,12 @@
 """
-Shared SQLite database configuration for Global-Talent-Intelligence.
+Shared database configuration for Global-Talent-Intelligence.
 
-All domain modules (assessment, ranking, professional, recruitment) must import
-`Base` and `get_db` from this module so that every feature reads from and writes
-to the single shared SQLite database stored in `data/talent_intelligence.db`.
+Uses SQLite (`data/talent_intelligence.db`) by default for local development,
+and automatically switches to PostgreSQL when `DATABASE_URL` is configured
+for Render, Railway, or other production hosts.
 """
 
+import os
 from collections.abc import Generator
 from pathlib import Path
 
@@ -18,22 +19,29 @@ DATA_DIR = PROJECT_ROOT / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_PATH = DATA_DIR / "talent_intelligence.db"
-DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
+_raw_db_url = os.getenv("DATABASE_URL", "").strip()
+if _raw_db_url.startswith("postgres://"):
+    _raw_db_url = _raw_db_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif _raw_db_url.startswith("postgresql://") and "+psycopg" not in _raw_db_url:
+    _raw_db_url = _raw_db_url.replace("postgresql://", "postgresql+psycopg://", 1)
 
-# `check_same_thread=False` is required for FastAPI concurrent request handling with SQLite.
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False},
-)
+DATABASE_URL = _raw_db_url or f"sqlite:///{DATABASE_PATH.as_posix()}"
+IS_SQLITE = DATABASE_URL.startswith("sqlite")
 
+if IS_SQLITE:
+    engine = create_engine(
+        DATABASE_URL,
+        connect_args={"check_same_thread": False},
+    )
 
-@event.listens_for(engine, "connect")
-def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record) -> None:
-    """Enforce foreign-key constraints across all SQLite connections."""
-    cursor = dbapi_connection.cursor()
-    cursor.execute("PRAGMA foreign_keys=ON;")
-    cursor.close()
-
+    @event.listens_for(engine, "connect")
+    def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record) -> None:
+        """Enforce foreign-key constraints across all SQLite connections."""
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON;")
+        cursor.close()
+else:
+    engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -51,10 +59,10 @@ def get_db() -> Generator[Session, None, None]:
 
 
 def init_db() -> None:
-    """
-    Create all registered SQLAlchemy tables in the shared SQLite database.
-
-    Module models should be imported prior to calling `init_db()` so their
-    tables are registered on `Base.metadata`.
-    """
+    """Create all registered SQLAlchemy tables in SQLite or PostgreSQL."""
     Base.metadata.create_all(bind=engine)
+    if IS_SQLITE:
+        with engine.begin() as conn:
+            cols = [row[1] for row in conn.exec_driver_sql("PRAGMA table_info(users)").fetchall()]
+            if "password_hash" not in cols:
+                conn.exec_driver_sql("ALTER TABLE users ADD COLUMN password_hash VARCHAR(255)")

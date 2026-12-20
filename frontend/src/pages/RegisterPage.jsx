@@ -12,36 +12,35 @@ const ROLES = [
   {
     id: "Professional",
     title: "Professional",
-    subtitle: "Showcase career history, leadership, and verified technical credentials.",
+    subtitle: "Showcase career history, mentor students, submit referrals, and earn points.",
   },
   {
     id: "Company",
-    title: "Company",
+    title: "Company (Recruiter)",
     subtitle: "Post roles and discover candidates by demonstrated skill levels.",
   },
 ];
 
 const ONBOARDING_STEPS = {
   Student: [
-    "Complete your 13-section student profile",
+    "Complete your student profile and link GitHub / CodeChef / LinkedIn",
     "Upload certificates, courses, or projects to My Evidence",
-    "Connect GitHub, LeetCode, CodeChef, or HackerRank (mock preview)",
-    "Take a practical Skill Assessment to earn Level 1–4 verification",
+    "Take a practical Skill Assessment to earn verified points",
   ],
   Professional: [
-    "Add current designation, career history, and leadership impact",
-    "Connect your public GitHub repositories",
-    "Verify specialist engineering skills through assessments",
+    "Complete your Professional Profile, experience, and certifications",
+    "Browse verified students and accept mentorship requests",
+    "Submit referrals and track your Professional Points & Leaderboard",
   ],
   Company: [
-    "Review your Meridian Cloud company profile",
-    "Configure Blind Recruitment Mode for fair evaluation",
-    "Search candidates by verified skill levels and job match",
+    "Review your Company / Recruiter profile",
+    "Configure Blind Recruitment Mode for fair candidate evaluation",
+    "Search candidates by verified skills, points, and overall rank",
   ],
 };
 
 export default function RegisterPage() {
-  const { registerMock } = useAuth();
+  const { registerWithBackend } = useAuth();
   const navigate = useNavigate();
 
   const [role, setRole] = useState("Student");
@@ -50,17 +49,20 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [location, setLocation] = useState("");
   const [onboardingStep, setOnboardingStep] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [institution, setInstitution] = useState("");
   const [gradYear, setGradYear] = useState("2027");
   const [designation, setDesignation] = useState("");
   const [companyName, setCompanyName] = useState("");
-  const [experienceYears, setExperienceYears] = useState("3");
   const [industry, setIndustry] = useState("");
   const [website, setWebsite] = useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setLoading(true);
+    setError("");
     const headline =
       role === "Student"
         ? `Student at ${institution || "University"} · Class of ${gradYear}`
@@ -68,22 +70,31 @@ export default function RegisterPage() {
           ? `${designation || "Software Engineer"} at ${companyName || "Technology Org"}`
           : `Recruiting Team at ${companyName || name}`;
 
-    registerMock({
-      name: role === "Company" ? companyName || name : name,
-      email,
-      role,
-      headline,
-      location: location || "India",
-      company: companyName,
-    });
-    setOnboardingStep(true);
+    try {
+      await registerWithBackend({
+        full_name: role === "Company" ? companyName || name : name,
+        email,
+        password,
+        role,
+        headline,
+        location: location || "India",
+        company: companyName,
+        designation,
+        industry,
+      });
+      setOnboardingStep(true);
+    } catch (err) {
+      setError(err.message || "Registration failed.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   function finishOnboarding() {
     if (role === "Company") {
       navigate("/company");
     } else if (role === "Professional") {
-      navigate("/professional/dashboard");
+      navigate("/professional");
     } else {
       navigate("/dashboard");
     }
@@ -94,13 +105,13 @@ export default function RegisterPage() {
       <div className="mx-auto max-w-lg px-4 py-10">
         <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
           <span className="inline-block rounded bg-[#E6F4EA] px-2.5 py-1 text-xs font-semibold text-[#188038]">
-            Account Created (Mock) · {role} Onboarding
+            Saved to SQLite Database · {role} Onboarding
           </span>
           <h1 className="mt-3 text-xl font-semibold text-[#191919]">
             Welcome to Credentia{name ? `, ${name}` : ""}
           </h1>
           <p className="mt-1 text-xs text-[#666666]">
-            Here is your recommended {role.toLowerCase()} onboarding checklist:
+            Your {role.toLowerCase()} account is active. Recommended next steps:
           </p>
 
           <ul className="mt-4 space-y-2.5">
@@ -123,14 +134,6 @@ export default function RegisterPage() {
             >
               Continue to {role} Dashboard
             </button>
-            {role === "Student" && (
-              <Link
-                to="/evidence"
-                className="rounded border border-[#D9DDE3] bg-white px-4 py-2 text-xs font-semibold text-[#191919] hover:bg-[#F3F2EF]"
-              >
-                Open My Evidence Centre
-              </Link>
-            )}
           </div>
         </div>
       </div>
@@ -142,7 +145,7 @@ export default function RegisterPage() {
       <div className="rounded-lg border border-[#D9DDE3] bg-white p-6">
         <h1 className="text-xl font-semibold text-[#191919]">Create your Credentia account</h1>
         <p className="mt-1 text-xs text-[#666666]">
-          Select your role to customize your registration and onboarding (mock registration).
+          Select your role to register in the backend database.
         </p>
 
         <div className="mt-5 grid gap-2.5 sm:grid-cols-3">
@@ -172,6 +175,12 @@ export default function RegisterPage() {
           })}
         </div>
 
+        {error && (
+          <div className="mt-4 rounded border border-[#FCE8E6] bg-[#FCE8E6]/50 px-3 py-2 text-xs text-[#C5221F]">
+            {error}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -183,13 +192,13 @@ export default function RegisterPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder={role === "Company" ? "e.g. Elena Vance" : "e.g. Aarav Kulkarni"}
+                placeholder={role === "Company" ? "e.g. Elena Vance" : "e.g. Meera Deshmukh"}
                 className="mt-1 w-full rounded border border-[#D9DDE3] px-3 py-2 text-sm text-[#191919] focus:border-[#0A66C2] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#191919]">Work or Student Email</label>
+              <label className="block text-xs font-medium text-[#191919]">Email</label>
               <input
                 type="email"
                 required
@@ -207,9 +216,10 @@ export default function RegisterPage() {
               <input
                 type="password"
                 required
+                minLength={4}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 8 characters"
+                placeholder="Minimum 4 characters"
                 className="mt-1 w-full rounded border border-[#D9DDE3] px-3 py-2 text-sm text-[#191919] focus:border-[#0A66C2] focus:outline-none"
               />
             </div>
@@ -233,7 +243,6 @@ export default function RegisterPage() {
                 <label className="block text-xs font-medium text-[#191919]">College / University</label>
                 <input
                   type="text"
-                  required
                   value={institution}
                   onChange={(e) => setInstitution(e.target.value)}
                   placeholder="e.g. Pune Institute of Computer Technology"
@@ -253,7 +262,7 @@ export default function RegisterPage() {
           )}
 
           {role === "Professional" && (
-            <div className="grid gap-4 rounded-md border border-[#D9DDE3] bg-[#F8F9FA] p-3.5 sm:grid-cols-3">
+            <div className="grid gap-4 rounded-md border border-[#D9DDE3] bg-[#F8F9FA] p-3.5 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-medium text-[#191919]">Current Designation</label>
                 <input
@@ -261,7 +270,7 @@ export default function RegisterPage() {
                   required
                   value={designation}
                   onChange={(e) => setDesignation(e.target.value)}
-                  placeholder="Senior Engineer"
+                  placeholder="Senior Platform Engineer"
                   className="mt-1 w-full rounded border border-[#D9DDE3] bg-white px-3 py-2 text-sm focus:border-[#0A66C2] focus:outline-none"
                 />
               </div>
@@ -272,17 +281,7 @@ export default function RegisterPage() {
                   required
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="NavaPay"
-                  className="mt-1 w-full rounded border border-[#D9DDE3] bg-white px-3 py-2 text-sm focus:border-[#0A66C2] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-[#191919]">Years Experience</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={experienceYears}
-                  onChange={(e) => setExperienceYears(e.target.value)}
+                  placeholder="NavaPay Infrastructure"
                   className="mt-1 w-full rounded border border-[#D9DDE3] bg-white px-3 py-2 text-sm focus:border-[#0A66C2] focus:outline-none"
                 />
               </div>
@@ -328,9 +327,10 @@ export default function RegisterPage() {
 
           <button
             type="submit"
-            className="w-full rounded bg-[#0A66C2] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#004182]"
+            disabled={loading}
+            className="w-full rounded bg-[#0A66C2] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#004182] disabled:opacity-50"
           >
-            Register as {role}
+            {loading ? "Creating Account..." : `Register as ${role}`}
           </button>
         </form>
 

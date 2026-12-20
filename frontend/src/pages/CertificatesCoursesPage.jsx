@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Award, BookOpen, ExternalLink, FileText, Info, Plus } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { fileService, studentService } from "../api/services";
 import UploadComponent from "../components/UploadComponent";
 
 function statusBadge(status) {
@@ -33,8 +34,32 @@ export default function CertificatesCoursesPage() {
   const [courseUrl, setCourseUrl] = useState("");
   const [courseFile, setCourseFile] = useState(null);
 
-  function handleAddCertificate(e) {
+  async function handleAddCertificate(e) {
     e.preventDefault();
+    let uploadedFileId = null;
+    if (certFile?.rawFile) {
+      try {
+        const up = await fileService.upload(certFile.rawFile, "certificate", false);
+        uploadedFileId = up?.data?.file_id || null;
+      } catch {
+        // continue with metadata
+      }
+    }
+    try {
+      await studentService.createItem({
+        item_type: "certificate",
+        title: certName,
+        issuer_or_org: certIssuer,
+        category: "Certificates",
+        skills: [certSkill],
+        date_label: certIssueDate,
+        credential_id: certId,
+        external_url: certUrl,
+        file_id: uploadedFileId,
+      });
+    } catch {
+      // fallback to local context state
+    }
     addCertificate({
       name: certName,
       issuer: certIssuer,
@@ -56,15 +81,39 @@ export default function CertificatesCoursesPage() {
     setShowForm(false);
   }
 
-  function handleAddCourse(e) {
+  async function handleAddCourse(e) {
     e.preventDefault();
+    const skillList = courseSkills
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    let uploadedFileId = null;
+    if (courseFile?.rawFile) {
+      try {
+        const up = await fileService.upload(courseFile.rawFile, "certificate", false);
+        uploadedFileId = up?.data?.file_id || null;
+      } catch {
+        // continue
+      }
+    }
+    try {
+      await studentService.createItem({
+        item_type: "course",
+        title: courseName,
+        issuer_or_org: coursePlatform,
+        category: "Courses",
+        skills: skillList,
+        date_label: courseDate,
+        external_url: courseUrl,
+        file_id: uploadedFileId,
+      });
+    } catch {
+      // fallback
+    }
     addCourse({
       name: courseName,
       platform: coursePlatform,
-      skillsLearned: courseSkills
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean),
+      skillsLearned: skillList,
       completionDate: courseDate,
       url: courseUrl,
       fileInfo: courseFile,
