@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import StudentDashboardPage from "./pages/StudentDashboardPage";
 import StudentProfilePage from "./pages/StudentProfilePage";
+import PublicStudentProfilePage from "./pages/PublicStudentProfilePage";
 import ProfessionalDashboardPage from "./pages/ProfessionalDashboardPage";
 import ProfessionalProfilePage from "./pages/ProfessionalProfilePage";
 import ProfessionalPage from "./modules/professional/ProfessionalPage";
@@ -14,6 +15,10 @@ import CertificatesCoursesPage from "./pages/CertificatesCoursesPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import DeveloperPlatformsPage from "./pages/DeveloperPlatformsPage";
 import EvidenceCentrePage from "./pages/EvidenceCentrePage";
+import AchievementsPage from "./pages/AchievementsPage";
+import PointsHistoryPage from "./pages/PointsHistoryPage";
+import SettingsPage from "./pages/SettingsPage";
+import SearchPage from "./pages/SearchPage";
 import ResumeBuilderPage from "./pages/ResumeBuilderPage";
 import AssessmentPage from "./modules/assessment/AssessmentPage";
 import CredentialsPage from "./pages/CredentialsPage";
@@ -37,9 +42,13 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/dashboard" element={<StudentDashboardPage />} />
             <Route path="/profile" element={<StudentProfilePage />} />
+            <Route path="/students/:studentId" element={<PublicStudentProfilePage />} />
+            <Route path="/recruiter/students/:studentId" element={<PublicStudentProfilePage />} />
             <Route path="/professional/dashboard" element={<ProfessionalDashboardPage />} />
             <Route path="/profile/professional" element={<ProfessionalProfilePage />} />
             <Route path="/professional" element={<ProfessionalPage />} />
+            <Route path="/achievements" element={<AchievementsPage />} />
+            <Route path="/points" element={<PointsHistoryPage />} />
             <Route path="/certificates" element={<CertificatesCoursesPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/platforms" element={<DeveloperPlatformsPage />} />
@@ -55,6 +64,8 @@ export default function App() {
             <Route path="/network" element={<NetworkPage />} />
             <Route path="/company" element={<CompanyDashboardPage />} />
             <Route path="/roadmap" element={<CareerRoadmapPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

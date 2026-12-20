@@ -50,11 +50,21 @@ export default function ProfileView({ initialProfile, isProfessional = false }) 
     courses,
     projects,
     platforms,
+    studentAchievements,
+    totalAccumulatedPoints,
+    dynamicOverallRank,
   } = useAuth();
 
   const [localProf, setLocalProf] = useState(initialProfile);
   const profile = isProfessional ? localProf : studentProfile;
   const updateProfile = isProfessional ? setLocalProf : setStudentProfile;
+
+  const displayPoints = isProfessional ? profile.achievementPoints : totalAccumulatedPoints;
+  const displayRank = isProfessional ? profile.credentiaRank : dynamicOverallRank;
+  const verifiedSkillsCount = profile.skills.filter((s) => s.verified).length;
+  const verifiedAchievementsCount = isProfessional
+    ? profile.achievements.length
+    : studentAchievements.filter((a) => a.status === "Verified").length;
 
   const [editingHeader, setEditingHeader] = useState(false);
   const [draftName, setDraftName] = useState(profile.name);
@@ -178,7 +188,45 @@ export default function ProfileView({ initialProfile, isProfessional = false }) 
                 </div>
 
                 <div className="mt-3">
-                  <RankBadge rank={profile.credentiaRank} tier={profile.rankTier} />
+                  <RankBadge
+                    rank={displayRank}
+                    points={displayPoints}
+                    tier={profile.rankTier}
+                  />
+                </div>
+
+                {/* MANDATORY PROFILE STATISTICS BAR */}
+                <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-md border border-[#D9DDE3] bg-[#F8F9FA] p-3.5 sm:grid-cols-4">
+                  <div>
+                    <div className="text-[11px] font-medium uppercase text-[#666666]">
+                      Total Points
+                    </div>
+                    <div className="text-lg font-bold text-[#0A66C2]">
+                      {displayPoints.toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-medium uppercase text-[#666666]">
+                      Overall Rank
+                    </div>
+                    <div className="text-lg font-bold text-[#191919]">#{displayRank}</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-medium uppercase text-[#666666]">
+                      Verified Achievements
+                    </div>
+                    <div className="text-lg font-bold text-[#188038]">
+                      {verifiedAchievementsCount}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-medium uppercase text-[#666666]">
+                      Verified Skills
+                    </div>
+                    <div className="text-lg font-bold text-[#191919]">
+                      {verifiedSkillsCount}
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -571,12 +619,12 @@ export default function ProfileView({ initialProfile, isProfessional = false }) 
             </section>
           )}
 
-          {/* K. CODING PROFILES */}
+          {/* K. CODING & EXTERNAL PROFILES */}
           <section className="rounded-lg border border-[#D9DDE3] bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[#191919]">
                 <Code2 className="h-4 w-4 text-[#0A66C2]" />
-                K. Coding Profiles
+                K. GitHub, CodeChef & LinkedIn Profiles
               </h2>
               <Link to="/platforms" className="text-xs font-semibold text-[#0A66C2] hover:underline">
                 Manage Connections →
@@ -593,6 +641,21 @@ export default function ProfileView({ initialProfile, isProfessional = false }) 
                   </div>
                 </div>
               ))}
+              {profile.linkedinUrl && (
+                <div className="rounded border border-[#D9DDE3] bg-[#F8F9FA] p-3 text-xs sm:col-span-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-[#191919]">LinkedIn</span>
+                    <a
+                      href={profile.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-[#0A66C2] hover:underline"
+                    >
+                      {profile.linkedinUrl}
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Code2, ExternalLink, GitBranch, Info, RefreshCw, Terminal, Trophy } from "lucide-react";
+import { Code2, ExternalLink, GitBranch, Info, Link2, RefreshCw, Terminal, Trophy } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const PLATFORM_ICONS = {
@@ -10,8 +10,17 @@ const PLATFORM_ICONS = {
 };
 
 export default function DeveloperPlatformsPage() {
-  const { platforms, connectPlatform, disconnectPlatform } = useAuth();
+  const { platforms, connectPlatform, disconnectPlatform, studentProfile, setStudentProfile } = useAuth();
   const [handles, setHandles] = useState({});
+  const [linkedinDraft, setLinkedinDraft] = useState(studentProfile.linkedinUrl || "");
+  const [linkedinSaved, setLinkedinSaved] = useState(false);
+
+  function saveLinkedin(e) {
+    e.preventDefault();
+    setStudentProfile((prev) => ({ ...prev, linkedinUrl: linkedinDraft.trim() }));
+    setLinkedinSaved(true);
+    setTimeout(() => setLinkedinSaved(false), 2500);
+  }
 
   return (
     <div className="mx-auto max-w-[1128px] px-4 py-6 space-y-5">
@@ -184,6 +193,55 @@ export default function DeveloperPlatformsPage() {
           );
         })}
       </div>
+
+      {/* LinkedIn Profile Connection */}
+      <section className="rounded-lg border border-[#D9DDE3] bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded border border-[#D9DDE3] bg-[#E8F3FF] text-[#0A66C2]">
+              <Link2 className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-[#191919]">LinkedIn Profile Connection</h2>
+              <p className="text-xs text-[#666666]">
+                Add and display your public LinkedIn profile link on your Credentia profile.
+              </p>
+            </div>
+          </div>
+
+          {studentProfile.linkedinUrl && (
+            <a
+              href={studentProfile.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A66C2] hover:underline"
+            >
+              Open LinkedIn Profile <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+
+        <form onSubmit={saveLinkedin} className="mt-4 flex flex-wrap gap-2">
+          <input
+            type="url"
+            value={linkedinDraft}
+            onChange={(e) => setLinkedinDraft(e.target.value)}
+            placeholder="https://linkedin.com/in/your-handle"
+            className="flex-1 rounded border border-[#D9DDE3] px-3 py-2 text-xs text-[#191919]"
+          />
+          <button
+            type="submit"
+            className="rounded bg-[#0A66C2] px-4 py-2 text-xs font-semibold text-white hover:bg-[#004182]"
+          >
+            Save LinkedIn Link
+          </button>
+        </form>
+        {linkedinSaved && (
+          <div className="mt-2 text-xs font-medium text-[#188038]">
+            LinkedIn profile link updated on your student profile.
+          </div>
+        )}
+      </section>
     </div>
   );
 }

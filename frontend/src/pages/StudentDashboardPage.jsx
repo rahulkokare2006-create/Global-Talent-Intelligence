@@ -9,7 +9,7 @@ import {
   Compass,
   FileCheck2,
   FileText,
-  ShieldCheck,
+  Flame,
   TrendingUp,
   UserCheck,
   UserPlus,
@@ -18,8 +18,16 @@ import { useAuth } from "../context/AuthContext";
 import { POST_TYPES } from "../data/posts";
 import { JOBS_LIST } from "../data/jobs";
 import { NETWORK_PEOPLE } from "../data/network";
+import { PEER_STUDENTS } from "../data/scoring";
 import RankBadge from "../components/RankBadge";
 import PostCard from "../components/PostCard";
+
+const TRENDING_SKILLS = [
+  { name: "Python & FastAPI", demand: "+34% recruiter searches" },
+  { name: "SQL & Query Optimization", demand: "+29% recruiter searches" },
+  { name: "React & TypeScript", demand: "+24% recruiter searches" },
+  { name: "Docker & CI/CD", demand: "+21% recruiter searches" },
+];
 
 export default function StudentDashboardPage() {
   const {
@@ -27,22 +35,24 @@ export default function StudentDashboardPage() {
     studentProfile,
     posts,
     addPost,
-    credentials,
-    evidenceItems,
+    certificates,
+    courses,
+    projects,
+    studentAchievements,
+    totalAccumulatedPoints,
+    dynamicOverallRank,
+    pointsThisMonth,
     connectedIds,
     toggleConnect,
   } = useAuth();
 
-  const profile = currentUser.role === "Student" ? studentProfile : studentProfile;
+  const profile = studentProfile;
   const [postText, setPostText] = useState("");
   const [postType, setPostType] = useState(POST_TYPES[0]);
   const [filterType, setFilterType] = useState("All");
 
   const verifiedSkills = profile.skills.filter((s) => s.verified);
-  const pendingEvidenceCount = evidenceItems.filter(
-    (e) => e.status === "Pending Review" || e.status === "Under Assessment" || e.status === "Needs More Evidence"
-  ).length;
-  const activeCredentialsCount = credentials.filter((c) => c.status === "Active").length;
+  const verifiedAchievementsCount = studentAchievements.filter((a) => a.status === "Verified").length;
   const visiblePosts =
     filterType === "All" ? posts : posts.filter((p) => p.postType === filterType);
 
@@ -54,12 +64,14 @@ export default function StudentDashboardPage() {
   }
 
   const metricCards = [
+    { label: "Total Accumulated Points", value: totalAccumulatedPoints.toLocaleString(), to: "/points" },
+    { label: "Overall Ranking", value: `#${dynamicOverallRank}`, to: "/leaderboard" },
+    { label: "Points This Month", value: `+${pointsThisMonth}`, to: "/points" },
+    { label: "Verified Achievements", value: verifiedAchievementsCount, to: "/achievements" },
     { label: "Verified Skills", value: `${verifiedSkills.length} / ${profile.skills.length}`, to: "/profile" },
-    { label: "Pending Evidence", value: pendingEvidenceCount, to: "/evidence" },
-    { label: "Total Achievements", value: profile.achievements.length, to: "/profile" },
-    { label: "Digital Credentials", value: activeCredentialsCount, to: "/credentials" },
-    { label: "Assessment Progress", value: "75%", to: "/assessments" },
-    { label: "Current Ranking", value: `#${profile.credentiaRank}`, to: "/leaderboard" },
+    { label: "Certificates", value: certificates.length, to: "/certificates" },
+    { label: "Projects", value: projects.length, to: "/projects" },
+    { label: "Completed Courses", value: courses.length, to: "/certificates" },
   ];
 
   return (
@@ -79,8 +91,15 @@ export default function StudentDashboardPage() {
                 Welcome back, {profile.name}
               </h1>
               <div className="mt-1 flex flex-wrap items-center gap-2.5 text-xs text-[#666666]">
-                <RankBadge rank={profile.credentiaRank} tier={profile.rankTier} compact />
-                <span>Profile completion: <strong className="text-[#191919]">{profile.profileCompletion}%</strong></span>
+                <RankBadge
+                  rank={dynamicOverallRank}
+                  points={totalAccumulatedPoints}
+                  compact
+                />
+                <span>
+                  Profile completion:{" "}
+                  <strong className="text-[#191919]">{profile.profileCompletion}%</strong>
+                </span>
               </div>
             </div>
           </div>
@@ -117,16 +136,16 @@ export default function StudentDashboardPage() {
           </div>
         </div>
 
-        {/* MAIN 6 DASHBOARD CARDS */}
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {/* MAIN DASHBOARD CARDS */}
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {metricCards.map((card) => (
             <Link
               key={card.label}
               to={card.to}
               className="rounded-md border border-[#D9DDE3] bg-[#F8F9FA] p-3 hover:border-[#0A66C2]"
             >
-              <div className="text-[11px] text-[#666666]">{card.label}</div>
-              <div className="mt-1 text-lg font-bold text-[#191919]">{card.value}</div>
+              <div className="text-[11px] leading-tight text-[#666666]">{card.label}</div>
+              <div className="mt-1 text-base font-bold text-[#191919]">{card.value}</div>
             </Link>
           ))}
         </div>
@@ -159,24 +178,30 @@ export default function StudentDashboardPage() {
                 Recent Achievements
               </div>
               <ul className="mt-2 space-y-1.5 text-xs text-[#666666]">
-                {profile.achievements.slice(0, 2).map((ach) => (
-                  <li key={ach} className="flex items-start gap-1.5">
+                {studentAchievements.slice(0, 2).map((ach) => (
+                  <li key={ach.id} className="flex items-start gap-1.5">
                     <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0A66C2]" />
-                    <span>{ach}</span>
+                    <span>{ach.title}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="mt-4 border-t border-[#F3F2EF] pt-3 space-y-1.5 text-xs">
+              <Link to="/points" className="block font-semibold text-[#0A66C2] hover:underline">
+                View Points History →
+              </Link>
+              <Link to="/achievements" className="block font-medium text-[#0A66C2] hover:underline">
+                My Achievements →
+              </Link>
               <Link to="/projects" className="block font-medium text-[#0A66C2] hover:underline">
-                Manage My Projects →
+                My Projects →
               </Link>
               <Link to="/certificates" className="block font-medium text-[#0A66C2] hover:underline">
-                My Certificates & Courses →
+                Certificates & Courses →
               </Link>
               <Link to="/platforms" className="block font-medium text-[#0A66C2] hover:underline">
-                Connect Developer Profiles →
+                GitHub, CodeChef & LinkedIn →
               </Link>
             </div>
           </div>
@@ -215,7 +240,7 @@ export default function StudentDashboardPage() {
                   rows={3}
                   value={postText}
                   onChange={(e) => setPostText(e.target.value)}
-                  placeholder="Share your achievements, projects or knowledge..."
+                  placeholder="Share your achievements, certificates, projects or technical knowledge..."
                   className="w-full resize-none rounded border border-[#D9DDE3] bg-[#F8F9FA] px-3 py-2 text-sm text-[#191919] placeholder-[#666666] focus:border-[#0A66C2] focus:bg-white focus:outline-none"
                 />
               </div>
@@ -245,9 +270,6 @@ export default function StudentDashboardPage() {
                   Publish Post
                 </button>
               </div>
-              <p className="mt-2 text-[11px] text-[#666666]">
-                Note: Posts, likes, comments, and followers never increase Credentia ranking — only verified evidence does.
-              </p>
             </form>
           </div>
 
@@ -277,6 +299,54 @@ export default function StudentDashboardPage() {
 
         {/* RIGHT SIDEBAR */}
         <aside className="space-y-4">
+          {/* Top Verified Students (Always Total Points + Rank) */}
+          <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-[#191919]">Top Verified Students</h2>
+              <Link to="/leaderboard" className="text-xs font-medium text-[#0A66C2] hover:underline">
+                Leaderboard
+              </Link>
+            </div>
+            <div className="mt-3 space-y-2.5">
+              {PEER_STUDENTS.slice(0, 3).map((stu, idx) => (
+                <Link
+                  key={stu.id}
+                  to={`/students/${stu.id}`}
+                  className="flex items-center justify-between rounded border border-[#F3F2EF] p-2 hover:border-[#D9DDE3] hover:bg-[#F8F9FA]"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-semibold text-[#191919]">
+                      #{idx + 1} · {stu.name}
+                    </div>
+                    <div className="truncate text-[11px] text-[#666666]">
+                      {stu.verifiedSkillsCount} verified skills
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded bg-[#E8F3FF] px-2 py-0.5 text-[11px] font-semibold text-[#0A66C2]">
+                    {stu.totalPoints.toLocaleString()} pts
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Trending Skills */}
+          <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
+              <Flame className="h-4 w-4 text-[#0A66C2]" />
+              Trending Skills
+            </h2>
+            <div className="mt-2.5 space-y-2 text-xs">
+              {TRENDING_SKILLS.map((sk) => (
+                <div key={sk.name} className="flex items-center justify-between">
+                  <span className="font-medium text-[#191919]">{sk.name}</span>
+                  <span className="text-[11px] text-[#188038]">{sk.demand}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Recommended Jobs */}
           <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
@@ -287,8 +357,8 @@ export default function StudentDashboardPage() {
                 See all
               </Link>
             </div>
-            <div className="mt-3 space-y-2.5">
-              {JOBS_LIST.slice(0, 3).map((job) => (
+            <div className="mt-3 space-y-2">
+              {JOBS_LIST.slice(0, 2).map((job) => (
                 <Link
                   key={job.id}
                   to={`/jobs/${job.id}`}
@@ -303,17 +373,18 @@ export default function StudentDashboardPage() {
             </div>
           </div>
 
+          {/* Suggested Connections */}
           <div className="rounded-lg border border-[#D9DDE3] bg-white p-4">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
                 <UserPlus className="h-4 w-4 text-[#0A66C2]" />
-                Suggested Connections
+                Recommended Connections
               </h2>
               <Link to="/network" className="text-xs font-medium text-[#0A66C2] hover:underline">
                 View all
               </Link>
             </div>
-            <div className="mt-3 space-y-3">
+            <div className="mt-3 space-y-2.5">
               {NETWORK_PEOPLE.slice(0, 2).map((person) => {
                 const isConnected = connectedIds.includes(person.id);
                 return (
@@ -339,30 +410,20 @@ export default function StudentDashboardPage() {
             </div>
           </div>
 
+          {/* Learning Suggestions */}
           <div className="rounded-lg border border-[#D9DDE3] bg-white p-4 text-xs">
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#191919]">
               <BookOpen className="h-4 w-4 text-[#0A66C2]" />
-              Learning & Skill Suggestions
+              Skill Improvement
             </h2>
-            <div className="mt-2.5 space-y-2">
-              <div className="rounded border border-[#D9DDE3] bg-[#F8F9FA] p-2.5">
-                <div className="flex items-center gap-1.5 font-semibold text-[#191919]">
-                  <TrendingUp className="h-3.5 w-3.5 text-[#B7791F]" />
-                  Verify Apache Kafka (Level 0)
-                </div>
-                <p className="mt-0.5 text-[11px] text-[#666666]">
-                  Listed as unverified claim — link a project or take an assessment.
-                </p>
+            <div className="mt-2 rounded border border-[#D9DDE3] bg-[#F8F9FA] p-2.5">
+              <div className="flex items-center gap-1.5 font-semibold text-[#191919]">
+                <TrendingUp className="h-3.5 w-3.5 text-[#B7791F]" />
+                Verify Apache Kafka (Level 0)
               </div>
-              <div className="rounded border border-[#D9DDE3] bg-[#F8F9FA] p-2.5">
-                <div className="flex items-center gap-1.5 font-semibold text-[#191919]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#0A66C2]" />
-                  Docker & CI/CD: Level 1 → Level 3
-                </div>
-                <p className="mt-0.5 text-[11px] text-[#666666]">
-                  Recommended for Production Backend Engineer roles.
-                </p>
-              </div>
+              <p className="mt-0.5 text-[11px] text-[#666666]">
+                Submit a project or pass assessment to earn verified points.
+              </p>
             </div>
           </div>
         </aside>

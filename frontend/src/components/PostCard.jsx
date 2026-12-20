@@ -40,8 +40,10 @@ export default function PostCard({ post }) {
             </div>
             <p className="text-xs text-[#666666]">{post.authorHeadline}</p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <span className="inline-block rounded bg-[#E8F3FF] px-2 py-0.5 text-[11px] font-medium text-[#0A66C2]">
-                {post.authorRank}
+              <span className="inline-block rounded bg-[#E8F3FF] px-2 py-0.5 text-[11px] font-semibold text-[#0A66C2]">
+                {post.authorPoints !== undefined
+                  ? `TOTAL POINTS: ${Number(post.authorPoints).toLocaleString()} · OVERALL RANK: #${post.authorRankNumber || 1}`
+                  : post.authorRank}
               </span>
               <span className="text-[11px] text-[#666666]">· {post.timestamp}</span>
             </div>

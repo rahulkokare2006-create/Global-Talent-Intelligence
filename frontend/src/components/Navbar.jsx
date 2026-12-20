@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
+  Award,
   Bell,
   Briefcase,
+  Building2,
   ChevronDown,
   ClipboardCheck,
   FileText,
   Home,
   MessageSquare,
   Search,
+  Settings,
   Trophy,
   Users,
   Menu,
@@ -16,21 +19,34 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
-const MOCK_NOTIFICATIONS = [
+const STUDENT_NOTIFICATIONS = [
   {
     id: "n1",
-    text: "Your SQL & Relational Modeling credential (CRD-2026-8841) is active and verified.",
+    text: "Certificate CRD-2026-8841 verified (+100 pts awarded to your total).",
     time: "2h ago",
   },
   {
     id: "n2",
-    text: "Meridian Cloud Systems posted Junior Backend Engineer (92% skill match).",
+    text: "Your overall student rank moved up to #5 after GitHub & CodeChef verification.",
     time: "5h ago",
   },
   {
     id: "n3",
     text: "Priya Subramanian sent you a connection request.",
     time: "1d ago",
+  },
+];
+
+const RECRUITER_NOTIFICATIONS = [
+  {
+    id: "rn1",
+    text: "Rahul Kokare (8,500 pts · Rank #1) matches 100% of Junior Backend Engineer skills.",
+    time: "1h ago",
+  },
+  {
+    id: "rn2",
+    text: "3 new verified candidate applications received for Full-Stack Product Engineer.",
+    time: "4h ago",
   },
 ];
 
@@ -50,35 +66,49 @@ const MOCK_MESSAGES = [
 ];
 
 export default function Navbar() {
-  const { currentUser, isAuthenticated, switchDemoRole, logoutMock, searchQuery, setSearchQuery } =
-    useAuth();
+  const {
+    currentUser,
+    isAuthenticated,
+    switchDemoRole,
+    logoutMock,
+    searchQuery,
+    setSearchQuery,
+    totalAccumulatedPoints,
+    dynamicOverallRank,
+  } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isPublicLanding = location.pathname === "/" && !isAuthenticated;
+  const isRecruiter = currentUser.role === "Company" || currentUser.role === "Recruiter";
 
-  const homeRoute =
-    currentUser.role === "Company"
-      ? "/company"
-      : currentUser.role === "Professional"
-        ? "/professional/dashboard"
-        : "/dashboard";
-
-  const APP_NAV_ITEMS = [
-    { to: homeRoute, label: "Home", icon: Home },
+  const STUDENT_NAV_ITEMS = [
+    { to: "/dashboard", label: "Home", icon: Home },
     { to: "/network", label: "My Network", icon: Users },
     { to: "/jobs", label: "Jobs", icon: Briefcase },
-    { to: "/assessments", label: "Skill Assessment", icon: ClipboardCheck },
-    { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
+    { to: "/assessments", label: "Assessments", icon: ClipboardCheck },
+    { to: "/leaderboard", label: "Ranking", icon: Trophy },
+    { to: "/points", label: "Points", icon: Award },
     { to: "/resume-builder", label: "Resume", icon: FileText },
   ];
+
+  const RECRUITER_NAV_ITEMS = [
+    { to: "/company", label: "Recruiter Home", icon: Building2 },
+    { to: "/company?tab=discover", label: "Discover Students", icon: Search },
+    { to: "/company?tab=jobs", label: "Job Openings", icon: Briefcase },
+    { to: "/company?tab=saved", label: "Shortlisted", icon: Users },
+    { to: "/settings", label: "Settings", icon: Settings },
+  ];
+
+  const navItems = isRecruiter ? RECRUITER_NAV_ITEMS : STUDENT_NAV_ITEMS;
+  const notifications = isRecruiter ? RECRUITER_NOTIFICATIONS : STUDENT_NOTIFICATIONS;
 
   function handleSearchSubmit(e) {
     e.preventDefault();
     if (!searchQuery.trim()) return;
-    navigate("/jobs");
+    navigate(isRecruiter ? `/company?tab=discover&q=${encodeURIComponent(searchQuery)}` : `/search?q=${encodeURIComponent(searchQuery)}`);
     setOpenMenu(null);
   }
 
@@ -86,7 +116,6 @@ export default function Navbar() {
     setOpenMenu((prev) => (prev === name ? null : name));
   }
 
-  // LANDING PAGE TOP NAVIGATION
   if (isPublicLanding) {
     return (
       <header className="sticky top-0 z-40 border-b border-[#D9DDE3] bg-white print:hidden">
@@ -127,12 +156,10 @@ export default function Navbar() {
     );
   }
 
-  // APPLICATION TOP NAVIGATION
   return (
     <header className="sticky top-0 z-40 border-b border-[#D9DDE3] bg-white print:hidden">
       <div className="mx-auto flex h-14 max-w-[1128px] items-center justify-between gap-3 px-4">
-        {/* LEFT: Credentia Logo & Wordmark */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link to="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpenMenu(null)}>
             <div className="flex h-7 w-7 items-center justify-center rounded bg-[#0A66C2] text-sm font-bold text-white">
               C
@@ -141,11 +168,14 @@ export default function Navbar() {
               Credentia
             </span>
           </Link>
+          <span className="hidden rounded bg-[#E8F3FF] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#0A66C2] sm:inline-block">
+            {isRecruiter ? "Recruiter" : currentUser.role}
+          </span>
         </div>
 
-        {/* CENTRE: Main Navigation */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
-          {APP_NAV_ITEMS.map((item) => {
+        {/* Role-Separated Centre Navigation */}
+        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary navigation">
+          {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -166,43 +196,47 @@ export default function Navbar() {
             );
           })}
 
-          {/* Career Tools Dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => toggleMenu("tools")}
-              className="flex flex-col items-center justify-center border-b-2 border-transparent px-2.5 py-1.5 text-[11px] font-medium text-[#666666] hover:text-[#191919]"
-            >
-              <ChevronDown className="h-[17px] w-[17px]" strokeWidth={1.8} />
-              <span className="mt-0.5 whitespace-nowrap">Evidence & Tools</span>
-            </button>
+          {!isRecruiter && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleMenu("tools")}
+                className="flex flex-col items-center justify-center border-b-2 border-transparent px-2.5 py-1.5 text-[11px] font-medium text-[#666666] hover:text-[#191919]"
+              >
+                <ChevronDown className="h-[17px] w-[17px]" strokeWidth={1.8} />
+                <span className="mt-0.5 whitespace-nowrap">More</span>
+              </button>
 
-            {openMenu === "tools" && (
-              <div className="absolute left-0 mt-1.5 w-60 rounded-md border border-[#D9DDE3] bg-white p-1.5 text-xs shadow-sm">
-                <Link to="/evidence" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
-                  My Evidence Centre
-                </Link>
-                <Link to="/projects" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
-                  My Projects
-                </Link>
-                <Link to="/certificates" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
-                  My Certificates & Courses
-                </Link>
-                <Link to="/platforms" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
-                  Connect Developer Profiles
-                </Link>
-                <Link to="/credentials" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
-                  My Digital Credentials
-                </Link>
-                <Link to="/resume-builder" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 font-semibold text-[#0A66C2] hover:bg-[#E8F3FF]">
-                  Build My Resume (1-Click)
-                </Link>
-                <Link to="/roadmap" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
-                  Career Roadmap
-                </Link>
-              </div>
-            )}
-          </div>
+              {openMenu === "tools" && (
+                <div className="absolute left-0 mt-1.5 w-60 rounded-md border border-[#D9DDE3] bg-white p-1.5 text-xs shadow-sm">
+                  <Link to="/achievements" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    My Achievements
+                  </Link>
+                  <Link to="/certificates" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    My Certificates & Courses
+                  </Link>
+                  <Link to="/projects" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    My Projects
+                  </Link>
+                  <Link to="/platforms" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    GitHub, CodeChef & LinkedIn
+                  </Link>
+                  <Link to="/evidence" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    My Evidence Centre
+                  </Link>
+                  <Link to="/credentials" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    My Digital Credentials
+                  </Link>
+                  <Link to="/points" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 font-semibold text-[#0A66C2] hover:bg-[#E8F3FF]">
+                    Points History ({totalAccumulatedPoints.toLocaleString()} pts)
+                  </Link>
+                  <Link to="/roadmap" onClick={() => setOpenMenu(null)} className="block rounded px-3 py-2 text-[#191919] hover:bg-[#F3F2EF]">
+                    Career Roadmap
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
         </nav>
 
         {/* RIGHT: Search, Notifications, Messages, Profile */}
@@ -213,7 +247,7 @@ export default function Navbar() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills, jobs, people..."
+              placeholder={isRecruiter ? "Search candidates, skills..." : "Search students, skills, projects..."}
               aria-label="Global search"
               className="h-8 w-44 rounded border border-[#D9DDE3] bg-[#F3F2EF] pl-8 pr-3 text-xs text-[#191919] placeholder-[#666666] focus:border-[#0A66C2] focus:bg-white focus:outline-none"
             />
@@ -235,10 +269,10 @@ export default function Navbar() {
               <div className="absolute right-0 mt-1.5 w-80 rounded-md border border-[#D9DDE3] bg-white p-3 shadow-sm">
                 <div className="flex items-center justify-between border-b border-[#D9DDE3] pb-2">
                   <span className="text-xs font-semibold text-[#191919]">Notifications</span>
-                  <span className="text-[11px] text-[#0A66C2]">3 recent</span>
+                  <span className="text-[11px] text-[#0A66C2]">{notifications.length} recent</span>
                 </div>
                 <div className="mt-2 divide-y divide-[#F3F2EF]">
-                  {MOCK_NOTIFICATIONS.map((item) => (
+                  {notifications.map((item) => (
                     <div key={item.id} className="py-2">
                       <p className="text-xs text-[#191919]">{item.text}</p>
                       <span className="text-[11px] text-[#666666]">{item.time}</span>
@@ -298,8 +332,10 @@ export default function Navbar() {
                 <div className="text-xs font-medium leading-none text-[#191919]">
                   {currentUser.name.split(" ")[0]}
                 </div>
-                <div className="mt-0.5 text-[10px] leading-none text-[#666666]">
-                  {currentUser.role}
+                <div className="mt-0.5 text-[10px] leading-none text-[#0A66C2]">
+                  {isRecruiter
+                    ? "Recruiter"
+                    : `${totalAccumulatedPoints.toLocaleString()} pts · #${dynamicOverallRank}`}
                 </div>
               </div>
               <ChevronDown className="h-3.5 w-3.5 text-[#666666]" />
@@ -310,55 +346,72 @@ export default function Navbar() {
                 <div className="border-b border-[#D9DDE3] px-2 pb-2.5 pt-1">
                   <div className="text-sm font-semibold text-[#191919]">{currentUser.name}</div>
                   <div className="text-xs text-[#666666]">{currentUser.headline}</div>
+                  {!isRecruiter && (
+                    <div className="mt-1 text-[11px] font-semibold text-[#0A66C2]">
+                      TOTAL POINTS: {totalAccumulatedPoints.toLocaleString()} · RANK: #{dynamicOverallRank}
+                    </div>
+                  )}
                 </div>
 
                 <div className="py-1.5 text-xs">
-                  <Link to="/profile" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
-                    Student Profile
-                  </Link>
-                  <Link to="/professional/dashboard" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
-                    Professional Dashboard
-                  </Link>
-                  <Link to="/profile/professional" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
-                    Professional Profile
-                  </Link>
-                  <Link to="/professional" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 font-medium text-[#0A66C2] hover:bg-[#E8F3FF]">
-                    Professional Workspace (Live)
-                  </Link>
-                  <Link to="/company" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
-                    Company Dashboard
+                  {!isRecruiter ? (
+                    <>
+                      <Link to="/profile" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                        My Profile
+                      </Link>
+                      <Link to="/points" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                        Points History
+                      </Link>
+                      <Link to="/achievements" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                        My Achievements
+                      </Link>
+                      <Link to="/professional" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 font-medium text-[#0A66C2] hover:bg-[#E8F3FF]">
+                        Professional Workspace
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link to="/company" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                        Recruiter Dashboard
+                      </Link>
+                      <Link to="/company?tab=profile" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                        Recruiter Profile
+                      </Link>
+                    </>
+                  )}
+                  <Link to="/settings" onClick={() => setOpenMenu(null)} className="block rounded px-2 py-1.5 text-[#191919] hover:bg-[#F3F2EF]">
+                    Settings
                   </Link>
                 </div>
 
                 <div className="border-t border-[#D9DDE3] px-2 py-2">
                   <div className="mb-1.5 text-[11px] font-medium text-[#666666]">
-                    Demo Role View
+                    Switch Role (Demo)
                   </div>
-                  <div className="grid grid-cols-3 gap-1">
-                    {["Student", "Professional", "Company"].map((role) => (
-                      <button
-                        key={role}
-                        type="button"
-                        onClick={() => {
-                          switchDemoRole(role);
-                          setOpenMenu(null);
-                          navigate(
-                            role === "Company"
-                              ? "/company"
-                              : role === "Professional"
-                                ? "/professional/dashboard"
-                                : "/dashboard"
-                          );
-                        }}
-                        className={`rounded border px-1.5 py-1 text-[11px] font-medium ${
-                          currentUser.role === role
-                            ? "border-[#0A66C2] bg-[#E8F3FF] text-[#0A66C2]"
-                            : "border-[#D9DDE3] bg-white text-[#666666] hover:bg-[#F3F2EF]"
-                        }`}
-                      >
-                        {role}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {["Student", "Recruiter"].map((role) => {
+                      const active =
+                        (role === "Student" && !isRecruiter) ||
+                        (role === "Recruiter" && isRecruiter);
+                      return (
+                        <button
+                          key={role}
+                          type="button"
+                          onClick={() => {
+                            switchDemoRole(role);
+                            setOpenMenu(null);
+                            navigate(role === "Recruiter" ? "/company" : "/dashboard");
+                          }}
+                          className={`rounded border px-2 py-1 text-[11px] font-medium ${
+                            active
+                              ? "border-[#0A66C2] bg-[#E8F3FF] text-[#0A66C2]"
+                              : "border-[#D9DDE3] bg-white text-[#666666] hover:bg-[#F3F2EF]"
+                          }`}
+                        >
+                          {role}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -394,15 +447,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="border-t border-[#D9DDE3] bg-white px-4 py-3 md:hidden">
           <div className="grid grid-cols-2 gap-1.5 text-xs">
-            {[
-              ...APP_NAV_ITEMS.map((i) => ({ to: i.to, label: i.label })),
-              { to: "/evidence", label: "My Evidence" },
-              { to: "/projects", label: "My Projects" },
-              { to: "/certificates", label: "Certificates & Courses" },
-              { to: "/platforms", label: "Developer Profiles" },
-              { to: "/credentials", label: "Digital Credentials" },
-              { to: "/roadmap", label: "Career Roadmap" },
-            ].map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
